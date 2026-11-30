@@ -1008,7 +1008,7 @@ html { overscroll-behavior-y: none; }
 /* arrow of the move really played, over the board */
 .board { position: relative; }
 .board > svg.arrow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
-.board > svg.arrow line { stroke: rgba(255, 170, 0, .85); stroke-width: .17; stroke-linecap: round; }
+.board > svg.arrow line { stroke: rgba(255, 170, 0, .8); stroke-width: .1; stroke-linecap: round; }
 .board > svg.arrow marker path { fill: rgba(255, 170, 0, .85); }
 /* name fields: the text sits inside the box, not against its edge */
 .picker input { padding: 12px 40px 12px 16px; font: 600 18px var(--f-ui); border-radius: 14px; }
@@ -1528,8 +1528,7 @@ body:has(#round:not([hidden])) { padding-bottom: 0; }
 }
 @media (min-width: 821px) {
   /* after validating, the replay controls sit under the board: shrink the board so they stay on screen */
-  #round .round:has(> #reveal-sheet:not([hidden])) { --bw: min(calc(min(1140px, 100vw - 32px) - 428px), calc(var(--avail) - 34px - 150px)); }
-  #round .round:has(> #reveal-sheet:not([hidden])) #moves { max-height: 96px; overflow-y: auto; }
+  #round .round:has(> #reveal-sheet:not([hidden])) { --bw: min(calc(min(1140px, 100vw - 32px) - 428px), calc(var(--avail) - 34px - 60px)); }
 }
 /* break-ui fixes (long German/Russian labels on 320px phones) */
 #result-box .choice { white-space: nowrap; }
@@ -1635,6 +1634,37 @@ svg.li { display: block; width: 26px; height: 26px; fill: none; stroke: currentC
 .share-score { display: flex; flex-wrap: wrap; gap: 8px; }
 .share-score .sh-ext { display: none; padding: 10px 16px; font-size: 15px; text-decoration: none; }
 @media (hover: hover) and (pointer: fine) { .share-score .sh-ext { display: inline-flex; align-items: center; } }
+
+/* ===== 2026-11-30 replay of the game after the answer (Mathilde: no move list, no scroll) =====
+   one quiet row under the board: play, back, a bar to slide through the game, forward, and the move just played */
+#replay-box .replay { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; justify-content: stretch; margin-top: 2px; }
+#replay-box .replay button { flex: none; display: grid; place-items: center; padding: 0; border: 0; color: var(--ink); }
+#replay-box .rp-play { width: 44px; height: 44px; min-width: 44px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); }
+#replay-box .rp-play .i-pause, #replay-box .rp-play.on .i-play { display: none; }
+#replay-box .rp-play.on .i-pause { display: block; }
+#replay-box .rp-step { width: 40px; height: 44px; min-width: 40px; border-radius: 50%; background: transparent; color: var(--ink-2); }
+#replay-box .rp-step:hover:not(:disabled) { background: var(--surface-2); color: var(--ink); }
+#replay-box .rp-step:disabled { opacity: .3; }
+.rp-track { position: relative; flex: 1 1 auto; min-width: 60px; height: 44px; display: flex; align-items: center; }
+#rp-range { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: transparent; cursor: pointer; position: relative; z-index: 1; }
+#rp-range::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--ink-2) calc(var(--p, 0) * 100%), rgba(255,255,255,.16) 0); }
+#rp-range::-moz-range-track { height: 4px; border-radius: 2px; background: rgba(255,255,255,.16); }
+#rp-range::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--ink-2); }
+#rp-range::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -7px; border-radius: 50%; background: #fff; border: 0; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
+#rp-range::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 0; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
+#rp-range:focus-visible { outline: none; }
+#rp-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--accent); }
+/* the round position: a small notch on the bar; tap it to come back */
+.rp-mark { position: absolute; top: 50%; left: calc(9px + var(--at, 0) * (100% - 18px)); width: 22px; height: 22px; transform: translate(-50%, -50%); z-index: 2; cursor: pointer; }
+.rp-mark::before { content: ''; position: absolute; left: 50%; top: 50%; width: 3px; height: 14px; border-radius: 2px; transform: translate(-50%, -50%); background: rgba(255, 170, 0, .9); }
+.rp-mark.on { pointer-events: none; opacity: 0; }
+.rp-move { flex: none; width: 96px; overflow: hidden; text-align: right; font: 600 15px/1 var(--f-ui); color: var(--ink); white-space: nowrap; font-variant-emoji: text; font-variant-numeric: tabular-nums; }
+.rp-move .n { color: var(--muted); font-weight: 500; margin-right: 3px; }
+@media (max-width: 380px) { #replay-box .rp-step { width: 34px; min-width: 34px; } .rp-move { width: 78px; font-size: 14px; } #replay-box .replay { gap: 2px; } }
+/* "Trait aux Noirs · 24e coup": readable at a glance (Mathilde: too small) */
+#round .board-col .turn { font: 600 18px/24px var(--f-ui); color: var(--ink); gap: 10px; justify-content: center; }
+#round .board-col .turn i { width: 18px; height: 18px; border-width: 2px; }
+@media (max-width: 820px) { #round .board-col .turn { font-size: 16px; line-height: 20px; } #round .board-col .turn i { width: 16px; height: 16px; } }
 
 /* Chessguessr online screens (online.js). "Bulletin de tournoi" look: hairline rules, no shadows on content,
    radius var(--r) at most, Archivo (--f-ui) for labels and figures. Only design tokens from style.css. */
@@ -2094,14 +2124,12 @@ tr.me .hpbar i { background: var(--accent); }
           </div>
           <div id="replay-box" hidden>
             <div class="replay">
-              <button type="button" id="rp-first" data-ia="replay.first"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5v14"/><path d="M18 6l-8 6 8 6z" fill="currentColor"/></svg></button>
-              <button type="button" id="rp-prev" data-ia="replay.prev"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6l-8 6 8 6z" fill="currentColor"/></svg></button>
-              <button type="button" id="rp-puz" data-ia="replay.puz"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg></button>
-              <button type="button" id="rp-next" data-ia="replay.next"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l8 6-8 6z" fill="currentColor"/></svg></button>
-              <button type="button" id="rp-last" data-ia="replay.last"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5v14"/><path d="M6 6l8 6-8 6z" fill="currentColor"/></svg></button>
-              <button type="button" id="rp-play" class="wide" data-ia="replay.aria"></button>
+              <button type="button" id="rp-play" class="rp-play" data-ia="replay.aria"><svg class="i-play" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="7" y="5.5" width="3.6" height="13" rx="1.2" fill="currentColor"/><rect x="13.4" y="5.5" width="3.6" height="13" rx="1.2" fill="currentColor"/></svg></button>
+              <button type="button" id="rp-prev" class="rp-step" data-ia="replay.prev"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+              <div class="rp-track"><input type="range" id="rp-range" min="0" max="1" value="0" step="1" data-ia="replay.aria2"><i class="rp-mark" id="rp-mark" aria-hidden="true"></i></div>
+              <button type="button" id="rp-next" class="rp-step" data-ia="replay.next"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+              <span class="rp-move" id="rp-move" aria-live="polite"></span>
             </div>
-            <div class="moves" id="moves"></div>
           </div>
         </div>
 
@@ -2430,7 +2458,7 @@ fr: {
   'rv.opening': 'Ouverture : {o}', 'rv.openingOk': 'Bien vu !', 'rv.openingNo': 'Ta réponse : {o}', 'rv.openingSkip': 'Pas de réponse',
   'rv.move': 'Coup joué : {m}', 'rv.moveOk': 'C\'est le coup de la partie !', 'rv.moveNo': 'Ton coup : {m}', 'rv.moveSkip': 'Pas de réponse',
   'rv.elo': 'Elo Chessguessr', 'rv.life': 'Tu perds une vie : il fallait trouver au moins un joueur.', 'rv.lifeOk': 'Vie sauvée : au moins un joueur trouvé.',
-  next: 'Manche suivante', seeScore: 'Voir mon score', 'replay.first': 'Début de la partie', 'replay.prev': 'Coup précédent', 'replay.puz': 'Revenir à la position', 'replay.next': 'Coup suivant', 'replay.last': 'Fin de la partie', play: 'Lecture', pause: 'Pause', 'replay.aria': 'Lecture automatique',
+  next: 'Manche suivante', seeScore: 'Voir mon score', 'replay.first': 'Début de la partie', 'replay.prev': 'Coup précédent', 'replay.puz': 'Revenir à la position', 'replay.next': 'Coup suivant', 'replay.last': 'Fin de la partie', play: 'Lecture', pause: 'Pause', 'replay.aria2': 'Avancer dans la partie', 'replay.aria': 'Lecture automatique',
   'replay.here': 'La position de la manche', 'peek.here': 'Position à deviner', 'peek.back': '{n} {n:coup|coups} en arrière', 'peek.fwd': '{n} {n:coup|coups} en avant · bonus du coup perdu', 'peek.lost': 'Bonus perdu : tu as regardé la suite de la partie.', 'peek.backA': 'Coup précédent', 'peek.fwdA': 'Coup suivant', 'replay.move': '{i} coup sur {n}', 'replay.start': 'Position de départ',
   'champion.m': 'Champion du monde', 'champion.f': 'Championne du monde', 'born.m': 'né en {y}', 'born.f': 'née en {y}', titled: 'Joueur titré', 'pc.age': '{a} ans lors de cette partie', 'pc.games': '{n} {n:partie|parties} ici ({a}–{b})',
   'note.nc': 'Partie du championnat national : {c}.', 'note.young': '{p} n\'avait que {a} ans lors de cette partie.', 'note.gap': '{d} ans d\'écart entre les deux joueurs : {w} avait {aw} ans, {b} {ab} ans.',
@@ -2501,7 +2529,7 @@ en: {
   'rv.opening': 'Opening: {o}', 'rv.openingOk': 'Well spotted!', 'rv.openingNo': 'Your answer: {o}', 'rv.openingSkip': 'No answer',
   'rv.move': 'Move played: {m}', 'rv.moveOk': 'That\'s the game move!', 'rv.moveNo': 'Your move: {m}', 'rv.moveSkip': 'No answer',
   'rv.elo': 'Chessguessr rating', 'rv.life': 'You lose a life: you needed to find at least one player.', 'rv.lifeOk': 'Life saved: at least one player found.',
-  next: 'Next round', seeScore: 'See my score', 'replay.first': 'Start of the game', 'replay.prev': 'Previous move', 'replay.puz': 'Back to the position', 'replay.next': 'Next move', 'replay.last': 'End of the game', play: 'Play', pause: 'Pause', 'replay.aria': 'Autoplay',
+  next: 'Next round', seeScore: 'See my score', 'replay.first': 'Start of the game', 'replay.prev': 'Previous move', 'replay.puz': 'Back to the position', 'replay.next': 'Next move', 'replay.last': 'End of the game', play: 'Play', pause: 'Pause', 'replay.aria2': 'Move through the game', 'replay.aria': 'Autoplay',
   'replay.here': 'The round position', 'peek.here': 'Position to guess', 'peek.back': '{n} {n:move|moves} back', 'peek.fwd': '{n} {n:move|moves} ahead · move bonus lost', 'peek.lost': 'Bonus lost: you looked at what came next.', 'peek.backA': 'Previous move', 'peek.fwdA': 'Next move', 'replay.move': 'Move {i} of {n}', 'replay.start': 'Starting position',
   'champion.m': 'World champion', 'champion.f': 'World champion', 'born.m': 'born {y}', 'born.f': 'born {y}', titled: 'Titled player', 'pc.age': 'aged {a} in this game', 'pc.games': '{n} {n:game|games} here ({a}–{b})',
   'note.nc': 'National championship game: {c}.', 'note.young': '{p} was only {a} years old in this game.', 'note.gap': '{d} years between the players: {w} was {aw}, {b} was {ab}.',
@@ -2736,7 +2764,7 @@ I18N.de = {
   'rv.opening': 'Eröffnung: {o}', 'rv.openingOk': 'Gut erkannt!', 'rv.openingNo': 'Deine Antwort: {o}', 'rv.openingSkip': 'Keine Antwort',
   'rv.move': 'Gespielter Zug: {m}', 'rv.moveOk': 'Das ist der Partiezug!', 'rv.moveNo': 'Dein Zug: {m}', 'rv.moveSkip': 'Keine Antwort',
   'rv.elo': 'Chessguessr-Elo', 'rv.life': 'Du verlierst ein Leben: Du musstest mindestens einen Spieler finden.', 'rv.lifeOk': 'Leben gerettet: mindestens ein Spieler gefunden.',
-  next: 'Nächste Runde', seeScore: 'Meine Punkte ansehen', 'replay.first': 'Beginn der Partie', 'replay.prev': 'Vorheriger Zug', 'replay.puz': 'Zurück zur Stellung', 'replay.next': 'Nächster Zug', 'replay.last': 'Ende der Partie', play: 'Abspielen', pause: 'Pause', 'replay.aria': 'Automatisch abspielen',
+  next: 'Nächste Runde', seeScore: 'Meine Punkte ansehen', 'replay.first': 'Beginn der Partie', 'replay.prev': 'Vorheriger Zug', 'replay.puz': 'Zurück zur Stellung', 'replay.next': 'Nächster Zug', 'replay.last': 'Ende der Partie', play: 'Abspielen', pause: 'Pause', 'replay.aria2': 'Durch die Partie gehen', 'replay.aria': 'Automatisch abspielen',
   'replay.here': 'Die Stellung der Runde', 'peek.here': 'Zu erratende Stellung', 'peek.back': '{n} {n:Zug|Züge} zurück', 'peek.fwd': '{n} {n:Zug|Züge} vor · Zugbonus verloren', 'peek.lost': 'Bonus verloren: Du hast dir die Fortsetzung angesehen.', 'peek.backA': 'Vorheriger Zug', 'peek.fwdA': 'Nächster Zug', 'replay.move': 'Zug {i} von {n}', 'replay.start': 'Ausgangsstellung',
   'champion.m': 'Weltmeister', 'champion.f': 'Weltmeisterin', 'born.m': 'geboren {y}', 'born.f': 'geboren {y}', titled: 'Titelträger', 'pc.age': '{a} Jahre alt in dieser Partie', 'pc.games': '{n} {n:Partie|Partien} hier ({a}–{b})',
   'note.nc': 'Partie der Landesmeisterschaft: {c}.', 'note.young': '{p} war in dieser Partie erst {a} Jahre alt.', 'note.gap': '{d} Jahre Altersunterschied: {w} war {aw}, {b} {ab} Jahre alt.',
@@ -2890,7 +2918,7 @@ I18N.es = {
   'rv.opening': 'Apertura: {o}', 'rv.openingOk': '¡Bien visto!', 'rv.openingNo': 'Tu respuesta: {o}', 'rv.openingSkip': 'Sin respuesta',
   'rv.move': 'Jugada: {m}', 'rv.moveOk': '¡Es la jugada de la partida!', 'rv.moveNo': 'Tu jugada: {m}', 'rv.moveSkip': 'Sin respuesta',
   'rv.elo': 'Elo Chessguessr', 'rv.life': 'Pierdes una vida: había que acertar al menos un jugador.', 'rv.lifeOk': 'Vida salvada: al menos un jugador acertado.',
-  next: 'Siguiente ronda', seeScore: 'Ver mi puntuación', 'replay.first': 'Inicio de la partida', 'replay.prev': 'Jugada anterior', 'replay.puz': 'Volver a la posición', 'replay.next': 'Jugada siguiente', 'replay.last': 'Final de la partida', play: 'Reproducir', pause: 'Pausa', 'replay.aria': 'Reproducción automática',
+  next: 'Siguiente ronda', seeScore: 'Ver mi puntuación', 'replay.first': 'Inicio de la partida', 'replay.prev': 'Jugada anterior', 'replay.puz': 'Volver a la posición', 'replay.next': 'Jugada siguiente', 'replay.last': 'Final de la partida', play: 'Reproducir', pause: 'Pausa', 'replay.aria2': 'Avanzar por la partida', 'replay.aria': 'Reproducción automática',
   'replay.here': 'La posición de la ronda', 'peek.here': 'Posición que adivinar', 'peek.back': '{n} {n:jugada|jugadas} atrás', 'peek.fwd': '{n} {n:jugada|jugadas} adelante · bonus de la jugada perdido', 'peek.lost': 'Bonus perdido: has mirado la continuación.', 'peek.backA': 'Jugada anterior', 'peek.fwdA': 'Jugada siguiente', 'replay.move': 'Jugada {i} de {n}', 'replay.start': 'Posición inicial',
   'champion.m': 'Campeón del mundo', 'champion.f': 'Campeona del mundo', 'born.m': 'nacido en {y}', 'born.f': 'nacida en {y}', titled: 'Jugador titulado', 'pc.age': '{a} años en esta partida', 'pc.games': '{n} {n:partida|partidas} aquí ({a}–{b})',
   'note.nc': 'Partida del campeonato nacional: {c}.', 'note.young': '{p} solo tenía {a} años en esta partida.', 'note.gap': '{d} años de diferencia entre los jugadores: {w} tenía {aw} años, {b} {ab}.',
@@ -3044,7 +3072,7 @@ I18N.it = {
   'rv.opening': 'Apertura: {o}', 'rv.openingOk': 'Ben visto!', 'rv.openingNo': 'La tua risposta: {o}', 'rv.openingSkip': 'Nessuna risposta',
   'rv.move': 'Mossa giocata: {m}', 'rv.moveOk': 'È la mossa della partita!', 'rv.moveNo': 'La tua mossa: {m}', 'rv.moveSkip': 'Nessuna risposta',
   'rv.elo': 'Elo Chessguessr', 'rv.life': 'Perdi una vita: bisognava trovare almeno un giocatore.', 'rv.lifeOk': 'Vita salva: almeno un giocatore trovato.',
-  next: 'Turno successivo', seeScore: 'Vedi il mio punteggio', 'replay.first': 'Inizio della partita', 'replay.prev': 'Mossa precedente', 'replay.puz': 'Torna alla posizione', 'replay.next': 'Mossa successiva', 'replay.last': 'Fine della partita', play: 'Riproduci', pause: 'Pausa', 'replay.aria': 'Riproduzione automatica',
+  next: 'Turno successivo', seeScore: 'Vedi il mio punteggio', 'replay.first': 'Inizio della partita', 'replay.prev': 'Mossa precedente', 'replay.puz': 'Torna alla posizione', 'replay.next': 'Mossa successiva', 'replay.last': 'Fine della partita', play: 'Riproduci', pause: 'Pausa', 'replay.aria2': 'Scorri la partita', 'replay.aria': 'Riproduzione automatica',
   'replay.here': 'La posizione del turno', 'peek.here': 'Posizione da indovinare', 'peek.back': '{n} {n:mossa|mosse} indietro', 'peek.fwd': '{n} {n:mossa|mosse} avanti · bonus della mossa perso', 'peek.lost': 'Bonus perso: hai guardato il seguito della partita.', 'peek.backA': 'Mossa precedente', 'peek.fwdA': 'Mossa successiva', 'replay.move': 'Mossa {i} di {n}', 'replay.start': 'Posizione iniziale',
   'champion.m': 'Campione del mondo', 'champion.f': 'Campionessa del mondo', 'born.m': 'nato nel {y}', 'born.f': 'nata nel {y}', titled: 'Giocatore titolato', 'pc.age': '{a} anni in questa partita', 'pc.games': '{n} {n:partita|partite} qui ({a}–{b})',
   'note.nc': 'Partita del campionato nazionale: {c}.', 'note.young': '{p} aveva solo {a} anni in questa partita.', 'note.gap': '{d} anni di differenza tra i giocatori: {w} aveva {aw} anni, {b} {ab}.',
@@ -3198,7 +3226,7 @@ I18N.pt = {
   'rv.opening': 'Abertura: {o}', 'rv.openingOk': 'Bem visto!', 'rv.openingNo': 'Sua resposta: {o}', 'rv.openingSkip': 'Sem resposta',
   'rv.move': 'Lance jogado: {m}', 'rv.moveOk': 'É o lance da partida!', 'rv.moveNo': 'Seu lance: {m}', 'rv.moveSkip': 'Sem resposta',
   'rv.elo': 'Elo Chessguessr', 'rv.life': 'Você perde uma vida: era preciso achar pelo menos um jogador.', 'rv.lifeOk': 'Vida salva: pelo menos um jogador encontrado.',
-  next: 'Próxima rodada', seeScore: 'Ver minha pontuação', 'replay.first': 'Início da partida', 'replay.prev': 'Lance anterior', 'replay.puz': 'Voltar à posição', 'replay.next': 'Próximo lance', 'replay.last': 'Fim da partida', play: 'Reproduzir', pause: 'Pausar', 'replay.aria': 'Reprodução automática',
+  next: 'Próxima rodada', seeScore: 'Ver minha pontuação', 'replay.first': 'Início da partida', 'replay.prev': 'Lance anterior', 'replay.puz': 'Voltar à posição', 'replay.next': 'Próximo lance', 'replay.last': 'Fim da partida', play: 'Reproduzir', pause: 'Pausar', 'replay.aria2': 'Avançar pela partida', 'replay.aria': 'Reprodução automática',
   'replay.here': 'A posição da rodada', 'peek.here': 'Posição a adivinhar', 'peek.back': '{n} {n:lance|lances} atrás', 'peek.fwd': '{n} {n:lance|lances} à frente · bônus do lance perdido', 'peek.lost': 'Bônus perdido: você olhou a continuação.', 'peek.backA': 'Lance anterior', 'peek.fwdA': 'Próximo lance', 'replay.move': 'Lance {i} de {n}', 'replay.start': 'Posição inicial',
   'champion.m': 'Campeão mundial', 'champion.f': 'Campeã mundial', 'born.m': 'nascido em {y}', 'born.f': 'nascida em {y}', titled: 'Jogador titulado', 'pc.age': '{a} anos nesta partida', 'pc.games': '{n} {n:partida|partidas} aqui ({a}–{b})',
   'note.nc': 'Partida do campeonato nacional: {c}.', 'note.young': '{p} tinha apenas {a} anos nesta partida.', 'note.gap': '{d} anos de diferença entre os jogadores: {w} tinha {aw} anos, {b} {ab}.',
@@ -3352,7 +3380,7 @@ I18N.ru = {
   'rv.opening': 'Дебют: {o}', 'rv.openingOk': 'Верно!', 'rv.openingNo': 'Ваш ответ: {o}', 'rv.openingSkip': 'Нет ответа',
   'rv.move': 'Сыгранный ход: {m}', 'rv.moveOk': 'Это ход из партии!', 'rv.moveNo': 'Ваш ход: {m}', 'rv.moveSkip': 'Нет ответа',
   'rv.elo': 'Рейтинг Chessguessr', 'rv.life': 'Вы теряете жизнь: нужно было угадать хотя бы одного игрока.', 'rv.lifeOk': 'Жизнь сохранена: хотя бы один игрок угадан.',
-  next: 'Следующий раунд', seeScore: 'Мой результат', 'replay.first': 'Начало партии', 'replay.prev': 'Предыдущий ход', 'replay.puz': 'Вернуться к позиции', 'replay.next': 'Следующий ход', 'replay.last': 'Конец партии', play: 'Воспроизвести', pause: 'Пауза', 'replay.aria': 'Автопроигрывание',
+  next: 'Следующий раунд', seeScore: 'Мой результат', 'replay.first': 'Начало партии', 'replay.prev': 'Предыдущий ход', 'replay.puz': 'Вернуться к позиции', 'replay.next': 'Следующий ход', 'replay.last': 'Конец партии', play: 'Воспроизвести', pause: 'Пауза', 'replay.aria2': 'Ход партии', 'replay.aria': 'Автопроигрывание',
   'replay.here': 'Позиция раунда', 'peek.here': 'Позиция для угадывания', 'peek.back': 'на {n} {n:ход|хода|ходов} назад', 'peek.fwd': 'на {n} {n:ход|хода|ходов} вперёд · бонус за ход потерян', 'peek.lost': 'Бонус потерян: вы посмотрели продолжение партии.', 'peek.backA': 'Предыдущий ход', 'peek.fwdA': 'Следующий ход', 'replay.move': 'Ход {i} из {n}', 'replay.start': 'Начальная позиция',
   'champion.m': 'Чемпион мира', 'champion.f': 'Чемпионка мира', 'born.m': 'родился в {y}', 'born.f': 'родилась в {y}', titled: 'Титулованный игрок', 'pc.age': '{a} {a:год|года|лет} в этой партии', 'pc.games': '{n} {n:партия|партии|партий} здесь ({a}–{b})',
   'note.nc': 'Партия национального чемпионата: {c}.', 'note.young': '{p} было всего {a} {a:год|года|лет} в этой партии.', 'note.gap': 'Разница в возрасте {d} {d:год|года|лет}: {w} было {aw}, {b} — {ab}.',
@@ -4028,7 +4056,6 @@ function applyI18n() {
   const ls = document.querySelector('#lang-sel'); if (ls) ls.value = LANG;
   document.querySelectorAll('#lang-seg [data-lang]').forEach(b => b.classList.toggle('on', b.dataset.lang === LANG));
   const md = document.querySelector('meta[name="description"]'); if (md) md.content = t('meta.desc');
-  if (!RP.auto) $('#rp-play').textContent = t('play');
   if (S.meta) { buildTrack($('#track-guess'), true); buildTrack($('#track-reveal'), false); renderElo(); }
 }
 
@@ -4492,6 +4519,7 @@ async function startRound() {
   const bdEl = $('#board'); bdEl.classList.remove('fresh'); void bdEl.offsetWidth; bdEl.classList.add('fresh');   // new position fades in (180 ms)
   $('#board').classList.toggle('pick', !!g.hasNext);
   const toMove = S.mirror ? (g.f.split(' ')[1] === 'w' ? 'b' : 'w') : g.f.split(' ')[1];
+  $('#turn').hidden = false;
   $('#turn').innerHTML = `<i class="${toMove}"></i> ${t('turn', { c: toMove === 'w' ? t('white') : t('black'), n: ord(+(g.f.split(' ')[5] || Math.floor(g.p / 2) + 1)) })}`;
   const endless = roundsCount() === Infinity;
   $('#hud-round').textContent = endless ? `${S.cur + 1}` : `${S.cur + 1}/${roundsCount()}`;
@@ -4962,7 +4990,8 @@ function drawArrow(el, u, enter) {
   const flip = el.classList.contains('flip'), xy = a => { const i = sq(a), r = i >> 3, c = i & 7; return flip ? [7 - c + .5, 7 - r + .5] : [c + .5, r + .5]; };
   const [x1, y1] = xy(u.slice(0, 2)), [x2, y2] = xy(u.slice(2, 4)), d = Math.hypot(x2 - x1, y2 - y1) || 1;
   const ex = x2 - (x2 - x1) / d * .42, ey = y2 - (y2 - y1) / d * .42;   // the line stops under the arrow head
-  el.insertAdjacentHTML('beforeend', `<svg class="arrow${enter ? ' enter' : ''}" style="transform-origin:${x1 / 8 * 100}% ${y1 / 8 * 100}%" viewBox="0 0 8 8" aria-hidden="true"><defs><marker id="ah" markerWidth="3.2" markerHeight="3.2" refX="1.1" refY="1.6" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L3.2,1.6 L0,3.2 z"/></marker></defs><line x1="${x1}" y1="${y1}" x2="${ex}" y2="${ey}" marker-end="url(#ah)"/></svg>`);
+  const sx = x1 + (x2 - x1) / d * .34, sy = y1 + (y2 - y1) / d * .34;   // and starts at the edge of the piece, so the piece stays visible
+  el.insertAdjacentHTML('beforeend', `<svg class="arrow${enter ? ' enter' : ''}" style="transform-origin:${x1 / 8 * 100}% ${y1 / 8 * 100}%" viewBox="0 0 8 8" aria-hidden="true"><defs><marker id="ah" markerWidth="3.2" markerHeight="3.2" refX="1.1" refY="1.6" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L3.2,1.6 L0,3.2 z"/></marker></defs><line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" marker-end="url(#ah)"/></svg>`);
 }
 /* ---------- replay ---------- */
 const RP = { pos: [], uci: [], san: [], i: 0, puz: 0, auto: null };
@@ -4970,11 +4999,17 @@ function setupReplay(g) {
   RP.uci = g.m.trim().split(' '); RP.san = g.n.split(' '); RP.puz = g.p;
   RP.pos = [parseFen(START)];
   for (const u of RP.uci) RP.pos.push(applyUci(RP.pos[RP.pos.length - 1], u));
-  let h = '';
-  RP.san.forEach((mv, i) => { if (i % 2 === 0) h += `<span class="n">${i / 2 + 1}.</span>`; h += `<button type="button" data-ply="${i + 1}" class="${i + 1 === g.p ? 'puz' : ''}">${esc(figSan(mv, i))}</button> `; });
-  $('#moves').innerHTML = h;
+  const r = $('#rp-range'); r.max = RP.pos.length - 1;
+  $('#rp-mark').style.setProperty('--at', RP.puz / Math.max(1, RP.pos.length - 1));
+  $('#turn').hidden = true;   // the move under the bar says where we are
   $('#replay-box').hidden = false;
   RP.i = g.p; goPly(g.p, true);
+}
+/* the move just played, in figurine notation: "23. ♘f3" or "23… ♞f6" */
+function rpLabel(i) {
+  if (i === 0) return t('replay.start');
+  const n = Math.ceil(i / 2);
+  return `<span class="n">${n}${i % 2 ? '.' : '…'}</span>${esc(figSan(RP.san[i - 1], i - 1))}`;
 }
 function goPly(i, silent) {
   const prev = RP.i;
@@ -4988,21 +5023,21 @@ function goPly(i, silent) {
   if (!silent && RP.i !== prev) FX.play('move');
   // at the position of the round, an arrow shows the move that was really played next
   if (RP.i === RP.puz && RP.uci[RP.puz]) drawArrow(el, RP.uci[RP.puz], silent);   // eases in only when the answer first appears
-  const moves = $('#moves');
-  moves.querySelectorAll('button.cur').forEach(b => b.classList.remove('cur'));
-  const cur = moves.querySelector(`button[data-ply="${RP.i}"]`);
-  if (cur) { cur.classList.add('cur'); const top = cur.offsetTop - moves.offsetTop; if (top < moves.scrollTop || top > moves.scrollTop + moves.clientHeight - 24) moves.scrollTop = top - 40; }
-  const toMove = RP.i % 2 === 0 ? 'w' : 'b';
-  $('#turn').innerHTML = `<i class="${toMove}"></i> ` + (RP.i === RP.puz ? t('replay.here') : RP.i === 0 ? t('replay.start') : t('replay.move', { i: ord(Math.ceil(RP.i / 2)), n: Math.ceil(RP.uci.length / 2) }));
+  const r = $('#rp-range'); r.value = RP.i;
+  r.style.setProperty('--p', RP.i / Math.max(1, RP.pos.length - 1));
+  r.setAttribute('aria-valuetext', RP.i === 0 ? t('replay.start') : t('replay.move', { i: ord(Math.ceil(RP.i / 2)), n: Math.ceil(RP.uci.length / 2) }));
+  $('#rp-move').innerHTML = rpLabel(RP.i);
+  $('#rp-mark').classList.toggle('on', RP.i === RP.puz);
+  $('#rp-prev').disabled = RP.i === 0; $('#rp-next').disabled = RP.i >= RP.pos.length - 1;
   if (RP.i >= RP.pos.length - 1) stopAuto();
 }
 function toggleAuto() {
   if (RP.auto) { stopAuto(); return; }
   if (RP.i >= RP.pos.length - 1) goPly(0);
-  $('#rp-play').textContent = t('pause');
+  $('#rp-play').classList.add('on'); $('#rp-play').setAttribute('aria-pressed', 'true');
   RP.auto = setInterval(() => goPly(RP.i + 1), 750);
 }
-function stopAuto() { if (RP.auto) clearInterval(RP.auto); RP.auto = null; const b = $('#rp-play'); if (b) b.textContent = t('play'); }
+function stopAuto() { if (RP.auto) clearInterval(RP.auto); RP.auto = null; const b = $('#rp-play'); if (b) { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); } }
 
 /* ---------- results ---------- */
 // share grid: 3 squares per round (White, Black, year): green = right, yellow = close, red = wrong
@@ -5592,13 +5627,11 @@ async function boot() {
   $('#skip-year').addEventListener('click', () => setSkip('year', !S.guess.ySkip));
   $('#names-field').addEventListener('input', () => { if ($('#skip-names').classList.contains('on')) setSkip('names', false); });
   $('#next').addEventListener('click', nextRound);
-  $('#rp-first').addEventListener('click', () => { stopAuto(); goPly(0); });
   $('#rp-prev').addEventListener('click', () => { stopAuto(); goPly(RP.i - 1); });
-  $('#rp-puz').addEventListener('click', () => { stopAuto(); goPly(RP.puz); });
   $('#rp-next').addEventListener('click', () => { stopAuto(); goPly(RP.i + 1); });
-  $('#rp-last').addEventListener('click', () => { stopAuto(); goPly(RP.pos.length - 1); });
   $('#rp-play').addEventListener('click', toggleAuto);
-  $('#moves').addEventListener('click', e => { const b = e.target.closest('[data-ply]'); if (b) { stopAuto(); goPly(+b.dataset.ply); } });
+  $('#rp-range').addEventListener('input', e => { stopAuto(); let v = +e.target.value; if (Math.abs(v - RP.puz) <= 1) v = RP.puz; goPly(v); });   // the round position "catches" the thumb
+  $('#rp-mark').addEventListener('click', () => { stopAuto(); goPly(RP.puz); });
   document.addEventListener('keydown', e => {
     if (!$('#tour').hidden && e.key === 'Escape') { endTour(); return; }
     if ($('#replay-box').hidden || $('#round').hidden || e.target.tagName === 'INPUT') return;
