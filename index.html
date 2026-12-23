@@ -1699,6 +1699,21 @@ svg.li { display: block; width: 26px; height: 26px; fill: none; stroke: currentC
 dialog.leave .btn.wide { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 54px; }
 dialog.leave .btn + .btn { margin-top: 10px; }
 
+/* phone: tap the board to see it large, over the answers */
+.zoom-in, .zoom-move, .zoom-out { display: none; }
+@media (max-width: 820px) {
+  #round .round.can-zoom:not(.zoomed) > .board-col { position: relative; top: 0; }
+  #round .round.can-zoom:not(.zoomed) > .board-col > #board { cursor: zoom-in; }
+  #round .round.can-zoom:not(.zoomed) .zoom-in { display: grid; place-items: center; position: absolute; top: 0; left: calc(50% + var(--board) / 2 + 2px); width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--accent, #ffd30e); cursor: pointer; }
+  #round .round.zoomed:has(> #guess-sheet:not([hidden])) > .board-col { position: fixed; z-index: 30; inset: calc(var(--head-h) + 1px + var(--dock, 0px)) 0 0; width: auto; padding: 0; gap: 14px; justify-content: center; background: var(--bg); }
+  #round .round.zoomed:has(> #guess-sheet:not([hidden])) > .board-col > #board { width: min(100cqw - 16px, 100cqh - 150px); }
+  #round .round.zoomed .zoom-move:not([hidden]) { display: block; margin: 0; min-height: 24px; font: 500 16px/24px var(--f-ui); color: var(--ink-2); text-align: center; }
+  #round .round.zoomed .zoom-move em { color: var(--good, #4fd18b); font-style: normal; font-weight: 600; }
+  #round .round.zoomed .zoom-out { display: flex; align-items: center; justify-content: center; width: min(100% - 32px, 420px); min-height: 50px; flex: none; }
+  #round .round.zoomed > #guess-sheet { visibility: hidden; }
+}
+.zoom-move [data-undo] { padding: 12px; margin: -12px 0; }
+
 /* Chessguessr online screens (online.js). "Bulletin de tournoi" look: hairline rules, no shadows on content,
    radius var(--r) at most, Archivo (--f-ui) for labels and figures. Only design tokens from style.css. */
 :where(section).on { max-width: 980px; margin: 0 auto; padding: 28px 16px 120px; }
@@ -2165,7 +2180,10 @@ tr.me .hpbar i { background: var(--accent); }
       <div class="round">
         <div class="board-col">
           <div class="board" id="board" data-ia="round.aria"></div>
+          <button type="button" class="zoom-in" id="zoom-in" data-ia="zoom.in"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button>
           <div class="turn" id="turn"></div>
+          <p class="zoom-move" id="zoom-move"></p>
+          <button type="button" class="btn wide zoom-out" id="zoom-out" data-i="zoom.out"></button>
           <div class="peek" id="peek" hidden>
             <button type="button" id="peek-back" data-ia="peek.backA"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6l-8 6 8 6z" fill="currentColor"/></svg></button>
             <span id="peek-txt"></span>
@@ -2544,6 +2562,7 @@ fr: {
   'lvl.0': 'Débutant', 'lvl.1': 'Amateur', 'lvl.2': 'Joueur de club', 'lvl.3': 'Joueur confirmé', 'lvl.4': 'Expert', 'lvl.5': 'Candidat maître', 'lvl.6': 'Maître FIDE', 'lvl.7': 'Maître international', 'lvl.8': 'Grand maître', 'lvl.9': 'Grand Maître de l\'Histoire', 'lvl.10': 'Champion du monde',
   'pk.count': '{n} {n:joueur|joueurs}', 'pk.more': 'Plus de 60 joueurs', 'pk.type': 'Tape au moins 2 lettres du nom', 'pk.none': 'Aucun joueur de la base ne correspond',
   'daily.noOpts': 'Partie du jour : les options sont désactivées, pour que tout le monde joue à armes égales.',
+  'zoom.in': 'Agrandir l\'échiquier', 'zoom.out': 'Revenir à mes réponses',
   'leave.h': 'Quitter la partie ?', 'leave.p': 'Ta partie en cours sera perdue.', 'leave.stay': 'Continuer la partie', 'leave.go': 'Quitter',
   'grp.back': 'Retour', 'grp.themes': 'Thèmes', 'grp.themesSub': 'Une époque, un titre, une joueuse…', 'grp.challenges': 'Défis', 'grp.challengesSub': 'Survie, série et jeux à part.', 'grp.experts': 'Pour les connaisseurs', 'grp.expertsSub': 'Un pays, les championnats, les maîtres.', 'skip.label': 'Je ne sais pas', 'skip.done': 'Passé (appuie pour annuler)', 'extras.label': 'Bonus (facultatif)', 'ps.go': 'Lancer la partie', 'bareme.show': 'Voir le barème complet', 'bareme.sub': 'Ce que rapporte chaque réponse, mode par mode.', 'live': 'vies', 'challenge.textEndless': '<strong>{n}</strong> te défie : <strong>{s}</strong> en mode {m}. À toi de faire mieux.', 'challenge.textAp': '<strong>{n}</strong> te défie : <strong>{s} points</strong> en mode {m}. Mêmes parties pour toi.',
   'duel.rounds': '{n} manches', 'duel.rematch': 'Revanche contre {n}', 'duel.rematchH': 'Envoie ta revanche à {n}', 'duel.round': 'Manche', 'duel.winR': 'Tu gagnes : {a} contre {b} !', 'duel.loseR': '{n} gagne : {b} contre {a}.', 'res.challengeEndless': 'Défie un ami de faire mieux', 'res.recapAp': 'Partie', 'ix.recap': 'Joueur', 'ix.okShort': 'trouvé', 'ix.noShort': 'raté',
@@ -2616,6 +2635,7 @@ en: {
   'lvl.0': 'Beginner', 'lvl.1': 'Amateur', 'lvl.2': 'Club player', 'lvl.3': 'Strong club player', 'lvl.4': 'Expert', 'lvl.5': 'Candidate Master', 'lvl.6': 'FIDE Master', 'lvl.7': 'International Master', 'lvl.8': 'Grandmaster', 'lvl.9': 'Grandmaster of History', 'lvl.10': 'World Champion',
   'pk.count': '{n} {n:player|players}', 'pk.more': 'More than 60 players', 'pk.type': 'Type at least 2 letters of the name', 'pk.none': 'No player in the database matches',
   'daily.noOpts': 'Daily game: options are switched off so everyone plays on equal terms.',
+  'zoom.in': 'Enlarge the board', 'zoom.out': 'Back to my answers',
   'leave.h': 'Leave the game?', 'leave.p': 'The game you are playing will be lost.', 'leave.stay': 'Keep playing', 'leave.go': 'Leave',
   'grp.back': 'Back', 'grp.themes': 'Themes', 'grp.themesSub': 'An era, a title, a woman player…', 'grp.challenges': 'Challenges', 'grp.challengesSub': 'Survival, streak and special games.', 'grp.experts': 'For connoisseurs', 'grp.expertsSub': 'A country, championships, masters.', 'skip.label': "I don't know", 'skip.done': 'Skipped (tap to undo)', 'extras.label': 'Bonus (optional)', 'ps.go': 'Start the game', 'bareme.show': 'Show the full points table', 'bareme.sub': 'What each answer is worth, mode by mode.', 'live': 'lives', 'challenge.textEndless': '<strong>{n}</strong> challenges you: <strong>{s}</strong> in {m} mode. Can you beat it?', 'challenge.textAp': '<strong>{n}</strong> challenges you: <strong>{s} points</strong> in {m} mode. Same games for you.',
   'duel.rounds': '{n} rounds', 'duel.rematch': 'Rematch {n}', 'duel.rematchH': 'Send your rematch to {n}', 'duel.round': 'Round', 'duel.winR': 'You win: {a} to {b}!', 'duel.loseR': '{n} wins: {b} to {a}.', 'res.challengeEndless': 'Challenge a friend to beat it', 'res.recapAp': 'Game', 'ix.recap': 'Player', 'ix.okShort': 'found', 'ix.noShort': 'missed',
@@ -2852,6 +2872,7 @@ I18N.de = {
   'lvl.0': 'Anfänger', 'lvl.1': 'Amateur', 'lvl.2': 'Vereinsspieler', 'lvl.3': 'Erfahrener Spieler', 'lvl.4': 'Experte', 'lvl.5': 'Meisterkandidat', 'lvl.6': 'FIDE-Meister', 'lvl.7': 'Internationaler Meister', 'lvl.8': 'Großmeister', 'lvl.9': 'Großmeister der Geschichte', 'lvl.10': 'Weltmeister',
   'pk.count': '{n} {n:Spieler|Spieler}', 'pk.more': 'Mehr als 60 Spieler', 'pk.type': 'Tippe mindestens 2 Buchstaben des Namens', 'pk.none': 'Kein Spieler der Datenbank passt',
   'daily.noOpts': 'Partie des Tages: Die Optionen sind abgeschaltet, damit alle unter gleichen Bedingungen spielen.',
+  'zoom.in': 'Brett vergrößern', 'zoom.out': 'Zurück zu meinen Antworten',
   'leave.h': 'Partie verlassen?', 'leave.p': 'Deine laufende Partie geht verloren.', 'leave.stay': 'Weiterspielen', 'leave.go': 'Verlassen',
   'grp.back': 'Zurück', 'grp.themes': 'Themen', 'grp.themesSub': 'Eine Epoche, ein Titel, eine Spielerin…', 'grp.challenges': 'Herausforderungen', 'grp.challengesSub': 'Überleben, Serie und besondere Spiele.', 'grp.experts': 'Für Kenner', 'grp.expertsSub': 'Ein Land, Meisterschaften, Meister.', 'skip.label': 'Weiß ich nicht', 'skip.done': 'Übersprungen (tippen zum Ändern)', 'extras.label': 'Bonus (freiwillig)', 'ps.go': 'Spiel starten', 'bareme.show': 'Vollständige Punktetabelle anzeigen', 'bareme.sub': 'Was jede Antwort wert ist, Modus für Modus.', 'live': 'Leben', 'challenge.textEndless': '<strong>{n}</strong> fordert dich heraus: <strong>{s}</strong> im Modus {m}. Schaffst du mehr?', 'challenge.textAp': '<strong>{n}</strong> fordert dich heraus: <strong>{s} Punkte</strong> im Modus {m}. Dieselben Partien für dich.',
   'duel.rounds': '{n} Runden', 'duel.rematch': 'Revanche gegen {n}', 'duel.rematchH': 'Schicke {n} deine Revanche', 'duel.round': 'Runde', 'duel.winR': 'Du gewinnst: {a} zu {b}!', 'duel.loseR': '{n} gewinnt: {b} zu {a}.', 'res.challengeEndless': 'Fordere einen Freund heraus, es besser zu machen', 'res.recapAp': 'Partie', 'ix.recap': 'Spieler', 'ix.okShort': 'gefunden', 'ix.noShort': 'verpasst',
@@ -3007,6 +3028,7 @@ I18N.es = {
   'lvl.0': 'Principiante', 'lvl.1': 'Aficionado', 'lvl.2': 'Jugador de club', 'lvl.3': 'Jugador experimentado', 'lvl.4': 'Experto', 'lvl.5': 'Candidato a maestro', 'lvl.6': 'Maestro FIDE', 'lvl.7': 'Maestro internacional', 'lvl.8': 'Gran maestro', 'lvl.9': 'Gran Maestro de la Historia', 'lvl.10': 'Campeón del mundo',
   'pk.count': '{n} {n:jugador|jugadores}', 'pk.more': 'Más de 60 jugadores', 'pk.type': 'Escribe al menos 2 letras del nombre', 'pk.none': 'Ningún jugador de la base coincide',
   'daily.noOpts': 'Partida del día: las opciones están desactivadas para que todos jueguen en igualdad.',
+  'zoom.in': 'Ampliar el tablero', 'zoom.out': 'Volver a mis respuestas',
   'leave.h': '¿Salir de la partida?', 'leave.p': 'Perderás la partida en curso.', 'leave.stay': 'Seguir jugando', 'leave.go': 'Salir',
   'grp.back': 'Volver', 'grp.themes': 'Temas', 'grp.themesSub': 'Una época, un título, una jugadora…', 'grp.challenges': 'Desafíos', 'grp.challengesSub': 'Supervivencia, racha y juegos aparte.', 'grp.experts': 'Para entendidos', 'grp.expertsSub': 'Un país, campeonatos, maestros.', 'skip.label': 'No lo sé', 'skip.done': 'Saltado (toca para deshacer)', 'extras.label': 'Bonus (opcional)', 'ps.go': 'Empezar la partida', 'bareme.show': 'Ver la tabla de puntos completa', 'bareme.sub': 'Lo que vale cada respuesta, modo por modo.', 'live': 'vidas', 'challenge.textEndless': '<strong>{n}</strong> te desafía: <strong>{s}</strong> en modo {m}. ¿Puedes superarlo?', 'challenge.textAp': '<strong>{n}</strong> te desafía: <strong>{s} puntos</strong> en modo {m}. Las mismas partidas para ti.',
   'duel.rounds': '{n} rondas', 'duel.rematch': 'Revancha contra {n}', 'duel.rematchH': 'Envía tu revancha a {n}', 'duel.round': 'Ronda', 'duel.winR': '¡Ganas: {a} a {b}!', 'duel.loseR': '{n} gana: {b} a {a}.', 'res.challengeEndless': 'Desafía a un amigo a superarlo', 'res.recapAp': 'Partida', 'ix.recap': 'Jugador', 'ix.okShort': 'acertada', 'ix.noShort': 'fallada',
@@ -3162,6 +3184,7 @@ I18N.it = {
   'lvl.0': 'Principiante', 'lvl.1': 'Dilettante', 'lvl.2': 'Giocatore di circolo', 'lvl.3': 'Giocatore esperto', 'lvl.4': 'Esperto', 'lvl.5': 'Candidato maestro', 'lvl.6': 'Maestro FIDE', 'lvl.7': 'Maestro internazionale', 'lvl.8': 'Grande maestro', 'lvl.9': 'Grande Maestro della Storia', 'lvl.10': 'Campione del mondo',
   'pk.count': '{n} {n:giocatore|giocatori}', 'pk.more': 'Più di 60 giocatori', 'pk.type': 'Scrivi almeno 2 lettere del nome', 'pk.none': 'Nessun giocatore del database corrisponde',
   'daily.noOpts': 'Partita del giorno: le opzioni sono disattivate perché tutti giochino ad armi pari.',
+  'zoom.in': 'Ingrandisci la scacchiera', 'zoom.out': 'Torna alle mie risposte',
   'leave.h': 'Uscire dalla partita?', 'leave.p': 'La partita in corso andrà persa.', 'leave.stay': 'Continua a giocare', 'leave.go': 'Esci',
   'grp.back': 'Indietro', 'grp.themes': 'Temi', 'grp.themesSub': 'Un\'epoca, un titolo, una giocatrice…', 'grp.challenges': 'Sfide', 'grp.challengesSub': 'Sopravvivenza, serie e giochi speciali.', 'grp.experts': 'Per intenditori', 'grp.expertsSub': 'Un paese, i campionati, i maestri.', 'skip.label': 'Non lo so', 'skip.done': 'Saltato (tocca per annullare)', 'extras.label': 'Bonus (facoltativo)', 'ps.go': 'Inizia la partita', 'bareme.show': 'Vedi la tabella completa dei punti', 'bareme.sub': 'Quanto vale ogni risposta, modalità per modalità.', 'live': 'vite', 'challenge.textEndless': '<strong>{n}</strong> ti sfida: <strong>{s}</strong> in modalità {m}. Riesci a fare meglio?', 'challenge.textAp': '<strong>{n}</strong> ti sfida: <strong>{s} punti</strong> in modalità {m}. Le stesse partite per te.',
   'duel.rounds': '{n} turni', 'duel.rematch': 'Rivincita contro {n}', 'duel.rematchH': 'Manda la tua rivincita a {n}', 'duel.round': 'Turno', 'duel.winR': 'Vinci: {a} a {b}!', 'duel.loseR': '{n} vince: {b} a {a}.', 'res.challengeEndless': 'Sfida un amico a fare meglio', 'res.recapAp': 'Partita', 'ix.recap': 'Giocatore', 'ix.okShort': 'trovata', 'ix.noShort': 'mancata',
@@ -3317,6 +3340,7 @@ I18N.pt = {
   'lvl.0': 'Iniciante', 'lvl.1': 'Amador', 'lvl.2': 'Jogador de clube', 'lvl.3': 'Jogador experiente', 'lvl.4': 'Especialista', 'lvl.5': 'Candidato a mestre', 'lvl.6': 'Mestre FIDE', 'lvl.7': 'Mestre internacional', 'lvl.8': 'Grande mestre', 'lvl.9': 'Grande Mestre da História', 'lvl.10': 'Campeão mundial',
   'pk.count': '{n} {n:jogador|jogadores}', 'pk.more': 'Mais de 60 jogadores', 'pk.type': 'Digite pelo menos 2 letras do nome', 'pk.none': 'Nenhum jogador da base corresponde',
   'daily.noOpts': 'Partida do dia: as opções estão desativadas para que todos joguem em igualdade.',
+  'zoom.in': 'Ampliar o tabuleiro', 'zoom.out': 'Voltar às minhas respostas',
   'leave.h': 'Sair da partida?', 'leave.p': 'A partida em andamento será perdida.', 'leave.stay': 'Continuar jogando', 'leave.go': 'Sair',
   'grp.back': 'Voltar', 'grp.themes': 'Temas', 'grp.themesSub': 'Uma época, um título, uma jogadora…', 'grp.challenges': 'Desafios', 'grp.challengesSub': 'Sobrevivência, sequência e jogos especiais.', 'grp.experts': 'Para conhecedores', 'grp.expertsSub': 'Um país, campeonatos, mestres.', 'skip.label': 'Não sei', 'skip.done': 'Pulado (toque para desfazer)', 'extras.label': 'Bônus (opcional)', 'ps.go': 'Começar a partida', 'bareme.show': 'Ver a tabela completa de pontos', 'bareme.sub': 'Quanto vale cada resposta, modo por modo.', 'live': 'vidas', 'challenge.textEndless': '<strong>{n}</strong> desafia você: <strong>{s}</strong> no modo {m}. Consegue fazer melhor?', 'challenge.textAp': '<strong>{n}</strong> desafia você: <strong>{s} pontos</strong> no modo {m}. As mesmas partidas para você.',
   'duel.rounds': '{n} rodadas', 'duel.rematch': 'Revanche contra {n}', 'duel.rematchH': 'Envie sua revanche para {n}', 'duel.round': 'Rodada', 'duel.winR': 'Você vence: {a} a {b}!', 'duel.loseR': '{n} vence: {b} a {a}.', 'res.challengeEndless': 'Desafie um amigo a fazer melhor', 'res.recapAp': 'Partida', 'ix.recap': 'Jogador', 'ix.okShort': 'achou', 'ix.noShort': 'errou',
@@ -3472,6 +3496,7 @@ I18N.ru = {
   'lvl.0': 'Новичок', 'lvl.1': 'Любитель', 'lvl.2': 'Клубный игрок', 'lvl.3': 'Опытный игрок', 'lvl.4': 'Эксперт', 'lvl.5': 'Кандидат в мастера', 'lvl.6': 'Мастер ФИДЕ', 'lvl.7': 'Международный мастер', 'lvl.8': 'Гроссмейстер', 'lvl.9': 'Гроссмейстер истории', 'lvl.10': 'Чемпион мира',
   'pk.count': '{n} {n:игрок|игрока|игроков}', 'pk.more': 'Больше 60 игроков', 'pk.type': 'Введите хотя бы 2 буквы имени', 'pk.none': 'В базе нет подходящего игрока',
   'daily.noOpts': 'Партия дня: опции отключены, чтобы все играли в равных условиях.',
+  'zoom.in': 'Увеличить доску', 'zoom.out': 'Вернуться к ответам',
   'leave.h': 'Выйти из игры?', 'leave.p': 'Текущая игра будет потеряна.', 'leave.stay': 'Продолжить игру', 'leave.go': 'Выйти',
   'grp.back': 'Назад', 'grp.themes': 'Темы', 'grp.themesSub': 'Эпоха, титул, шахматистка…', 'grp.challenges': 'Испытания', 'grp.challengesSub': 'Выживание, серия и особые игры.', 'grp.experts': 'Для знатоков', 'grp.expertsSub': 'Страна, чемпионаты, мастера.', 'skip.label': 'Не знаю', 'skip.done': 'Пропущено (нажмите для отмены)', 'extras.label': 'Бонусы (по желанию)', 'ps.go': 'Начать партию', 'bareme.show': 'Показать полную таблицу очков', 'bareme.sub': 'Сколько стоит каждый ответ, режим за режимом.', 'live': 'жизни', 'challenge.textEndless': '<strong>{n}</strong> бросает вам вызов: <strong>{s}</strong> в режиме «{m}». Сможете лучше?', 'challenge.textAp': '<strong>{n}</strong> бросает вам вызов: <strong>{s} очков</strong> в режиме «{m}». Те же партии для вас.',
   'duel.rounds': '{n} {n:раунд|раунда|раундов}', 'duel.rematch': 'Реванш против {n}', 'duel.rematchH': 'Отправьте реванш игроку {n}', 'duel.round': 'Раунд', 'duel.winR': 'Вы выиграли: {a} против {b}!', 'duel.loseR': '{n} выигрывает: {b} против {a}.', 'res.challengeEndless': 'Бросьте другу вызов превзойти вас', 'res.recapAp': 'Партия', 'ix.recap': 'Игрок', 'ix.okShort': 'найдена', 'ix.noShort': 'мимо',
@@ -4478,6 +4503,7 @@ function leaveScreen() { try { if (history.state && history.state.cg) { homePop 
 function onBack() {
   if (homePop) { homePop = false; if (!$('#home').hidden) try { history.replaceState(null, '', homeUrl()); } catch {} return; }
   if (history.state && history.state.cg) return;   // Forward: nothing to restore
+  if (ZOOM.on) { enterScreen(); zoomBoard(false); return; }
   if (gameRunning()) { enterScreen(); askLeave(); return; }
   if ($('#home').hidden && $('#loading').hidden) { stopAuto(); renderHome(); }
 }
@@ -4733,9 +4759,40 @@ function moveText(g, u) {
   return `${p && FIG[p[0]][p[1]] ? FIG[p[0]][p[1]] + '\uFE0E' : ''} ${u.slice(0, 2)}–${u.slice(2, 4)}`.trim();
 }
 function renderMoveStatus() {
-  const g = S.rounds[S.cur], el = $('#move-status');
+  const g = S.rounds[S.cur], el = $('#move-status'), zm = $('#zoom-move');
+  zm.hidden = !g.hasNext;
+  zm.innerHTML = S.guess.mv ? `<strong>${esc(t('bonus.yourMove', { m: moveText(g, S.guess.mv) }))}</strong> <button type="button" class="link-btn" data-undo>${t('bonus.cancel')}</button>` : `${esc(t('bonus.move'))} <em>+300</em>`;
   if (S.guess.fwd) { el.textContent = t('peek.lost'); return; }
-  el.innerHTML = S.guess.mv ? `<strong>${esc(t('bonus.yourMove', { m: moveText(g, S.guess.mv) }))}</strong> <button type="button" class="link-btn" id="move-undo">${t('bonus.cancel')}</button>` : esc(t('bonus.moveHelp'));
+  el.innerHTML = S.guess.mv ? `<strong>${esc(t('bonus.yourMove', { m: moveText(g, S.guess.mv) }))}</strong> <button type="button" class="link-btn" data-undo>${t('bonus.cancel')}</button>` : esc(t('bonus.moveHelp'));
+}
+/* Phone: the answers leave little room for the board, so one tap shows it large. The move can be played there. */
+const ZOOM = { on: false, can: false };
+const canZoom = () => ZOOM.can && !ZOOM.on && S.phase === 'guess' && $('#tour').hidden;
+function zoomBoard(on) {
+  if (ZOOM.on === on) return;
+  const board = $('#board'), a = board.getBoundingClientRect();
+  ZOOM.on = on; $('#round .round').classList.toggle('zoomed', on);
+  if (document.activeElement && document.activeElement.tagName === 'INPUT') document.activeElement.blur();
+  const b = board.getBoundingClientRect();
+  if (!a.width || !b.width || reduceMotion() || !board.animate) return;
+  board.animate([{ transformOrigin: '0 0', transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width})` }, { transformOrigin: '0 0', transform: 'none' }], { duration: on ? 260 : 200, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+}
+function setupZoom() {
+  const board = $('#board'), round = $('#round .round'), sheet = $('#guess-sheet'), phone = window.matchMedia('(max-width: 820px)');
+  const measure = () => {
+    if (ZOOM.on) { if (!phone.matches) zoomBoard(false); return; }
+    const w = board.offsetWidth, top = board.parentElement.getBoundingClientRect().top; if (!w) return;   // layout size, not the animated one
+    ZOOM.can = phone.matches && !sheet.hidden && Math.min(innerWidth - 16, innerHeight - top - 150) >= w * 1.33;   // only when it is worth it
+    round.classList.toggle('can-zoom', ZOOM.can);
+    round.style.setProperty('--board', w + 'px');
+  };
+  new ResizeObserver(measure).observe(board); addEventListener('resize', measure);
+  // answer sent, time up, or another screen: back to the normal layout
+  const reset = () => { if (sheet.hidden || $('#round').hidden) zoomBoard(false); measure(); };
+  for (const el of [sheet, $('#round')]) new MutationObserver(reset).observe(el, { attributes: true, attributeFilter: ['hidden'] });
+  $('#zoom-in').addEventListener('click', () => { if (canZoom()) { zoomBoard(true); $('#zoom-out').focus({ preventScroll: true }); } });
+  $('#zoom-out').addEventListener('click', () => { zoomBoard(false); $('#zoom-in').focus({ preventScroll: true }); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && ZOOM.on && !$('#leave').open) zoomBoard(false); });
 }
 const canPickMove = () => {
   if (S.phase !== 'guess') return null;
@@ -4753,6 +4810,7 @@ function commitMove(g, from, to, animate) {
 }
 function boardClick(e) {
   if (DRAG.swallow) { DRAG.swallow = false; return; }
+  if (canZoom()) { zoomBoard(true); return; }
   const g = canPickMove(); if (!g) return;
   const cell = e.target.closest('.sq'); if (!cell) return;
   const i = cellIndex(cell), side = g.f.split(' ')[1], p = g.board[i];
@@ -4774,7 +4832,7 @@ function boardPointerDown(e) {
   const cell = e.target.closest('.sq'); if (!cell) return;
   const i = cellIndex(cell), p = g.board[i];
   if (!p || p[0] !== g.f.split(' ')[1]) return;
-  if (S.guess.mv) { S.guess.mv = null; renderBoard($('#board'), g.board, [], i); renderMoveStatus(); }
+  if (S.guess.mv && !canZoom()) { S.guess.mv = null; renderBoard($('#board'), g.board, [], i); renderMoveStatus(); }   // small board: a tap enlarges it and keeps the move
   const c = $('#board').children[i], r = c.getBoundingClientRect();
   Object.assign(DRAG, { from: i, x0: e.clientX, y0: e.clientY, size: r.width, over: null, moved: false, pid: e.pointerId });
   if (e.pointerType === 'mouse') e.preventDefault();
@@ -4785,6 +4843,7 @@ function boardPointerMove(e) {
   if (!DRAG.moved) {
     if (dx * dx + dy * dy < 16) return;
     DRAG.moved = true;
+    if (S.guess.mv) { S.guess.mv = null; renderBoard($('#board'), S.rounds[S.cur].board, [], DRAG.from); renderMoveStatus(); }
     try { $('#board').setPointerCapture(e.pointerId); } catch (_) {}
     const src = $('#board').children[DRAG.from].querySelector('svg');
     if (!src) { DRAG.from = null; return; }
@@ -5733,10 +5792,11 @@ async function boot() {
   $('#board').addEventListener('pointermove', boardPointerMove);
   $('#board').addEventListener('pointerup', boardPointerUp);
   $('#board').addEventListener('pointercancel', boardPointerUp);
-  $('#move-status').addEventListener('click', e => {
-    if (e.target.id !== 'move-undo') return;
+  for (const id of ['#move-status', '#zoom-move']) $(id).addEventListener('click', e => {
+    if (!e.target.closest('[data-undo]')) return;
     S.guess.mv = null; S.sel = null; renderBoard($('#board'), S.rounds[S.cur].board); renderMoveStatus();
   });
+  setupZoom();
   $('#validate').addEventListener('click', validate);
   $('#skip-names').addEventListener('click', () => setSkip('names', !$('#skip-names').classList.contains('on')));
   $('#skip-year').addEventListener('click', () => setSkip('year', !S.guess.ySkip));
