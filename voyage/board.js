@@ -1,4 +1,4 @@
-// The board without any drawing: squares, positions, and where a piece may go. Shared by the Voyage (3D) and the duels (story.js).
+// The board without any drawing: squares, positions, and where a piece may go. Shared by the Voyage and the duels (story.js).
 export const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR';
 export const sq = a => (8 - +a[1]) * 8 + a.charCodeAt(0) - 97;
 export const parse = f => { const b = []; for (const c of f) { if (c === '/') continue; if (/\d/.test(c)) for (let i = 0; i < +c; i++) b.push(null); else b.push((c < 'a' ? 'w' : 'b') + c.toLowerCase()); } return b; };
