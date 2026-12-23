@@ -3,10 +3,11 @@
 // Every scene exists in three styles, and the visitor can change at any time: bd (comic panels), ombres (shadow theatre), cinema.
 // Pictures: site/voyage/img/<style>/<art>.webp (comic: <art>_a, _b, _c), drawn by code with Blender.
 import { scenes, DUELS, DUEL_UI } from './duel.js';
-import { START, sq, parse, legal, replay } from './board.js';
+import { sq, replay } from './board.js';
+import { flatBoard, threePanels, drawPanels } from './flat.js';
 import { makeSound } from './sound.js';
 
-const STYLES = ['bd', 'ombres', 'cinema'], IMG = new URL('./img/', import.meta.url).href, NS = 'http://www.w3.org/2000/svg';
+const STYLES = ['bd', 'ombres', 'cinema'], IMG = new URL('./img/', import.meta.url).href;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 // sounds of a picture (loop: until the visitor has answered; end: with the answer), words drawn in the comic panels (b, c), and q: the shadow theatre has a first picture, <art>_q, that does not give the answer; x: what to keep in view on a phone (cinema)
 const ART = {
@@ -44,16 +45,9 @@ export function openStory({ lang, sound, saved = {}, style = 'bd', onStyle, onSt
     if (style === 'bd') comic(W, H, fresh); else picture(fresh);
   }
   function comic(W, H, fresh) {
-    const { art: a, answer, solo, board } = shown, tall = W / H < 1.05 && !board, g = Math.max(8, Math.min(14, W * .012)), k = Math.min(26, W * .03), P = [];
-    if (solo || board) P.push(['a', board && !narrow() ? [[0, 0], [W, 0], [W - k, H], [0, H]] : [[0, 0], [W, 0], [W, H], [0, H]]]);
-    else if (tall) { const y = H * .56, s = H * .035, m = W * .49; P.push(['a', [[0, 0], [W, 0], [W, y - s], [0, y + s]]], ['b', [[0, y + s + g], [m + k / 3, y + g], [m - k / 3, H], [0, H]]], ['c', [[m + g + k / 3, y + g * .9], [W, y - s + g], [W, H], [m + g - k / 3, H]]]); }
-    else { const x = W * .6, y = H * .5, s = H * .035; P.push(['a', [[0, 0], [x + k, 0], [x - k, H], [0, H]]], ['b', [[x + k + g, 0], [W, 0], [W, y - s], [x + g + 2, y + s * .6]]], ['c', [[x + g + 1, y + s * .6 + g], [W, y - s + g], [W, H], [x - k + g, H]]]); }
-    const pts = p => p.map(q => q.map(v => v.toFixed(1)).join(',')).join(' '), box = p => { const xs = p.map(q => q[0]), ys = p.map(q => q[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)]; };
-    const pan = P.map(([n, p], i) => {
-      const [x, y, w, h] = box(p), hidden = n === 'c' && !answer, word = !hidden && (ART[a] || {})[n], cx = x + w * .52, cy = y + h * (n === 'c' ? .24 : .8), size = Math.min(h * .3, w * 1.5 / (word || 'x').length);
-      return `<g class="st-pan p${i}${hidden ? ' wait' : ''}"><clipPath id="st-${n}"><polygon points="${pts(p)}"/></clipPath><polygon points="${pts(p)}" fill="${hidden ? '#fff' : '#000'}"${hidden ? ' stroke="#000" stroke-width="5"' : ''}/>${hidden ? `<text class="st-word q" x="${cx}" y="${y + h * .53}" font-size="${h * .62}">?</text>` : `<image href="${src('bd', `${a}_${n}`)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMid${solo ? 'YMin' : 'YMid'} slice" clip-path="url(#st-${n})"/>`}<polygon points="${pts(p)}" fill="none" stroke="#07101a" stroke-width="${g * .45}" stroke-linejoin="round"/>${word ? `<text class="st-word" x="${cx}" y="${cy}" font-size="${size}" transform="rotate(${n === 'b' ? -7 : 6} ${cx} ${cy})">${word}</text>` : ''}</g>`;
-    }).join('');
-    art.innerHTML = `<svg class="${fresh ? `in-${fresh}` : ''}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">${pan}</svg>`;
+    const { art: a, answer, solo, board } = shown, k = Math.min(26, W * .03), one = solo || board, w = ART[a] || {};
+    const P = one ? [[[0, 0], [W, 0], [board && !narrow() ? W - k : W, H], [0, H]]] : threePanels(W, H, W / H < 1.05);
+    drawPanels(art, W, H, P.map((pts, i) => { const n = 'abc'[i]; return { pts, src: src('bd', `${a}_${n}`), word: w[n], top: solo, wait: n === 'c' && !answer, ...(n === 'c' ? { wordY: .24, tilt: 6 } : {}) }; }), fresh);
   }
   const shade = (a, board, answer) => a + (!answer && (ART[a] || {}).q ? '_q' : '') + (!board && narrow() ? '_tel' : '');
   function picture(fresh) {
@@ -86,36 +80,10 @@ export function openStory({ lang, sound, saved = {}, style = 'bd', onStyle, onSt
 
   /* ---------- the board: flat, with the pieces of the game ---------- */
   const hasBoard = s => !!(s.ask || (s.choose && s.show));
-  let pos = [], men = new Map(), flip = false, held = null, moves = [], down = null, mine = '';   // men: square -> element
-  const xy = i => (flip ? [7 - (i & 7), 7 - (i >> 3)] : [i & 7, i >> 3]), place = (el, i) => { const [x, y] = xy(i); el.style.transform = `translate(${x * 100}%, ${y * 100}%)`; };
-  const cells = [...Array(64)].map((_, i) => { const c = document.createElement('i'); c.className = 'st-cell' + (((i & 7) + (i >> 3)) % 2 ? ' dark' : ''); boardEl.append(c); return c; });
-  const mark = (cls, ...at) => { cells.forEach(c => c.classList.remove(cls)); at.forEach(i => cells[i].classList.add(cls)); };
-  const clear = () => ['last', 'from', 'dot', 'ring'].forEach(c => mark(c));
-  const man = (p, i) => { const e = document.createElementNS(NS, 'svg'); e.setAttribute('viewBox', '2 2 36 36'); e.setAttribute('class', 'st-man'); e.innerHTML = `<use href="#${p}"></use>`; place(e, i); boardEl.append(e); return e; };
-  function setBoard(p, turned) { flip = turned; cells.forEach((c, i) => { const [x, y] = xy(i); c.style.gridArea = `${y + 1} / ${x + 1}`; }); men.forEach(e => e.remove()); men = new Map(); held = null; moves = []; pos = p; clear(); pos.forEach((c, i) => c && men.set(i, man(c, i))); }
-  function move(u, ms, loud) {
-    const f = sq(u), t = sq(u.slice(2)), e = men.get(f), p = pos[f]; if (!e) return; const go = (a, b) => { const x = men.get(a); men.delete(a); men.set(b, x); x.style.transitionDuration = `${still ? 0 : ms}ms`; place(x, b); }, kill = i => { const x = men.get(i); if (x) { men.delete(i); x.classList.add('gone'); setTimeout(() => x.remove(), 300); } };
-    if (men.has(t)) kill(t); else if (p[1] === 'p' && (f & 7) !== (t & 7)) { const k = f - (f & 7) + (t & 7); kill(k); pos[k] = null; }
-    boardEl.append(e); go(f, t); if (p[1] === 'k' && Math.abs(f - t) === 2) { const r = t > f ? t + 1 : t - 2, d = t > f ? t - 1 : t + 1; pos[d] = pos[r]; pos[r] = null; go(r, d); }
-    pos[t] = u[4] ? p[0] + u[4] : p; pos[f] = null; if (u[4]) e.querySelector('use').setAttribute('href', `#${pos[t]}`); mark('last', f, t); setTimeout(() => !dead && knock(loud ? 1 : .35), still ? 0 : ms * .8);
-  }
-  const unlift = () => { if (held !== null && men.get(held)) { const e = men.get(held); e.classList.remove('up'); e.style.transitionDuration = '160ms'; place(e, held); } held = null; moves = []; mark('from'); mark('dot'); mark('ring'); };
-  function lift(i) { unlift(); held = i; men.get(i).classList.add('up'); boardEl.append(men.get(i)); moves = legal(pos, i); mark('from', i); mark('dot', ...moves.filter(t => !pos[t])); mark('ring', ...moves.filter(t => pos[t])); }
-  const at = e => { const r = boardEl.getBoundingClientRect(), x = Math.floor((e.clientX - r.left - boardEl.clientLeft) / boardEl.clientWidth * 8), y = Math.floor((e.clientY - r.top - boardEl.clientTop) / boardEl.clientHeight * 8); return x < 0 || x > 7 || y < 0 || y > 7 ? null : flip ? 63 - (y * 8 + x) : y * 8 + x; };
-  function drop(t) {
-    const s = list[cur], u = s.moves.split(' ')[s.ply], f = held; if (t === null || t === f || !moves.includes(t)) return false;
-    if (sq(u) === f && sq(u.slice(2)) === t) { found(false); return true; }
-    const e = men.get(f); miss++; knock(.3); if (navigator.vibrate) try { navigator.vibrate(40); } catch {}
-    e.style.transitionDuration = '160ms'; place(e, t); setTimeout(() => { if (men.get(f) === e) { e.style.transitionDuration = '260ms'; place(e, f); } }, 420); e.classList.remove('up'); held = null; moves = []; mark('from'); mark('dot'); mark('ring');
-    $('.st-tip').textContent = miss > 1 ? V.wrong2 : V.wrong.replace('{p}', s.players.split(' – ')[s.ply % 2].split(' ').pop()); if (miss > 1) mark('hint', sq(u)); return true;
-  }
-  boardEl.addEventListener('pointerdown', e => {
-    if (phase !== 'ask') return; const i = at(e); if (i === null) return; e.preventDefault(); try { boardEl.setPointerCapture(e.pointerId); } catch {}
-    if (held !== null && moves.includes(i)) { down = { to: i }; return; } if (pos[i] && pos[i][0] === mine) { down = { x: e.clientX, y: e.clientY, again: held === i }; if (held !== i) lift(i); } else unlift();
-  });
-  boardEl.addEventListener('pointermove', e => { if (!down || down.to !== undefined || held === null) return; if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) down.far = true; if (!down.far) return; const r = boardEl.getBoundingClientRect(), s = boardEl.clientWidth / 8, m = men.get(held); m.style.transitionDuration = '0ms'; m.style.transform = `translate(${e.clientX - r.left - boardEl.clientLeft - s / 2}px, ${e.clientY - r.top - boardEl.clientTop - s / 2}px)`; });
-  const release = e => { if (!down) return; const d = down; down = null; if (phase !== 'ask' || held === null) return; if (d.to !== undefined) drop(d.to); else if (d.far) { if (e.type === 'pointercancel' || !drop(at(e))) { const m = men.get(held); if (m) { m.style.transitionDuration = '160ms'; place(m, held); } } } else if (d.again) unlift(); };
-  boardEl.addEventListener('pointerup', release); boardEl.addEventListener('pointercancel', release);
+  const board = flatBoard(boardEl, { still, knock, onPlay(f, t) {
+    const s = list[cur], u = s.moves.split(' ')[s.ply]; if (sq(u) === f && sq(u.slice(2)) === t) { found(false); return true; }
+    miss++; $('.st-tip').textContent = miss > 1 ? V.wrong2 : V.wrong.replace('{p}', s.players.split(' – ')[s.ply % 2].split(' ').pop()); if (miss > 1) board.mark('hint', sq(u)); return false;
+  } });
 
   /* ---------- the words and the buttons under the picture ---------- */
   function say({ place: p, title, score, verdict = '', txt = '', tip = '', act: buttons = [], alt }) {
@@ -132,7 +100,7 @@ export function openStory({ lang, sound, saved = {}, style = 'bd', onStyle, onSt
   function visit(i) {
     run++; quiet(); cur = i; miss = 0; const s = list[i], ms = s.moves.split(' '), b = hasBoard(s), A = ART[s.art] || {}; phase = 'arrive'; note(i); pick.hidden = true; stage.hidden = foot.hidden = false;
     root.querySelectorAll('.st-line li').forEach((l, k) => { l.className = k === i ? 'on' : k < i ? 'past' : ''; l.firstChild.toggleAttribute('aria-current', k === i); }); $('.st-b').hidden = false;
-    boardEl.hidden = !b; root.classList.toggle('has-board', b); mark('hint'); if (b) { const ply = s.choose ? s.ply : 0; setBoard(replay(ms, ply), s.near ? s.near === 'b' : !!(s.ply % 2)); if (ply) mark('last', sq(ms[ply - 1]), sq(ms[ply - 1].slice(2))); }
+    boardEl.hidden = !b; root.classList.toggle('has-board', b); if (b) { const ply = s.choose ? s.ply : 0; board.set(replay(ms, ply), s.near ? s.near === 'b' : !!(s.ply % 2)); if (ply) board.mark('last', sq(ms[ply - 1]), sq(ms[ply - 1].slice(2))); }
     shown = null; say({ place: tx(s.place), title: tx(s.title), score: s.score && s.score[0], txt: tx(s.intro), tip: s.q ? tx(s.q) : '', act: s.choose ? s.choose.map((c, k) => [tx(c), () => decide(k)]) : [[V.watch, play]] });
     draw({ art: s.art, board: b, answer: false }, 'all'); ambient(A.hum); if (A.loop) { fx[A.loop[0]](); loop = setInterval(() => !document.hidden && fx[A.loop[0]](), A.loop[1]); } preload(i + 1); root.focus({ preventScroll: true });
   }
@@ -142,19 +110,19 @@ export function openStory({ lang, sound, saved = {}, style = 'bd', onStyle, onSt
   function decide(k) {
     if (phase !== 'arrive') return; phase = 'win'; run++; const s = list[cur], ms = s.moves.split(' '), ok = k === s.real; if (!s.guess) { made[s.id] = ok; note(cur); } audio(); knock(.4);
     say({ verdict: (s.guess ? (ok ? V.right : V.no) : (ok ? V.same : V.other).replace('{h}', N(side))), txt: tx(s.after), act: [[V.go, next]] }); answer(ok); focus();
-    if (s.show) guard((async () => { await wait(800); for (let i = 0; i < s.show; i++) { move(ms[s.ply + i], 600, 1); await wait(1150); } })());
+    if (s.show) guard((async () => { await wait(800); for (let i = 0; i < s.show; i++) { board.move(ms[s.ply + i], 600, 1); await wait(1150); } })());
   }
   // a famous game: it plays by itself up to the move to find
   function play() {
     if (phase !== 'arrive') return; phase = 'play'; run++; audio(); const s = list[cur], ms = s.moves.split(' ');
-    say({ alt: [V.skip, () => { run++; setBoard(replay(ms, s.ply), flip); mark('last', sq(ms[s.ply - 1]), sq(ms[s.ply - 1].slice(2))); ask(); }], txt: s.players }); focus();
-    guard((async () => { await wait(400); for (let i = 0; i < s.ply; i++) { const left = s.ply - i, d = left <= 4 ? 520 : left <= 10 ? 280 : clamp(5200 / s.ply, 60, 240); move(ms[i], d * .8); await wait(d + (left <= 4 ? 160 : 0)); } await wait(400); ask(); })());
+    say({ alt: [V.skip, () => { run++; board.set(replay(ms, s.ply)); board.mark('last', sq(ms[s.ply - 1]), sq(ms[s.ply - 1].slice(2))); ask(); }], txt: s.players }); focus();
+    guard((async () => { await wait(400); for (let i = 0; i < s.ply; i++) { const left = s.ply - i, d = left <= 4 ? 520 : left <= 10 ? 280 : clamp(5200 / s.ply, 60, 240); board.move(ms[i], d * .8); await wait(d + (left <= 4 ? 160 : 0)); } await wait(400); ask(); })());
   }
-  function ask() { const s = list[cur]; phase = 'ask'; miss = 0; mine = s.ply % 2 ? 'b' : 'w'; say({ verdict: tx(s.ask), tip: V.tap, alt: [V.show, () => found(true)] }); }
+  function ask() { const s = list[cur]; phase = 'ask'; miss = 0; board.play(s.ply % 2 ? 'b' : 'w'); say({ verdict: tx(s.ask), tip: V.tap, alt: [V.show, () => found(true)] }); }
   function found(told) {
-    if (phase !== 'ask') return; phase = 'win'; run++; const s = list[cur], ms = s.moves.split(' '); if (held !== null && told) unlift(); else if (held !== null) { men.get(held).classList.remove('up'); held = null; moves = []; } clear(); mark('hint'); move(ms[s.ply], told ? 700 : 180, 1);
+    if (phase !== 'ask') return; phase = 'win'; run++; const s = list[cur], ms = s.moves.split(' '); board.stop(); board.move(ms[s.ply], told ? 700 : 180, 1);
     say({ verdict: told ? V.shown : V.good, txt: tx(s.after), act: [[V.go, next]] }); answer(!told); focus();
-    if (s.rest) guard((async () => { await wait(2400); const to = s.rest > 1 ? s.rest : ms.length; for (let i = s.ply + 1; i < to; i++) { move(ms[i], 380); await wait(620); } })());
+    if (s.rest) guard((async () => { await wait(2400); const to = s.rest > 1 ? s.rest : ms.length; for (let i = s.ply + 1; i < to; i++) { board.move(ms[i], 380); await wait(620); } })());
   }
   function end() {
     run++; quiet(); ambient(null); phase = 'end'; const o = D().sides.find(k => k !== side), other = Object.keys(DUELS).find(d => d !== id), m = list.filter(s => made[s.id] !== undefined), n = m.filter(s => made[s.id]).length;
@@ -187,5 +155,5 @@ export function openStory({ lang, sound, saved = {}, style = 'bd', onStyle, onSt
   $('.st-b').addEventListener('click', () => { if (phase === 'side') pickDuel(); else if (phase === 'end') visit(cur); else if (cur === 0) pickSide(); else visit(cur - 1); });
 
   setStyle(style); root.focus(); if (id && side && D().sides.includes(side)) enter(side, saved.i); else pickDuel();
-  return { close, visit, state: () => ({ id, side, cur, phase, style, board: pos.map(c => c || '.').join(' ') }), square: a => { const r = boardEl.getBoundingClientRect(), [x, y] = xy(sq(a)), s = boardEl.clientWidth / 8; return [r.left + boardEl.clientLeft + (x + .5) * s, r.top + boardEl.clientTop + (y + .5) * s]; }, get list() { return list; } };
+  return { close, visit, state: () => ({ id, side, cur, phase, style, board: board.pos.map(c => c || '.').join(' ') }), square: board.square, get list() { return list; } };
 }

@@ -1994,50 +1994,8 @@ tr.me .hpbar i { background: var(--accent); }
 .on-head h1:last-child { margin-bottom: 16px; }
 .on-home-btn small { text-wrap: balance; }
 
-/* ===== Le Voyage (site/voyage/): full-screen 3D journey, and its door on the home page ===== */
+/* ===== Le Voyage (site/voyage/): its door on the home page; the pages themselves use the styles of the duels (story.css, .st and .jy) ===== */
 html.vy-on, html.vy-on body { overflow: hidden; }
-.vy { position: fixed; inset: 0; z-index: 90; background: #061d2c; color: #fff; outline: 0; font-family: var(--f-ui); }
-.vy [hidden] { display: none !important; }
-.vy-c { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; -webkit-user-select: none; user-select: none; }
-.vy-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(3, 20, 32, .86) 0, rgba(3, 20, 32, .7) 22%, rgba(3, 20, 32, 0) 46%); }
-.vy-top { position: absolute; z-index: 2; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 14px; padding: max(16px, env(safe-area-inset-top)) 24px 0; pointer-events: none; }
-.vy-top > * { pointer-events: auto; }
-.vy-b { order: 1; } .vy-line { order: 2; } .vy-x { order: 3; margin-left: auto; }
-.vy-ico { width: 48px; height: 48px; flex: none; border: 0; border-radius: 50%; background: rgba(3, 20, 32, .62); color: #fff; cursor: pointer; display: grid; place-items: center; }
-.vy-ico svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.vy-line { list-style: none; margin: 0; padding: 0 8px; display: flex; border-radius: 24px; background: rgba(3, 20, 32, .62); }
-.vy-line button { min-width: 50px; height: 48px; padding: 0 6px; border: 0; background: none; color: rgba(255, 255, 255, .74); font: 600 14px var(--f-ui); font-variant-numeric: tabular-nums; cursor: pointer; position: relative; }
-.vy-line i { position: absolute; left: 0; right: 0; bottom: 8px; height: 3px; background: rgba(255, 255, 255, .24); }
-.vy-line li:first-child i { border-radius: 3px 0 0 3px; } .vy-line li:last-child i { border-radius: 0 3px 3px 0; }
-.vy-line .past i, .vy-line .on i { background: #ffd30e; }
-.vy-line .on button { color: #fff; font-weight: 800; }
-.vy-panel { position: absolute; z-index: 1; left: clamp(24px, 4.4vw, 72px); bottom: clamp(28px, 7vh, 84px); width: min(400px, 34vw); }
-.vy-panel.in > * { animation: vy-in .5s var(--ease-out) both; }
-.vy-panel.in > .vy-txt, .vy-panel.in > .vy-tip { animation-delay: .07s; } .vy-panel.in > .vy-act { animation-delay: .14s; }
-@keyframes vy-in { from { opacity: 0; transform: translateY(12px); } }
-.vy-place { margin: 0 0 6px; font-size: 17px; font-weight: 600; color: rgba(255, 255, 255, .86); }
-.vy h2 { margin: 0; font: 800 clamp(34px, 3.7vw, 54px)/1.04 var(--f-ui); letter-spacing: -.025em; color: #fff; text-wrap: balance; }
-.vy-who { margin: 12px 0 0; font-size: 16px; font-weight: 600; color: rgba(255, 255, 255, .86); }
-.vy-txt { margin: 18px 0 0; font-size: 18px; line-height: 1.5; text-wrap: pretty; }
-.vy-txt:empty, .vy-tip:empty, .vy-who:empty { display: none; }
-.vy-panel.brief .vy-place, .vy-panel.brief h2, .vy-panel.brief .vy-who { display: none; }
-.vy-panel.brief .vy-txt { margin: 0; font-size: clamp(25px, 2.3vw, 34px); line-height: 1.18; font-weight: 800; letter-spacing: -.015em; text-wrap: balance; }
-.vy-tip { margin: 14px 0 0; font-size: 17px; line-height: 1.4; color: rgba(255, 255, 255, .88); min-height: 1.4em; }
-.vy-act { margin-top: 26px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-.vy .vy-go { display: flex; align-items: center; min-width: 240px; justify-content: center; text-align: center; min-height: 62px; font-size: 20px; transition: opacity .3s, transform .16s var(--ease-out); }
-.vy .vy-go:disabled { opacity: .35; }
-.vy .vy-alt { min-height: 48px; min-width: 160px; padding: 0 22px; font-size: 17px; font-weight: 700; color: #fff; text-decoration: none; border-radius: 999px; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .5); background: rgba(3, 20, 32, .4); }
-.vy button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-@media (max-width: 1080px) { .vy-line button { min-width: 0; width: 26px; padding: 0; } .vy-line span { display: none; } .vy-line i { bottom: 22px; height: 4px; } }
-@media (max-aspect-ratio: 9/10) {
-  .vy-shade { background: linear-gradient(0deg, rgba(3, 20, 32, .95) 0, rgba(3, 20, 32, .86) 30%, rgba(3, 20, 32, 0) 56%); }
-  .vy-panel { left: 20px; right: 20px; width: auto; bottom: max(18px, env(safe-area-inset-bottom)); max-width: 560px; margin: 0 auto; }
-  .vy h2 { font-size: clamp(29px, 8vw, 44px); } .vy-place, .vy-who { font-size: 15px; } .vy-who { margin-top: 6px; }
-  .vy-txt { font-size: 16.5px; line-height: 1.42; margin-top: 10px; } .vy-tip { font-size: 16px; margin-top: 8px; } .vy-act { margin-top: 16px; align-items: stretch; } .vy .vy-go { width: 100%; min-height: 58px; }
-  .vy-top { padding-inline: 14px; gap: 8px; } .vy-line { flex: 1; padding: 0 10px; } .vy-line li { flex: 1; } .vy-line button { width: 100%; }
-}
-@media (max-height: 520px) and (min-aspect-ratio: 9/10) { .vy h2 { font-size: 26px; } .vy-panel { bottom: 14px; width: 42vw; } .vy-txt { font-size: 15px; margin-top: 8px; } .vy-act { margin-top: 10px; } .vy .vy-go { min-height: 48px; } .vy-line { display: none; } }
-@media (prefers-reduced-motion: reduce) { .vy-panel.in > * { animation: none; } }
 
 .vy-door { position: relative; display: block; width: 100%; margin: 28px 0; padding: 0; border: 0; border-radius: var(--r-card, 28px); overflow: hidden; background: #0b2fa8; color: #fff; text-align: left; cursor: pointer; font-family: var(--f-ui); }
 .vy-door img { display: block; width: 100%; height: clamp(380px, 42vw, 520px); object-fit: cover; object-position: 60% 50%; transition: transform .8s var(--ease-out); }
@@ -2174,6 +2132,14 @@ html.vy-on, html.vy-on body { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .st *, .st-pic { animation: none !important; } }
 
+/* ===== Le Voyage (site/voyage/voyage.js): 12 comic pages, same frame as the duels ===== */
+.jy .st-x { margin-left: auto; } .jy.st[data-style=bd] .st-line { flex: 0 1 auto; }
+.jy-year { position: absolute; z-index: 1; left: 0; top: 0; margin: 0; padding: 4px 18px 6px; background: #fff; color: #000; border: 5px solid #000; font: 900 clamp(48px, 7.4vw, 112px)/.95 var(--f-title); font-variant-numeric: tabular-nums; pointer-events: none; }
+.jy.has-board .jy-year { font-size: clamp(38px, 4.6vw, 72px); padding: 2px 12px 4px; }
+@media (max-aspect-ratio: 9/10) { .jy-year { font-size: 62px; padding: 2px 12px 4px; border-width: 4px; } .jy.has-board .jy-year { font-size: 34px; padding: 0 8px 2px; } .jy.st[data-style=bd] .st-line { flex: 1; } }
+@media (max-aspect-ratio: 9/10) and (max-height: 700px) { .jy.has-board .jy-year { display: none; } }
+@media (max-height: 560px) and (min-aspect-ratio: 9/10) { .jy-year { font-size: 44px; padding: 0 10px 2px; border-width: 4px; } .jy.has-board .jy-year { display: none; } }
+
 /* THE DAILY CHALLENGE: first on the home page; its result is made to be shared */
 .dday { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 16px 40px; margin: 0 0 20px; padding: 22px 28px; background: var(--surface); border-radius: var(--r-card, 28px); }
 .dday h2 { margin: 0; font: 800 clamp(26px, 2.6vw, 34px)/1.1 var(--f-ui); letter-spacing: -.02em; color: var(--ink); }
@@ -2254,7 +2220,7 @@ html.vy-on, html.vy-on body { overflow: hidden; }
 body { font-size: 17px; line-height: 1.45; color: var(--ink); }
 .wrap { max-width: 1280px; }
 /* square corners everywhere; only the round marks stay round */
-body *:not(.turn i, .ff-col i, .dot, .radio, input[type="radio"], .vy *, .st *), body *::before, body *::after { border-radius: 0 !important; }
+body *:not(.turn i, .ff-col i, .dot, .radio, input[type="radio"], .st *), body *::before, body *::after { border-radius: 0 !important; }
 :focus-visible, .btn:focus-visible, .choice:focus-visible, .step:focus-visible, .seg button:focus-visible, .door:focus-visible, .tile:focus-visible, .grp-back:focus-visible, .vy-door:focus-visible, .bareme-fold > summary:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 h1, .stats-head h1, .sec-head h2, .grp-h, .modal h2, .prestart h2, .leave h2, .on-head h1, .lb-title, #stats .panel h3, #stats .st-empty h2, .share h3, #challenge-make h3, .dday h2, .door b, #home .doors h1, .vy-door .band b, .verdict, .ff-title h3, .q, #year-field > label, .g-board h2, .g-res h3, .sheet > h2, #ix-title, :where(section).on h2 {
   font-family: var(--f-title); font-weight: 900; line-height: 1; letter-spacing: .01em; text-transform: none; color: var(--ink);
@@ -2584,19 +2550,7 @@ footer { border-top: 3px solid var(--ink); color: var(--ink); font-size: 15px; }
 .st-pick button, .st[data-style=bd] .st-pick button { border: 5px solid #000; background: #000; } .st-pick b { background: var(--btn); color: #000; border: 4px solid #000; font-family: var(--f-title); font-weight: 900; }
 .st button:focus-visible { outline-color: currentColor; }
 
-/* ---- Le Voyage: the 3D board printed in black and white, the words in a caption box ---- */
-.vy { background: #000; }
-.vy-shade { display: none; }
-.vy-panel { box-sizing: border-box; padding: 22px 24px 24px; background: #fff; color: #000; border: 4px solid #000; }
-.vy h2 { color: #000; font: 900 clamp(32px, 3.3vw, 48px)/1 var(--f-title); letter-spacing: 0; }
-.vy-place, .vy-who, .vy-tip { color: #000; }
-.vy-panel.brief .vy-txt { font: 900 clamp(24px, 2.2vw, 32px)/1.1 var(--f-title); letter-spacing: 0; }
-.vy-ico, .vy-line { background: #fff; color: #000; border: 3px solid #000; } .vy-ico { width: 54px; height: 54px; }
-.vy-line button, .vy-line .on button { color: #000; } .vy-line i { background: #cfcfcf; } .vy-line .past i, .vy-line .on i { background: #000; }
-.vy .vy-alt { color: #000; background: #fff; box-shadow: none; border: 3px solid #000; }
-.vy button:focus-visible { outline-color: #000; outline-offset: 3px; }
-@media (max-aspect-ratio: 9/10) { .vy-panel { padding: 14px 16px 16px; } }
-.st *, .vy * { border-radius: 0 !important; } .st-cell.dot::after, .st-cell.ring::after { border-radius: 50% !important; }
+.st * { border-radius: 0 !important; } .st-cell.dot::after, .st-cell.ring::after { border-radius: 50% !important; }
 .st[data-style=bd] .st-cell.last::before, .st[data-style=bd] .st-cell.from::before { background: rgba(0, 0, 0, .22); }
 .st[data-style=bd] .st-pick span { background: none; padding: 0 0 18px; } .st[data-style=bd] .st-pick small { background: #fff; color: #000; padding: 2px 12px; text-shadow: none; }
 
@@ -3208,7 +3162,7 @@ header.top > .top-back { grid-column: 1; grid-row: 1; align-self: center; } head
           <button type="button" class="door" id="bz-door"><img src="art/blitz.webp" alt="" loading="lazy" width="1400" height="933"><span class="d-txt"><b data-i="bz.title"></b><small id="bz-door-sub"></small></span></button>
           <button type="button" class="door" id="rd-door"><img src="art/road.webp" alt="" loading="lazy" width="1400" height="933"><span class="d-txt"><b data-i="rd.title"></b><small id="rd-door-sub"></small></span></button>
           <button type="button" class="door" id="bt-door"><img src="art/win-black.webp" alt="" loading="lazy" width="1400" height="933"><span class="d-txt"><b data-i="bt.title"></b><small id="bt-door-sub"></small></span></button>
-          <button type="button" class="door" id="vy-door"><img src="art/voyage-2.webp" alt="" loading="lazy" width="1400" height="933"><span class="d-txt"><b data-i="vy.title"></b><small id="vy-door-go"></small></span></button>
+          <button type="button" class="door" id="vy-door"><img src="voyage/img/voyage/valence_c.webp" alt="" loading="lazy" width="1400" height="933"><span class="d-txt"><b data-i="vy.title"></b><small id="vy-door-go"></small></span></button>
           <div class="families" id="modes"></div>
           <button type="button" class="door" id="cc-door"><img src="art/voyage-1.webp" alt="" loading="lazy" width="1400" height="933"><span class="d-txt"><b data-i="cc.title"></b><small id="cc-door-sub"></small></span></button>
         </div>
@@ -5855,9 +5809,9 @@ function poolCount(k) {
   if (k === 'national') return M.national[S.ncountry] || 0;
   return pick(M.counts[k]);
 }
-/* Le Voyage (site/voyage/): the 3D journey through chess history; the great duels: a story in pictures. Loaded only when the visitor opens them. */
+/* Le Voyage (site/voyage/): chess history in 12 comic pages; the great duels: a story in pictures. Loaded only when the visitor opens them. */
 async function openVoyage(duel = false) {
-  const door = $(duel ? '#duel-door' : '#vy-door'); if (door.getAttribute('aria-busy') === 'true' || $('.vy, .st')) return;
+  const door = $(duel ? '#duel-door' : '#vy-door'); if (door.getAttribute('aria-busy') === 'true' || $('.st')) return;
   door.setAttribute('aria-busy', 'true'); $(duel ? '#duel-door-go' : '#vy-door-go').textContent = t('vy.load');
   const common = { lang: LANG, sound: () => FX.on(), onClose: () => { window.CGVoyage = null; renderVoyageDoor(); leaveScreen(); } };
   try {
