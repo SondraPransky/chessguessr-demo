@@ -5485,7 +5485,6 @@ const CYR = { а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'e', ж:
 const fold = w => w.replace(/[а-яё]/g, c => CYR[c]).replace(/shch|tsch|tch/g, 'ch').replace(/sch/g, 'sh').replace(/w/g, 'v').replace(/j/g, 'y').replace(/ou/g, 'u')
   .replace(/x/g, 'ks').replace(/ck/g, 'k').replace(/ph/g, 'f').replace(/kh/g, 'h').replace(/y/g, 'i').replace(/(.)\1+/g, '$1');
 // PGN event names are terse: 'Breslau m' = a match, 'USA-ch' = national championship
-const prettyEvent = R.prettyEvent, stripYears = R.stripYears;
 const eraOf = y => ERAS.find(e => y >= e.from && y <= e.to) || ERAS[ERAS.length - 1];
 const pct = y => ((y - MIN_Y) / (MAX_Y - MIN_Y)) * 100;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -6314,11 +6313,10 @@ async function validate() {
   $('#rv-stamp').hidden = !sc.perfect;
   $('#rv-life').hidden = !endless || !!res.bot;
   if (endless) { $('#rv-life').textContent = shieldMsg ? shieldMsg : strict ? (ok ? t('rv.streakOk', { n: S.cur + 1 }) : t('rv.streakEnd')) : ok ? t('rv.lifeOk') : t('rv.life'); $('#rv-life').classList.toggle('bad', !ok && !shieldMsg); renderLives(); }
-  const ev = prettyEvent(g.e);
   // the picture and the title tell who won
   const arts = RESULT_ART[g.r] || RESULT_ART.draw; $('#rv-art').src = arts[S.cur % arts.length];
   $('#rv-title').textContent = g.r === '1-0' ? t('rv.wins', { p: P(g.w) }) : g.r === '0-1' ? t('rv.wins', { p: P(g.b) }) : t('rv.draw');
-  $('#rv-sub').textContent = [ev || stripYears(g.s), ev && g.s && g.s !== ev ? g.s : '', g.y].filter(Boolean).join(', ');
+  $('#rv-sub').textContent = [eventLine(g), g.y].filter(Boolean).join(', ');
   const ptsTxt = (pts, cls) => `<b class="ff-pts ${cls || (pts ? 'pos' : 'zero')}">${typeof pts === 'string' ? pts : '+' + fmt(pts)}</b>`;
   // one card per colour: who really played, then what you answered and what it was worth
   const side = (label, color, pid, right, pts, rating) => {
@@ -6353,7 +6351,7 @@ async function validate() {
     const full = LANG !== 'fr' && g.on && g.on.includes(':') ? ` (${g.on.split(':').slice(1).join(':').trim()})` : '';
     html += line(esc(t('rv.opening', { o: openingName(g.o) + full })), !guess.op ? t('rv.openingSkip') : sc.opening ? t('rv.openingOk') : t('rv.openingNo', { o: openingName(guess.op) }), sc.opening);
   }
-  if (g.ll) html += line(esc(t('rv.place', { s: stripYears(g.s) || '?' })), S.guess.hints.has('site') ? t('rv.placeHint') : sc.dist == null ? t('rv.openingSkip') : t('rv.placeKm', { k: fmt(sc.dist) }), sc.place);
+  if (g.ll) html += line(esc(t('rv.place', { s: sitePlace(g.s) || '?' })), S.guess.hints.has('site') ? t('rv.placeHint') : sc.dist == null ? t('rv.openingSkip') : t('rv.placeKm', { k: fmt(sc.dist) }), sc.place);
   if (!g.ll && !$('#event-box').hidden) html += line(esc(t('rv.event', { e: t('ev.' + evType(g.e)) })), !guess.ev ? t('rv.openingSkip') : sc.event ? t('rv.openingOk') : t('rv.openingNo', { o: t('ev.' + guess.ev) }), sc.event);
   if (sc.hints) html += line(t('rv.hints'), t('rv.hintsN', { n: guess.hints.size }), '−' + fmt(sc.hints), 'neg');
   if (S.timed) html += line(t('rv.speed'), t('rv.speedSub', { s: Math.max(0, Math.round(guess.left || 0)) }) + (sc.raw >= 1000 ? '' : t('rv.speedMin')), sc.bonusSpeed);
@@ -6408,7 +6406,7 @@ async function renderAlbum() {
   $('#album-count').textContent = t('album.count', { n: gs.length, t: S.meta.famous });
   const el = $('#album');
   if (!gs.length) { el.innerHTML = `<p class="muted">${t('album.none')}</p>`; return; }
-  el.innerHTML = gs.map((g, k) => `<div class="card-leg"><div class="board mini" data-k="${k}"></div><strong>${esc(P(g.w))} – ${esc(P(g.b))}</strong><small>${g.y} · ${esc(prettyEvent(g.e))}</small><small>${fmt(g.s)} ${t('points')}</small>${noteFor(g) ? `<p>${esc(noteFor(g))}</p>` : ''}</div>`).join('');
+  el.innerHTML = gs.map((g, k) => `<div class="card-leg"><div class="board mini" data-k="${k}"></div><strong>${esc(P(g.w))} – ${esc(P(g.b))}</strong><small>${[g.y, esc(eventLine({ e: g.e, s: '' }))].filter(Boolean).join(' · ')}</small><small>${fmt(g.s)} ${t('points')}</small>${noteFor(g) ? `<p>${esc(noteFor(g))}</p>` : ''}</div>`).join('');
   gs.forEach((g, k) => renderBoard(el.querySelector(`[data-k="${k}"]`), parseFen(g.f)));
 }
 function renderStats() {
@@ -6585,7 +6583,7 @@ function showResults(again = false) {
   renderFresh($('#res-cards'));
   if (fresh.length) setTimeout(() => FX.play('level'), 600);
   $('#recap-head').innerHTML = `<th>#</th><th>${t('th.game')}</th><th>${t('th.year')}</th><th>${t('th.pts')}</th>`;
-  $('#recap').innerHTML = S.results.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(P(r.g.w))} – ${esc(P(r.g.b))}<small>${esc(stripYears(prettyEvent(r.g.e)) || '')}</small></td>
+  $('#recap').innerHTML = S.results.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(P(r.g.w))} – ${esc(P(r.g.b))}<small>${esc(eventLine(r.g))}</small></td>
     <td class="num">${r.g.y}<small>${r.guess.y == null ? t('rv.openingSkip') : t('you', { y: r.guess.y })}</small></td><td class="num">${fmt(r.total)}${r.perfect ? `<small>${t('perfectSmall')}</small>` : ''}</td></tr>`).join('');
   S.end = { mode: S.daily ? 'classic' : S.mode, score: endless ? n : tot, ids: endless ? null : S.results.map(r => r.g.id), rounds: endless ? null : S.results.map(r => r.total), daily: S.daily };
   endCommon(tot, S.end.rounds, endless ? n : null);
@@ -6858,7 +6856,7 @@ async function apValidate() {
   $('#ap-score').innerHTML = `${fmt(sc)} <small>${t('points')}</small>`;
   const resTxt = resLabel(g.r);
   const det = t('ap.detail', { p: fmt(pts), m: decSep(res.mult) }) + (res.sc.pen ? ' · ' + t('ap.pen', { p: fmt(res.sc.pen) }) : '');
-  $('#ap-game').innerHTML = `<h3>${esc(P(g.w))} – ${esc(P(g.b))}</h3><p>${esc([prettyEvent(g.e), g.s].filter(Boolean).join(', '))} · ${g.y} · <span class="nw">${resTxt}</span></p><p class="note">${esc(det)}</p>`;
+  $('#ap-game').innerHTML = `<h3>${esc(P(g.w))} – ${esc(P(g.b))}</h3><p>${esc([eventLine(g), g.y].filter(Boolean).join(' · '))} · <span class="nw">${resTxt}</span></p><p class="note">${esc(det)}</p>`;
   $('#ap-next').textContent = AP.cur + 1 >= ROUNDS ? t('seeScore') : t('next');
   // show the whole game from the start, so the player sees what they recognised
   AP.ply = 0; apDraw();
@@ -6867,7 +6865,7 @@ function apNext() {
   AP.cur++;
   if (AP.cur < ROUNDS) { apRound(); return; }
   apStop();
-  showSpecialEnd('autopsy', AP.total, AP.log.map(r => ({ cells: [`${esc(P(r.g.w))} – ${esc(P(r.g.b))}<small>${r.g.y} · ${esc(stripYears(prettyEvent(r.g.e)) || '')}</small>`], pts: r.sc, sq: r.sc >= 3000 ? '🟩' : r.sc > 0 ? '🟨' : '🟥' })),
+  showSpecialEnd('autopsy', AP.total, AP.log.map(r => ({ cells: [`${esc(P(r.g.w))} – ${esc(P(r.g.b))}<small>${esc([r.g.y, eventLine(r.g)].filter(Boolean).join(' · '))}</small>`], pts: r.sc, sq: r.sc >= 3000 ? '🟩' : r.sc > 0 ? '🟨' : '🟥' })),
     { ids: AP.ids, head: t('res.recapAp') });
 }
 
@@ -7248,6 +7246,352 @@ function setupMiniBoard() {
   ['#round', '#guess-sheet', '#tour', '#pk-white ul', '#pk-black ul'].forEach(sel => new MutationObserver(later).observe($(sel), { attributes: true, attributeFilter: ['hidden'] }));
   dock.addEventListener('click', () => board.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'center' }));
 }
+// Names of events and places as they are SHOWN to the player, in the 7 languages.
+// The game data keeps the raw names of the databases ("URS-ch22", "World Championship 28th", "Moscow RUS"):
+// evType() and the server read those, so translate here and never in the data.
+const EV_LANGS = ['fr', 'en', 'es', 'de', 'it', 'pt', 'ru'];
+const evTable = txt => Object.fromEntries(txt.trim().split('\n').map(l => { const [k, ...v] = l.split('|'); return [k, v]; }));
+const evCell = row => row[EV_LANGS.indexOf(LANG)] || row[1] || row[0];
+
+// {c} = "of the country", {n} = a name kept as it is
+const EV_WORDS = evTable(`
+wch|Championnat du monde|World Championship|Campeonato del mundo|Weltmeisterschaft|Campionato del mondo|Campeonato mundial|Чемпионат мира
+wchW|Championnat du monde féminin|Women’s World Championship|Campeonato del mundo femenino|Weltmeisterschaft der Frauen|Campionato del mondo femminile|Campeonato mundial feminino|Чемпионат мира среди женщин
+wchJ|Championnat du monde junior|World Junior Championship|Campeonato del mundo juvenil|Juniorenweltmeisterschaft|Campionato del mondo juniores|Campeonato mundial juvenil|Чемпионат мира среди юниоров
+wchS|Championnat du monde senior|World Senior Championship|Campeonato del mundo sénior|Seniorenweltmeisterschaft|Campionato del mondo seniores|Campeonato mundial sênior|Чемпионат мира среди сеньоров
+wchT|Championnat du monde par équipes|World Team Championship|Campeonato del mundo por equipos|Mannschaftsweltmeisterschaft|Campionato del mondo a squadre|Campeonato mundial por equipes|Командный чемпионат мира
+wchBT|Championnat du monde de blitz par équipes|World Blitz Team Championship|Campeonato del mundo de blitz por equipos|Mannschaftsweltmeisterschaft im Blitz|Campionato del mondo blitz a squadre|Campeonato mundial de blitz por equipes|Командный чемпионат мира по блицу
+wchR|Championnat du monde rapide|World Rapid Championship|Campeonato del mundo de rápidas|Schnellschach-Weltmeisterschaft|Campionato del mondo rapid|Campeonato mundial de xadrez rápido|Чемпионат мира по быстрым шахматам
+cup|Coupe du monde|World Cup|Copa del Mundo|Weltpokal|Coppa del Mondo|Copa do Mundo|Кубок мира
+oly|Olympiade d’échecs|Chess Olympiad|Olimpiada de ajedrez|Schacholympiade|Olimpiadi degli scacchi|Olimpíada de xadrez|Шахматная олимпиада
+olyW|Olympiade d’échecs féminine|Women’s Chess Olympiad|Olimpiada femenina de ajedrez|Schacholympiade der Frauen|Olimpiadi femminili degli scacchi|Olimpíada feminina de xadrez|Женская шахматная олимпиада
+olyJ|Olympiade d’échecs des jeunes|Youth Chess Olympiad|Olimpiada juvenil de ajedrez|Jugend-Schacholympiade|Olimpiadi giovanili degli scacchi|Olimpíada juvenil de xadrez|Юношеская шахматная олимпиада
+cand|Tournoi des candidats|Candidates Tournament|Torneo de Candidatos|Kandidatenturnier|Torneo dei Candidati|Torneio de Candidatos|Турнир претендентов
+candM|Match des candidats|Candidates Match|Duelo de Candidatos|Kandidatenmatch|Match dei Candidati|Match de Candidatos|Матч претендентов
+inter|Tournoi interzonal|Interzonal Tournament|Torneo Interzonal|Interzonenturnier|Torneo Interzonale|Torneio Interzonal|Межзональный турнир
+zonal|Tournoi zonal|Zonal Tournament|Torneo Zonal|Zonenturnier|Torneo Zonale|Torneio Zonal|Зональный турнир
+gp|Grand Prix FIDE|FIDE Grand Prix|Grand Prix FIDE|FIDE Grand Prix|Grand Prix FIDE|Grand Prix da FIDE|Гран-при ФИДЕ
+swiss|Grand Swiss FIDE|FIDE Grand Swiss|Grand Swiss FIDE|FIDE Grand Swiss|Grand Swiss FIDE|Grand Swiss da FIDE|Большой швейцарский турнир ФИДЕ
+eurT|Championnat d’Europe par équipes|European Team Championship|Campeonato de Europa por equipos|Mannschaftseuropameisterschaft|Campionato europeo a squadre|Campeonato europeu por equipes|Командный чемпионат Европы
+eur|Championnat d’Europe|European Championship|Campeonato de Europa|Europameisterschaft|Campionato europeo|Campeonato europeu|Чемпионат Европы
+eurC|Coupe d’Europe des clubs|European Club Cup|Copa de Europa de clubes|Europapokal der Vereine|Coppa Europa per club|Copa Europeia de Clubes|Кубок европейских клубов
+ibero|Championnat ibéro-américain|Ibero-American Championship|Campeonato Iberoamericano|Iberoamerikanische Meisterschaft|Campionato iberoamericano|Campeonato Ibero-Americano|Иберо-американский чемпионат
+nat|Championnat {c}|{c} Championship|Campeonato {c}|Meisterschaft {c}|Campionato {c}|Campeonato {c}|Чемпионат {c}
+natT|Championnat {c} par équipes|{c} Team Championship|Campeonato {c} por equipos|Mannschaftsmeisterschaft {c}|Campionato {c} a squadre|Campeonato {c} por equipes|Командный чемпионат {c}
+city|Championnat de la ville|City Championship|Campeonato de la ciudad|Stadtmeisterschaft|Campionato cittadino|Campeonato da cidade|Чемпионат города
+natX|Championnat national|National Championship|Campeonato nacional|Landesmeisterschaft|Campionato nazionale|Campeonato nacional|Национальный чемпионат
+dsb|Congrès allemand|German Congress|Congreso alemán|Kongress des Deutschen Schachbundes|Congresso tedesco|Congresso alemão|Конгресс Германского шахматного союза
+uscon|Congrès américain|American Congress|Congreso americano|Amerikanischer Kongress|Congresso americano|Congresso americano|Американский шахматный конгресс
+match|Match|Match|Duelo|Match|Match|Match|Матч
+tour|Tournoi|Tournament|Torneo|Turnier|Torneo|Torneio|Турнир
+open|Open|Open|Abierto|Open|Open|Aberto|Опен
+mem|Mémorial {n}|{n} Memorial|Memorial {n}|{n}-Memorial|Memorial {n}|Memorial {n}|Мемориал {n}
+bund|Bundesliga|Bundesliga|Bundesliga|Bundesliga|Bundesliga|Bundesliga|Бундеслига
+world|Reste du monde|Rest of the World|Resto del Mundo|Rest der Welt|Resto del Mondo|Resto do Mundo|Сборная мира
+`);
+
+// "of the country", as it goes in EV_WORDS.nat and natT (English: the adjective)
+const EV_OF = evTable(`
+URS|d’URSS|Soviet|de la URSS|der UdSSR|dell’URSS|da URSS|СССР
+RUS|de Russie|Russian|de Rusia|von Russland|di Russia|da Rússia|России
+USA|des États-Unis|US|de Estados Unidos|der USA|degli Stati Uniti|dos Estados Unidos|США
+GER|d’Allemagne|German|de Alemania|von Deutschland|di Germania|da Alemanha|Германии
+FRG|d’Allemagne de l’Ouest|West German|de Alemania Occidental|der BRD|della Germania Ovest|da Alemanha Ocidental|ФРГ
+FRA|de France|French|de Francia|von Frankreich|di Francia|da França|Франции
+ESP|d’Espagne|Spanish|de España|von Spanien|di Spagna|da Espanha|Испании
+ITA|d’Italie|Italian|de Italia|von Italien|d’Italia|da Itália|Италии
+NED|des Pays-Bas|Dutch|de los Países Bajos|der Niederlande|dei Paesi Bassi|dos Países Baixos|Нидерландов
+GBR|de Grande-Bretagne|British|de Gran Bretaña|von Großbritannien|di Gran Bretagna|da Grã-Bretanha|Великобритании
+ENG|d’Angleterre|English|de Inglaterra|von England|d’Inghilterra|da Inglaterra|Англии
+CHN|de Chine|Chinese|de China|von China|di Cina|da China|Китая
+IND|d’Inde|Indian|de la India|von Indien|d’India|da Índia|Индии
+UKR|d’Ukraine|Ukrainian|de Ucrania|der Ukraine|d’Ucraina|da Ucrânia|Украины
+POL|de Pologne|Polish|de Polonia|von Polen|di Polonia|da Polônia|Польши
+HUN|de Hongrie|Hungarian|de Hungría|von Ungarn|d’Ungheria|da Hungria|Венгрии
+TUR|de Turquie|Turkish|de Turquía|der Türkei|di Turchia|da Turquia|Турции
+BUL|de Bulgarie|Bulgarian|de Bulgaria|von Bulgarien|di Bulgaria|da Bulgária|Болгарии
+YUG|de Yougoslavie|Yugoslav|de Yugoslavia|von Jugoslawien|di Jugoslavia|da Iugoslávia|Югославии
+SCG|de Serbie-et-Monténégro|Serbia and Montenegro|de Serbia y Montenegro|von Serbien und Montenegro|di Serbia e Montenegro|da Sérvia e Montenegro|Сербии и Черногории
+SRB|de Serbie|Serbian|de Serbia|von Serbien|di Serbia|da Sérvia|Сербии
+CRO|de Croatie|Croatian|de Croacia|von Kroatien|di Croazia|da Croácia|Хорватии
+SLO|de Slovénie|Slovenian|de Eslovenia|von Slowenien|di Slovenia|da Eslovênia|Словении
+BIH|de Bosnie-Herzégovine|Bosnian|de Bosnia y Herzegovina|von Bosnien und Herzegowina|di Bosnia ed Erzegovina|da Bósnia e Herzegovina|Боснии и Герцеговины
+MNE|du Monténégro|Montenegrin|de Montenegro|von Montenegro|del Montenegro|de Montenegro|Черногории
+MKD|de Macédoine|Macedonian|de Macedonia|von Mazedonien|di Macedonia|da Macedônia|Македонии
+CZE|de Tchéquie|Czech|de Chequia|von Tschechien|di Cechia|da Tchéquia|Чехии
+SVK|de Slovaquie|Slovak|de Eslovaquia|der Slowakei|di Slovacchia|da Eslováquia|Словакии
+ROU|de Roumanie|Romanian|de Rumanía|von Rumänien|di Romania|da Romênia|Румынии
+CUB|de Cuba|Cuban|de Cuba|von Kuba|di Cuba|de Cuba|Кубы
+ISR|d’Israël|Israeli|de Israel|von Israel|d’Israele|de Israel|Израиля
+AUT|d’Autriche|Austrian|de Austria|von Österreich|d’Austria|da Áustria|Австрии
+SUI|de Suisse|Swiss|de Suiza|der Schweiz|di Svizzera|da Suíça|Швейцарии
+ARM|d’Arménie|Armenian|de Armenia|von Armenien|d’Armenia|da Armênia|Армении
+AZE|d’Azerbaïdjan|Azerbaijani|de Azerbaiyán|von Aserbaidschan|dell’Azerbaigian|do Azerbaijão|Азербайджана
+GEO|de Géorgie|Georgian|de Georgia|von Georgien|di Georgia|da Geórgia|Грузии
+GRE|de Grèce|Greek|de Grecia|von Griechenland|di Grecia|da Grécia|Греции
+DEN|du Danemark|Danish|de Dinamarca|von Dänemark|di Danimarca|da Dinamarca|Дании
+NOR|de Norvège|Norwegian|de Noruega|von Norwegen|di Norvegia|da Noruega|Норвегии
+SWE|de Suède|Swedish|de Suecia|von Schweden|di Svezia|da Suécia|Швеции
+ISL|d’Islande|Icelandic|de Islandia|von Island|d’Islanda|da Islândia|Исландии
+ARG|d’Argentine|Argentine|de Argentina|von Argentinien|d’Argentina|da Argentina|Аргентины
+IRI|d’Iran|Iranian|de Irán|des Iran|dell’Iran|do Irã|Ирана
+CAT|de Catalogne|Catalan|de Cataluña|von Katalonien|di Catalogna|da Catalunha|Каталонии
+`);
+const EV_SAME = { NLD: 'NED', JUG: 'YUG', BCF: 'GBR', EU: 'EUR' };
+
+// countries that stand alone as a place, then the cities whose name changes with the language
+// (first cell = the spellings found in the databases)
+const EV_PLACES = `
+URS|URSS|USSR|URSS|UdSSR|URSS|URSS|СССР
+RUS,Russia|Russie|Russia|Rusia|Russland|Russia|Rússia|Россия
+GER,Germany,FRG,KRO|Allemagne|Germany|Alemania|Deutschland|Germania|Alemanha|Германия
+NED,NLD,Holland,Netherlands|Pays-Bas|Netherlands|Países Bajos|Niederlande|Paesi Bassi|Países Baixos|Нидерланды
+USA|États-Unis|USA|Estados Unidos|USA|Stati Uniti|Estados Unidos|США
+YUG,JUG,Yugoslavia|Yougoslavie|Yugoslavia|Yugoslavia|Jugoslawien|Jugoslavia|Iugoslávia|Югославия
+FRA,France|France|France|Francia|Frankreich|Francia|França|Франция
+ENG,England|Angleterre|England|Inglaterra|England|Inghilterra|Inglaterra|Англия
+HUN,Hungary|Hongrie|Hungary|Hungría|Ungarn|Ungheria|Hungria|Венгрия
+BUL,Bulgaria|Bulgarie|Bulgaria|Bulgaria|Bulgarien|Bulgaria|Bulgária|Болгария
+AUT,Austria|Autriche|Austria|Austria|Österreich|Austria|Áustria|Австрия
+CHN,China|Chine|China|China|China|Cina|China|Китай
+CZE,Czech Republic,Czech Rep|Tchéquie|Czechia|Chequia|Tschechien|Cechia|Tchéquia|Чехия
+NOR,Norway|Norvège|Norway|Noruega|Norwegen|Norvegia|Noruega|Норвегия
+CAN,Canada|Canada|Canada|Canadá|Kanada|Canada|Canadá|Канада
+INA|Indonésie|Indonesia|Indonesia|Indonesien|Indonesia|Indonésia|Индонезия
+ESP,Spain|Espagne|Spain|España|Spanien|Spagna|Espanha|Испания
+ITA,Italy|Italie|Italy|Italia|Italien|Italia|Itália|Италия
+SUI,Switzerland|Suisse|Switzerland|Suiza|Schweiz|Svizzera|Suíça|Швейцария
+POL,Poland|Pologne|Poland|Polonia|Polen|Polonia|Polônia|Польша
+UKR,Ukraine|Ukraine|Ukraine|Ucrania|Ukraine|Ucraina|Ucrânia|Украина
+IND,India|Inde|India|India|Indien|India|Índia|Индия
+CUB,Cuba|Cuba|Cuba|Cuba|Kuba|Cuba|Cuba|Куба
+SWE,Sweden|Suède|Sweden|Suecia|Schweden|Svezia|Suécia|Швеция
+DEN,Denmark|Danemark|Denmark|Dinamarca|Dänemark|Danimarca|Dinamarca|Дания
+ISR,Israel|Israël|Israel|Israel|Israel|Israele|Israel|Израиль
+ARG,Argentina|Argentine|Argentina|Argentina|Argentinien|Argentina|Argentina|Аргентина
+ROU,Romania|Roumanie|Romania|Rumanía|Rumänien|Romania|Romênia|Румыния
+ARM|Arménie|Armenia|Armenia|Armenien|Armenia|Armênia|Армения
+AZE|Azerbaïdjan|Azerbaijan|Azerbaiyán|Aserbaidschan|Azerbaigian|Azerbaijão|Азербайджан
+GEO|Géorgie|Georgia|Georgia|Georgien|Georgia|Geórgia|Грузия
+CRO,Croatia|Croatie|Croatia|Croacia|Kroatien|Croazia|Croácia|Хорватия
+CSR,CSSR|Tchécoslovaquie|Czechoslovakia|Checoslovaquia|Tschechoslowakei|Cecoslovacchia|Tchecoslováquia|Чехословакия
+World,ROW|Reste du monde|Rest of the World|Resto del Mundo|Rest der Welt|Resto del Mondo|Resto do Mundo|Сборная мира
+Moscow|Moscou|Moscow|Moscú|Moskau|Mosca|Moscou|Москва
+London|Londres|London|Londres|London|Londra|Londres|Лондон
+Vienna|Vienne|Vienna|Viena|Wien|Vienna|Viena|Вена
+St Petersburg|Saint-Pétersbourg|St Petersburg|San Petersburgo|Sankt Petersburg|San Pietroburgo|São Petersburgo|Санкт-Петербург
+Leningrad|Léningrad|Leningrad|Leningrado|Leningrad|Leningrado|Leningrado|Ленинград
+Karlsbad|Carlsbad|Karlsbad|Karlsbad|Karlsbad|Karlsbad|Karlsbad|Карлсбад
+New York|New York|New York|Nueva York|New York|New York|Nova York|Нью-Йорк
+Saint Louis,St Louis|Saint-Louis|Saint Louis|San Luis|St. Louis|Saint Louis|Saint Louis|Сент-Луис
+Paris|Paris|Paris|París|Paris|Parigi|Paris|Париж
+Berlin|Berlin|Berlin|Berlín|Berlin|Berlino|Berlim|Берлин
+Munich,Muenchen,Munchen|Munich|Munich|Múnich|München|Monaco di Baviera|Munique|Мюнхен
+Nuremberg,Nuernberg|Nuremberg|Nuremberg|Núremberg|Nürnberg|Norimberga|Nuremberg|Нюрнберг
+Hamburg|Hambourg|Hamburg|Hamburgo|Hamburg|Amburgo|Hamburgo|Гамбург
+Leipzig|Leipzig|Leipzig|Leipzig|Leipzig|Lipsia|Leipzig|Лейпциг
+Dresden|Dresde|Dresden|Dresde|Dresden|Dresda|Dresden|Дрезден
+Frankfurt|Francfort|Frankfurt|Fráncfort|Frankfurt|Francoforte|Frankfurt|Франкфурт
+Cologne,Koeln,Koln|Cologne|Cologne|Colonia|Köln|Colonia|Colônia|Кёльн
+Duesseldorf,Dusseldorf|Düsseldorf|Düsseldorf|Düsseldorf|Düsseldorf|Düsseldorf|Düsseldorf|Дюссельдорф
+Dortmund|Dortmund|Dortmund|Dortmund|Dortmund|Dortmund|Dortmund|Дортмунд
+Aachen|Aix-la-Chapelle|Aachen|Aquisgrán|Aachen|Aquisgrana|Aachen|Ахен
+Mainz|Mayence|Mainz|Maguncia|Mainz|Magonza|Mainz|Майнц
+Hannover|Hanovre|Hanover|Hannover|Hannover|Hannover|Hanôver|Ганновер
+Bremen|Brême|Bremen|Bremen|Bremen|Brema|Bremen|Бремен
+Regensburg|Ratisbonne|Regensburg|Ratisbona|Regensburg|Ratisbona|Regensburg|Регенсбург
+Baden-Baden,Baden Baden|Baden-Baden|Baden-Baden|Baden-Baden|Baden-Baden|Baden-Baden|Baden-Baden|Баден-Баден
+Breslau|Breslau|Breslau|Breslavia|Breslau|Breslavia|Breslávia|Бреслау
+Warsaw|Varsovie|Warsaw|Varsovia|Warschau|Varsavia|Varsóvia|Варшава
+Lodz|Łódź|Łódź|Łódź|Łódź|Łódź|Łódź|Лодзь
+Poznan|Poznań|Poznań|Poznań|Posen|Poznań|Poznań|Познань
+Prague|Prague|Prague|Praga|Prag|Praga|Praga|Прага
+Marienbad|Marienbad|Marienbad|Marienbad|Marienbad|Marienbad|Marienbad|Мариенбад
+Maehrisch Ostrau|Ostrava|Ostrava|Ostrava|Ostrau|Ostrava|Ostrava|Острава
+Budapest|Budapest|Budapest|Budapest|Budapest|Budapest|Budapeste|Будапешт
+Bucharest|Bucarest|Bucharest|Bucarest|Bukarest|Bucarest|Bucareste|Бухарест
+Belgrade|Belgrade|Belgrade|Belgrado|Belgrad|Belgrado|Belgrado|Белград
+Zagreb|Zagreb|Zagreb|Zagreb|Zagreb|Zagabria|Zagreb|Загреб
+Ljubljana|Ljubljana|Ljubljana|Liubliana|Ljubljana|Lubiana|Liubliana|Любляна
+Portoroz|Portorož|Portorož|Portorož|Portorož|Portorose|Portorož|Порторож
+Niksic|Nikšić|Nikšić|Nikšić|Nikšić|Nikšić|Nikšić|Никшич
+Novi Sad|Novi Sad|Novi Sad|Novi Sad|Novi Sad|Novi Sad|Novi Sad|Нови-Сад
+Bled|Bled|Bled|Bled|Bled|Bled|Bled|Блед
+Sofia|Sofia|Sofia|Sofía|Sofia|Sofia|Sófia|София
+Thessaloniki|Thessalonique|Thessaloniki|Salónica|Thessaloniki|Salonicco|Tessalônica|Салоники
+Athens|Athènes|Athens|Atenas|Athen|Atene|Atenas|Афины
+Istanbul,Instanbul|Istanbul|Istanbul|Estambul|Istanbul|Istanbul|Istambul|Стамбул
+Kiev,Kyiv|Kiev|Kyiv|Kiev|Kiew|Kiev|Kiev|Киев
+Lvov,Lviv|Lviv|Lviv|Leópolis|Lwiw|Leopoli|Lviv|Львов
+Odessa|Odessa|Odesa|Odesa|Odessa|Odessa|Odessa|Одесса
+Kharkiv,Kharkov|Kharkiv|Kharkiv|Járkov|Charkiw|Kharkiv|Kharkiv|Харьков
+Yerevan|Erevan|Yerevan|Ereván|Jerewan|Erevan|Erevan|Ереван
+Tbilisi|Tbilissi|Tbilisi|Tiflis|Tiflis|Tbilisi|Tbilisi|Тбилиси
+Batumi|Batoumi|Batumi|Batumi|Batumi|Batumi|Batumi|Батуми
+Baku|Bakou|Baku|Bakú|Baku|Baku|Baku|Баку
+Tashkent|Tachkent|Tashkent|Taskent|Taschkent|Tashkent|Tashkent|Ташкент
+Samarkand|Samarcande|Samarkand|Samarcanda|Samarkand|Samarcanda|Samarcanda|Самарканд
+Almaty,Alma-Ata|Almaty|Almaty|Almaty|Almaty|Almaty|Almaty|Алматы
+Astana|Astana|Astana|Astaná|Astana|Astana|Astana|Астана
+Khanty-Mansiysk,Khanty Mansyisk,Khanty Mansiysk|Khanty-Mansiïsk|Khanty-Mansiysk|Janti-Mansisk|Chanty-Mansijsk|Chanty-Mansijsk|Khanty-Mansiysk|Ханты-Мансийск
+Sochi|Sotchi|Sochi|Sochi|Sotschi|Soči|Sochi|Сочи
+Yekaterinburg,Ekaterinburg|Iekaterinbourg|Yekaterinburg|Ekaterimburgo|Jekaterinburg|Ekaterinburg|Ecaterimburgo|Екатеринбург
+Sverdlovsk|Sverdlovsk|Sverdlovsk|Sverdlovsk|Swerdlowsk|Sverdlovsk|Sverdlovsk|Свердловск
+Novgorod|Novgorod|Novgorod|Nóvgorod|Nowgorod|Novgorod|Novgorod|Новгород
+Kazan|Kazan|Kazan|Kazán|Kasan|Kazan|Kazan|Казань
+Elista|Elista|Elista|Elistá|Elista|Elista|Elista|Элиста
+Minsk|Minsk|Minsk|Minsk|Minsk|Minsk|Minsk|Минск
+Riga|Riga|Riga|Riga|Riga|Riga|Riga|Рига
+Vilnius|Vilnius|Vilnius|Vilna|Vilnius|Vilnius|Vilnius|Вильнюс
+Tallinn|Tallinn|Tallinn|Tallin|Tallinn|Tallinn|Tallinn|Таллин
+Parnu|Pärnu|Pärnu|Pärnu|Pärnu|Pärnu|Pärnu|Пярну
+Copenhagen|Copenhague|Copenhagen|Copenhague|Kopenhagen|Copenaghen|Copenhague|Копенгаген
+Stockholm|Stockholm|Stockholm|Estocolmo|Stockholm|Stoccolma|Estocolmo|Стокгольм
+Gothenburg|Göteborg|Gothenburg|Gotemburgo|Göteborg|Göteborg|Gotemburgo|Гётеборг
+Saltsjobaden|Saltsjöbaden|Saltsjöbaden|Saltsjöbaden|Saltsjöbaden|Saltsjöbaden|Saltsjöbaden|Сальтшёбаден
+Malmo|Malmö|Malmö|Malmö|Malmö|Malmö|Malmö|Мальмё
+Tromso|Tromsø|Tromsø|Tromsø|Tromsø|Tromsø|Tromsø|Тромсё
+Stavanger|Stavanger|Stavanger|Stavanger|Stavanger|Stavanger|Stavanger|Ставангер
+Reykjavik|Reykjavik|Reykjavik|Reikiavik|Reykjavík|Reykjavík|Reykjavik|Рейкьявик
+Amsterdam|Amsterdam|Amsterdam|Ámsterdam|Amsterdam|Amsterdam|Amsterdã|Амстердам
+The Hague|La Haye|The Hague|La Haya|Den Haag|L’Aia|Haia|Гаага
+Rotterdam|Rotterdam|Rotterdam|Róterdam|Rotterdam|Rotterdam|Roterdã|Роттердам
+Groningen|Groningue|Groningen|Groninga|Groningen|Groninga|Groningen|Гронинген
+Wijk aan Zee,Wijk|Wijk aan Zee|Wijk aan Zee|Wijk aan Zee|Wijk aan Zee|Wijk aan Zee|Wijk aan Zee|Вейк-ан-Зее
+Tilburg|Tilbourg|Tilburg|Tilburg|Tilburg|Tilburg|Tilburg|Тилбург
+Brussels|Bruxelles|Brussels|Bruselas|Brüssel|Bruxelles|Bruxelas|Брюссель
+Antwerp|Anvers|Antwerp|Amberes|Antwerpen|Anversa|Antuérpia|Антверпен
+Ostend,Ostende|Ostende|Ostend|Ostende|Ostende|Ostenda|Ostende|Остенде
+Liege|Liège|Liège|Lieja|Lüttich|Liegi|Liège|Льеж
+Zurich,Zuerich|Zurich|Zurich|Zúrich|Zürich|Zurigo|Zurique|Цюрих
+Geneva,Geneve|Genève|Geneva|Ginebra|Genf|Ginevra|Genebra|Женева
+Basel|Bâle|Basel|Basilea|Basel|Basilea|Basileia|Базель
+Bern|Berne|Bern|Berna|Bern|Berna|Berna|Берн
+Biel|Bienne|Biel|Biel|Biel|Bienne|Biel|Биль
+Luzern,Lucerne|Lucerne|Lucerne|Lucerna|Luzern|Lucerna|Lucerna|Люцерн
+Lausanne|Lausanne|Lausanne|Lausana|Lausanne|Losanna|Lausanne|Лозанна
+Turin|Turin|Turin|Turín|Turin|Torino|Turim|Турин
+Milan|Milan|Milan|Milán|Mailand|Milano|Milão|Милан
+Venice|Venise|Venice|Venecia|Venedig|Venezia|Veneza|Венеция
+San Remo|San Remo|San Remo|San Remo|San Remo|Sanremo|San Remo|Сан-Ремо
+Merano|Merano|Merano|Merano|Meran|Merano|Merano|Мерано
+Monte Carlo|Monte-Carlo|Monte Carlo|Montecarlo|Monte Carlo|Monte Carlo|Monte Carlo|Монте-Карло
+Marsailles,Marseilles|Marseille|Marseille|Marsella|Marseille|Marsiglia|Marselha|Марсель
+Nice|Nice|Nice|Niza|Nizza|Nizza|Nice|Ницца
+Barcelona|Barcelone|Barcelona|Barcelona|Barcelona|Barcellona|Barcelona|Барселона
+Madrid|Madrid|Madrid|Madrid|Madrid|Madrid|Madri|Мадрид
+Sevilla,Seville|Séville|Seville|Sevilla|Sevilla|Siviglia|Sevilha|Севилья
+Leon|León|León|León|León|León|León|Леон
+Linares|Linares|Linares|Linares|Linares|Linares|Linares|Линарес
+San Sebastian,Donostia|Saint-Sébastien|San Sebastián|San Sebastián|San Sebastián|San Sebastián|San Sebastián|Сан-Себастьян
+Palma de Mallorca|Palma de Majorque|Palma de Mallorca|Palma de Mallorca|Palma de Mallorca|Palma di Maiorca|Palma de Maiorca|Пальма-де-Мальорка
+Calvia|Calvià|Calvià|Calvià|Calvià|Calvià|Calvià|Кальвия
+Las Palmas|Las Palmas|Las Palmas|Las Palmas|Las Palmas|Las Palmas|Las Palmas|Лас-Пальмас
+Havana,La Habana|La Havane|Havana|La Habana|Havanna|L’Avana|Havana|Гавана
+Mexico City|Mexico|Mexico City|Ciudad de México|Mexiko-Stadt|Città del Messico|Cidade do México|Мехико
+Mexico|Mexique|Mexico|México|Mexiko|Messico|México|Мексика
+Curacao|Curaçao|Curaçao|Curazao|Curaçao|Curaçao|Curaçao|Кюрасао
+Buenos Aires|Buenos Aires|Buenos Aires|Buenos Aires|Buenos Aires|Buenos Aires|Buenos Aires|Буэнос-Айрес
+Mar del Plata|Mar del Plata|Mar del Plata|Mar del Plata|Mar del Plata|Mar del Plata|Mar del Plata|Мар-дель-Плата
+Sao Paulo|São Paulo|São Paulo|São Paulo|São Paulo|San Paolo|São Paulo|Сан-Паулу
+Rio de Janeiro|Rio de Janeiro|Rio de Janeiro|Río de Janeiro|Rio de Janeiro|Rio de Janeiro|Rio de Janeiro|Рио-де-Жанейро
+Montreal|Montréal|Montreal|Montreal|Montreal|Montréal|Montreal|Монреаль
+Philadelphia|Philadelphie|Philadelphia|Filadelfia|Philadelphia|Filadelfia|Filadélfia|Филадельфия
+Los Angeles|Los Angeles|Los Angeles|Los Ángeles|Los Angeles|Los Angeles|Los Angeles|Лос-Анджелес
+Manila|Manille|Manila|Manila|Manila|Manila|Manila|Манила
+New Delhi|New Delhi|New Delhi|Nueva Delhi|Neu-Delhi|Nuova Delhi|Nova Délhi|Нью-Дели
+Beijing|Pékin|Beijing|Pekín|Peking|Pechino|Pequim|Пекин
+Singapore|Singapour|Singapore|Singapur|Singapur|Singapore|Singapura|Сингапур
+Dubai|Dubaï|Dubai|Dubái|Dubai|Dubai|Dubai|Дубай
+Sharjah|Charjah|Sharjah|Sharjah|Schardscha|Sharja|Sharjah|Шарджа
+Tripoli|Tripoli|Tripoli|Trípoli|Tripolis|Tripoli|Trípoli|Триполи
+Jerusalem|Jérusalem|Jerusalem|Jerusalén|Jerusalem|Gerusalemme|Jerusalém|Иерусалим
+Goa|Goa|Goa|Goa|Goa|Goa|Goa|Гоа
+Hastings|Hastings|Hastings|Hastings|Hastings|Hastings|Hastings|Гастингс
+Nottingham|Nottingham|Nottingham|Nottingham|Nottingham|Nottingham|Nottingham|Ноттингем
+Vrnjacka Banja|Vrnjačka Banja|Vrnjačka Banja|Vrnjačka Banja|Vrnjačka Banja|Vrnjačka Banja|Vrnjačka Banja|Врнячка-Баня
+Caleta|Gibraltar|Gibraltar|Gibraltar|Gibraltar|Gibilterra|Gibraltar|Гибралтар
+Gibraltar|Gibraltar|Gibraltar|Gibraltar|Gibraltar|Gibilterra|Gibraltar|Гибралтар
+`;
+const evPlaceRows = {};
+for (const l of EV_PLACES.trim().split('\n')) { const [k, ...v] = l.split('|'); for (const a of k.split(',')) evPlaceRows[a.toLowerCase()] = v; }
+
+// one town or country, without the code of the country ("Moscow RUS" -> "Moscou")
+function evTown(s) {
+  s = s.replace(/^(.*[a-z].*?)[\s-]+[A-Z]{3}$/, '$1').trim();
+  const row = evPlaceRows[s.toLowerCase()];
+  return row ? evCell(row) : s;
+}
+const isEvPlace = s => !!evPlaceRows[s.toLowerCase()];
+// "Paris/St Petersburg FRA/RUS" -> "Paris / Saint-Pétersbourg"
+function sitePlace(s) {
+  s = (s || '').replace(/\s+[A-Z]{3}(\/[A-Z]{3})+$/, '').trim();
+  if (!s || /^(\?+|INT)$/.test(s)) return '';
+  return [...new Set(s.split('/').map(evTown))].join(' / ');
+}
+
+const evCountry = code => EV_SAME[code] || code;
+const evOf = (key, code) => {
+  code = evCountry(code);
+  if (code === 'EUR') return evCell(EV_WORDS[key === 'natT' ? 'eurT' : 'eur']);
+  return EV_OF[code] ? evCell(EV_WORDS[key]).replace('{c}', evCell(EV_OF[code])) : evCell(EV_WORDS.natX);
+};
+const EV_RULES = [
+  [/bl team/i, 'wchBT'],
+  [/^wcht|wch team|^world teams?\b|world team ch|\d+th world teams/i, 'wchT'],
+  [/^fide world cup|^world cup$/i, 'cup'],
+  [/grand swiss/i, 'swiss'],
+  [/interzonal/i, 'inter'],
+  [/candidat.*(\b[qs]f\d?|\bm\d|\bf\d|final|s\/f)/i, 'candM'],
+  [/candidat/i, 'cand'],
+  [/^(\d+th )?eutch|tch-eur|european teams|^etcc|eu-cht|eu team/i, 'eurT'],
+  [/^((xli?i?i?|\d+\w\w) )?wjun|^world juniors/i, 'wchJ'],
+  [/wchqual|\bE?ICC\b|\bIECC\b|euro indiv|ch-euro?(pe)?\b/i, 'eur'],
+  [/^(?!dual|cf)(.*\bwch\b|.*world championship)/i, s => /women|\bw$/i.test(s) ? 'wchW' : /\bU\d\d|junior/i.test(s) ? 'wchJ' : /senior/i.test(s) ? 'wchS' : /rapid/i.test(s) ? 'wchR' : 'wch'],
+  [/u16 ol/i, 'olyJ'],
+  [/olympiad|\bolm?\b/i, s => /women|\bw$/i.test(s) ? 'olyW' : 'oly'],
+  [/^dsb-.*kongress/i, 'dsb'],
+  [/^usa-.*congress/i, 'uscon'],
+  [/iberoamericano/i, 'ibero'],
+  [/\becc\b|european club|eucup/i, 'eurC'],
+  [/bundesliga/i, 'bund'],
+  [/^fide gp|^fide women's grand prix|(fide|geneva|sharjah|moscow|jerusalem) grand prix|\bfide gp\b/i, 'gp'],
+  [/\bzt\b/i, 'zonal'],
+];
+
+// the event without the junk of the databases; '' when it says nothing ("It", "GM", "GpA": the place is enough)
+function eventName(raw) {
+  let s = (raw || '').replace(/\s+/g, ' ').trim(), m;
+  if (!s || /^\?+$/.test(s)) return '';
+  for (const [re, k] of EV_RULES) if (re.test(s)) return evCell(EV_WORDS[typeof k === 'function' ? k(s) : k]);
+  // a country's championship: "URS-ch22", "70th ch-RUS 2017", "TCh-ESP Div Honor", "URS-chT"
+  if ((m = s.match(/\bTCh-?([A-Z]{3})/) || s.match(/\b([A-Z]{2,3})-chT/))) return evOf('natT', m[1]);
+  if ((m = s.match(/(?:\b|U20)ch-([A-Z]{2,3})\b/) || s.match(/^([A-Z]{2,3})(?: Army)?-(?:ch|FL\b)/))) return evOf('nat', m[1]);
+  if (/^chinese teams/i.test(s)) return evOf('natT', 'CHN');
+  if (/^[A-Z][A-Za-z .]+-ch\b|\bch-moscow/i.test(s)) return evCell(EV_WORDS.city);
+  // two teams: "HUN-URS", "RUS vs. ROW"
+  if ((m = s.match(/^(?:[A-Z][a-z]+ |[IVX]+ |\d+th )?([A-Z]{3}) ?(?:-|vs\.?) ?([A-Z]{3}|World)\b/)) && isEvPlace(m[1]) && isEvPlace(m[2])) return `${evTown(m[1])} – ${evTown(m[2])}`;
+  if (/^(\d+\w\w )?St Petersburg-Moscow Match|^Budapest-Moscow|\bmatch\b|\bvs\.? /i.test(s) || /(^|[\s-])m(t|\d+(-\d+)?)?( \d{4})?$/.test(s)) return evCell(EV_WORDS.match);
+  // a tournament with a name of its own: drop the edition, the year and the group
+  s = s.replace(/^(\d+(st|nd|rd|th)|[IVXL]+)\s+(?=\S)/, '').replace(/\s+\d+(st|nd|rd|th)\b.*$/, '')
+    .replace(/\s+\(?(1[5-9]|20)\d\d([\/-]\d{2,4})?\)?$/, '').replace(/([a-z])\s?\d{1,4}(th|st|nd|rd)?$/, '$1');
+  if ((m = s.match(/^(.+?)\s+mem(orial)?\b/i))) return evCell(EV_WORDS.mem).replace('{n}', m[1].replace(/^(Moscow|RUS-Cup) /, ''));
+  if (/^(it|tim|open|magistral|[a-z]{0,2}gm[a-z]?|supergm|gm (event|march)|gmt|gp ?[a-z]|mto|wcc|festival( gm)?|match|women-veterans|urs-training|masters|ciudad|[a-z]+-\d ?teams|group [a-z])( [IVX]+| [A-Z])?$/i.test(s)) return '';
+  s = s.replace(/\s+(gp ?[a-z\d]|gm[ab]|gmt?\d?( (qual|final|classical))?|[a-d]|champ|elim|pool [a-d]|prel|f|final|training|schev|it|rr|tb|ska|[\d']+)$/i, '').replace(/-[A-D]$/, '').replace(/\+$/, '').replace(/\s+Gp\s*\d*$/i, '').trim();
+  if ((m = s.match(/^(.+?) op$/))) return `${evTown(m[1])}, ${LANG === 'de' ? 'Open' : evCell(EV_WORDS.open).toLowerCase()}`;
+  if (/GCL$/.test(s)) return 'Global Chess League';
+  return s.split('/').every(isEvPlace) ? sitePlace(s) : s;
+}
+
+// "Championnat du monde, Reykjavik": never the same word twice
+function eventLine(g) {
+  const ev = eventName(g.e), at = sitePlace(g.s);
+  const low = x => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  if (!ev) return at;
+  if (!at || low(ev).includes(low(at))) return ev;
+  return low(at).startsWith(low(ev)) ? at : `${ev}, ${at}`;
+}
+
 /* ---------- Blitz and La Route du titre (2026-12-23) ----------
    One screen for both: a famous player across the board, four names, one tap. The rules and the clock are in rules.js (R.bz...). */
 const BZ = { game: 0, raf: 0, phase: '', left: 0, end: 0 };
@@ -7362,7 +7706,7 @@ async function bzPick(i) {
   bzScore();
   if (bzRoad()) {
     $('#bz-hero span') || $('#bz-hero').insertAdjacentHTML('beforeend', `<span>${res.g.y}</span>`);
-    $('#bz-q').textContent = [prettyEvent(res.g.e), res.g.y].filter(Boolean).join(', ').replace(new RegExp(`(${res.g.y}).*, \\1$`), '$1');
+    $('#bz-q').textContent = [eventLine(res.g), res.g.y].filter(Boolean).join(', ');
     BZ.res = res; BZ.phase = 'read'; $('#bz-next').hidden = false; $('#bz-next').textContent = t(res.last ? 'seeScore' : 'rd.cont'); $('#bz-next').focus({ preventScroll: true }); return;
   }
   bzClock(res.left);
