@@ -1,0 +1,3 @@
+Bangers (c) The Bangers Project Authors, Comic Neue (c) The Comic Neue Project Authors, Oswald (c) The Oswald Project Authors.
+All three under the SIL Open Font License 1.1: https://openfontlicense.org
+Latin subsets of the Google Fonts files.
