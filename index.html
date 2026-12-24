@@ -7226,6 +7226,7 @@ R.peek = async function (data, st, r) {
   return { uci: (g.m || '').trim().split(' ').filter(Boolean).slice(g.p, g.p + PEEK) };
 };
 R.guess = async function (data, st, r, q, now = Date.now()) {
+  if (st.special) fail('wrong_mode');   // Blitz, Autopsie... have their own answers and their own points
   const rd = openRound(st, r);
   const g = await full(data, st.ids[r]);
   const o = st.opts;
@@ -7239,6 +7240,7 @@ R.guess = async function (data, st, r, q, now = Date.now()) {
   if (rd.pairs && !rd.pairs.some(p => p[0] === guess.w && p[1] === guess.b)) guess.w = guess.b = null;   // only one of the four pairs
   // second chance (2026-12-24): a first pair with neither of the two players is crossed out, and the next answer counts half for the names.
   // Not in the endless modes (a miss costs a life) nor online (everybody answers once).
+  if (rd.miss && !(o.timed && now > end - 1000) && guess.w === rd.miss[0] && guess.b === rd.miss[1]) return { again: true, miss: rd.miss };   // sent twice by a phone that lost the network
   if (rd.pairs && !rd.miss && !st.endless && !st.live && !(o.timed && now > end - 1000) && guess.w != null && ![guess.w, guess.b].some(p => p === g.w || p === g.b)) {
     rd.miss = [guess.w, guess.b];
     return { again: true, miss: rd.miss };
@@ -7813,21 +7815,27 @@ const FIG = { w: { k: '♔', q: '♕', r: '♖', b: '♗', n: '♘', p: '' }, b:
 async function getJSON(u) { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }
 // Every game runs on the server (/api/play): it draws the positions, serves them one at a time, scores each guess and
 // only then sends the answer. On the claude.ai preview (no server) a demo copy of the same rules runs in the page.
+// A phone in a tunnel: the same request is sent again twice before giving up (the server answers a repeated guess with the same result).
+async function post(url, headers, body, tries = 3) {
+  for (let i = 1; ; i++) {
+    try {
+      const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify(body) });
+      if (r.status < 500 || i >= tries) { const d = await r.json().catch(() => ({ error: 'server' })); if (!r.ok || d.error) throw new Error(d.error || 'server'); return d; }
+    } catch (e) { if (!(e instanceof TypeError) || i >= tries) throw e instanceof TypeError ? new Error('server') : e; }   // TypeError: no network
+    await new Promise(ok => setTimeout(ok, 700 * i));
+  }
+}
+// not sent again: a buzz that arrives late would stop the clock of the next try, and a false start would count twice
+const ONCE = ['ap-buzz', 'ap-answer'];
 const API = {
   async start(params) {
     const acct = store.get('online', null);
     if (window.CG_DEMO) return DEMO.start(params);
-    const r = await fetch('/api/play', { method: 'POST', headers: { 'content-type': 'application/json', ...(acct && acct.token ? { authorization: 'Bearer ' + acct.token } : {}) }, body: JSON.stringify(params) });
-    const d = await r.json().catch(() => ({ error: 'server' }));
-    if (!r.ok || d.error) throw new Error(d.error || 'server');
-    return d;
+    return post('/api/play', acct && acct.token ? { authorization: 'Bearer ' + acct.token } : {}, params);
   },
   async act(action, body = {}) {
     if (window.CG_DEMO) return DEMO.act(S.sid, action, body);
-    const r = await fetch(`/api/play/${S.sid}/${action}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
-    const d = await r.json().catch(() => ({ error: 'server' }));
-    if (!r.ok || d.error) throw new Error(d.error || 'server');
-    return d;
+    return post(`/api/play/${S.sid}/${action}`, {}, body, ONCE.includes(action) ? 1 : 3);
   },
 };
 // demo games for the preview page: the same rules, with a small sample of positions built into the page
@@ -8037,6 +8045,7 @@ async function openVoyage(duel = false) {
 const VOYAGE_YEARS = [1475, 1851, 1858, 1912, 1956, 1972, 1985, 1997, 1999, 2002, 2016, 2026];   // same order as STOPS in site/voyage/stops.js
 function renderVoyageDoor() { const i = store.get('voyage', 0); $('#vy-door-go').textContent = i > 0 && VOYAGE_YEARS[i] ? t('vy.resume', { y: VOYAGE_YEARS[i] }) : t('vy.short'); $('#duel-door-go').textContent = t(store.get('duel', {}).side ? 'duel.resume' : 'duel.go'); }
 function renderHome() {
+  if (!S.isLive) S.sid = null;   // the game is left: an answer still on its way must not bring it back on screen
   if ($('#home').hidden) S.modeGroup = null;   // back from a game: the home page is always the same
   renderVoyageDoor(); renderBlitzDoors(); renderFightDoors(); renderWeekHome();
   const best = store.get('best', {});
@@ -8097,6 +8106,7 @@ async function startGame(mode, ids, opts = {}) {
   catch (e) { if (e.message === 'not_enough') toast(t('notEnough')); else apiFail(e); return false; }
   finally { S.starting = false; }
   S.sid = info.sid; S.info = info;
+  if (S.daily && !info.daily) S.daily = null;   // the clock of this device is not on the right day: an ordinary game
   // the server has the last word on the options (the daily game has none, a live room imposes its own)
   Object.assign(S, { purist: info.opts.purist, mirror: info.opts.mirror, timed: info.opts.timed, roundTime: info.opts.sec, bet: info.opts.bet });
   if (store.get('online', null) && info.elo) setElo(info.elo);   // signed in: the rating kept by the server
@@ -8124,8 +8134,9 @@ async function nextRound() {
 /* ---------- round ---------- */
 async function startRound() {
   // the server serves the position only (who played it and when stay on the server until the guess)
-  let g;
-  try { g = await API.act('round'); } catch (e) { apiFail(e); return false; }
+  const sid = S.sid; let g;
+  try { g = await API.act('round'); } catch (e) { if (S.sid === sid) apiFail(e); return false; }
+  if (S.sid !== sid) return false;
   S.cur = g.r; S.rounds[S.cur] = g;
   if (g.lives != null) { S.lives = g.lives; S.shield = !!g.shield; }
   S.roundEnd = g.left != null ? Date.now() + g.left * 1000 : null;
@@ -8500,12 +8511,13 @@ function stageReveal(sc) {
 async function validate() {
   if (S.phase !== 'guess') return;
   S.phase = 'sending'; stopTimer(); endTour();
-  const pub = S.rounds[S.cur], guess = S.guess;
+  const pub = S.rounds[S.cur], guess = S.guess, sid = S.sid;
   if (guess.ySkip) guess.y = null;   // "Je ne sais pas": no year sent, 0 point for it
   // the server scores the guess and only then sends who played and when
   let res;
   try { res = await API.act('guess', { r: pub.r, guess: { w: guess.w, b: guess.b, y: guess.y, res: guess.res, ll: guess.ll, mv: guess.mv, bet: guess.bet } }); }
-  catch (e) { apiFail(e); S.phase = 'guess'; return; }
+  catch (e) { if (S.sid === sid) { apiFail(e); S.phase = 'guess'; } return; }
+  if (S.sid !== sid) return;
   if (res.again) { secondChance(res.miss); return; }
   S.phase = 'reveal';
   const sc = res.sc, g = Object.assign(pub, res.g);
@@ -9013,7 +9025,9 @@ async function startAutopsy(fixed, diff) {
 }
 async function apRound() {
   apStop();
-  let rd; try { rd = await API.act('ap-round'); } catch (e) { apiFail(e); return; }
+  const sid = S.sid; let rd; try { rd = await API.act('ap-round'); } catch (e) { if (S.sid === sid) apiFail(e); return; }
+  if (S.sid !== sid) return;
+  AP.cur = rd.r;
   const g = { uci: rd.uci }; AP.games[AP.cur] = g; g.pos = [parseFen(START)];
   for (const u of g.uci) g.pos.push(applyUci(g.pos[g.pos.length - 1], u));
   AP.ply = g.uci.length; AP.pen = 0; AP.phase = 'run'; S.guess.aw = null; S.guess.ab = null;
@@ -9047,7 +9061,8 @@ function apBuzz(forced, tapped) {
 async function apValidate() {
   if (AP.phase !== 'answer') return;
   AP.phase = 'sending';
-  let res; try { res = await API.act('ap-answer', { r: AP.cur, w: S.guess.aw, b: S.guess.ab }); } catch (e) { apiFail(e); AP.phase = 'answer'; return; }
+  const sid = S.sid; let res; try { res = await API.act('ap-answer', { r: AP.cur, w: S.guess.aw, b: S.guess.ab }); } catch (e) { if (S.sid === sid) { apiFail(e); AP.phase = 'answer'; } return; }
+  if (S.sid !== sid) return;
   if (!res.ok) {
     // false start: -500, buzzer locked 6 s, the rewind goes on
     AP.pen = res.pen; AP.phase = 'run'; FX.play('bad');
@@ -9095,7 +9110,9 @@ async function startIntruder(spec) {
   show('intruder'); $('#ix-end').hidden = true; ixRound();
 }
 async function ixRound() {
-  let rd; try { rd = await API.act('ix-round'); } catch (e) { apiFail(e); return; }
+  const sid = S.sid; let rd; try { rd = await API.act('ix-round'); } catch (e) { if (S.sid === sid) apiFail(e); return; }
+  if (S.sid !== sid) return;
+  IX.cur = rd.r;
   IX.caps = rd.caps || []; IX.hero = rd.hero; IX.boards = rd.boards; IX.done = false;
   $('#ix-label').textContent = t('rv.round', { i: IX.cur + 1, n: ROUNDS });
   $('#ix-title').textContent = t('ix.title', { p: P(rd.hero) });
@@ -9105,7 +9122,8 @@ async function ixRound() {
 }
 async function ixPick(i) {
   if (IX.done) return; IX.done = true;
-  let res; try { res = await API.act('ix-pick', { r: IX.cur, i }); } catch (e) { apiFail(e); IX.done = false; return; }
+  const sid = S.sid; let res; try { res = await API.act('ix-pick', { r: IX.cur, i }); } catch (e) { if (S.sid === sid) { apiFail(e); IX.done = false; } return; }
+  if (S.sid !== sid) return;
   const ok = res.ok; IX.total = res.total;
   IX.log.push({ hero: res.hero, ok, ids: res.ids, o: res.odd });
   FX.play(ok ? 'good' : 'bad');
@@ -9241,9 +9259,24 @@ function renderSettings() {
 }
 // each language has its own address (/fr, /en, /es...), so search engines can show the right one
 const pathLang = () => (LANGS.find(x => location.pathname === '/' + x[0]) || [])[0];
-function setLang(l) {
-  LANG = LANGS.some(x => x[0] === l) ? l : 'en'; store.set('lang', LANG);
-  if (location.pathname === '/' || pathLang()) try { history.replaceState(history.state, '', '/' + LANG + location.search); } catch {}
+// French and English are in this script; the words of another language come from lang/xx.js, asked only by those who read it.
+// (CG_LANGS is written by the build; the demo has every language inside.) Without the file, English shows.
+const langFiles = {};
+function loadLang(l) {
+  const v = (window.CG_LANGS || {})[l]; if (!v) return Promise.resolve();
+  return langFiles[l] = langFiles[l] || new Promise(ok => {
+    const own = I18N[l], s = document.createElement('script'); s.src = `lang/${l}.js?v=${v}`;
+    s.onload = () => { Object.assign(I18N[l], own); emit('cg:lang', { l }); ok(); };   // own: the texts written next to a mode (blitz.js, week.js...)
+    s.onerror = () => { delete langFiles[l]; s.remove(); ok(); };
+    document.head.append(s);
+  });
+}
+async function setLang(l) {
+  l = LANGS.some(x => x[0] === l) ? l : 'en'; setLang.want = l;
+  await loadLang(l); if (setLang.want !== l) return;   // another language was picked meanwhile
+  LANG = l; store.set('lang', LANG);
+  const q = new URLSearchParams(location.search); q.delete('lang');   // or an old ?lang= would win at the next visit
+  if (location.pathname === '/' || pathLang()) try { history.replaceState(history.state, '', '/' + LANG + (q.toString() ? '?' + q : '')); } catch {}
   applyI18n(); renderSettings();
   const c = current();
   if (c === 'home') renderHome(); else if (c === 'stats') renderStats();
@@ -9258,11 +9291,13 @@ async function boot() {
   LANG = ok(ql) ? ql : pathLang() || (ok(store.get('lang', null)) ? store.get('lang') : nav || 'en');
   if (ql) store.set('lang', LANG);
   setBoardTheme(store.get('squares', 'ink'));
-  applyI18n(); if (window.CG_DEMO) $('#to-read').remove();   // the demo is this page alone
+  const words = loadLang(LANG);   // asked at the same time as the data
+  if (!(window.CG_LANGS || {})[LANG]) applyI18n(); if (window.CG_DEMO) $('#to-read').remove();   // the demo is this page alone
   try {
     // public data only: players (for the name search), how many positions each mode has, the home positions
     const demo = window.CG_DEMO;
     const [meta, players, notes] = demo ? [demo.meta, demo.players, demo.notes] : await Promise.all([getJSON('data/meta.json'), getJSON('data/players.json'), getJSON('data/notes.json').catch(() => null)]);
+    await words;
     S.meta = meta; S.players = players; if (notes) S.notes = { events: notes.events || [] };
     const xn = window.NAME_VARIANTS || {};
     players.forEach(p => {
@@ -9270,7 +9305,7 @@ async function boot() {
       p._f = [...new Set(p._n.map(fold))];
     });
   } catch (e) {
-    $('#loading').textContent = t('loadFail');
+    await words; $('#loading').textContent = t('loadFail');
     return;
   }
   applyI18n();
@@ -9435,6 +9470,8 @@ async function boot() {
   $('#tour-skip').addEventListener('click', endTour);
   addEventListener('resize', placeTour); addEventListener('scroll', placeTour, { passive: true });
   setupMiniBoard();
+  // reload in the middle of an online game: going back to the home entry would drop ?room= from the address, and the player from the game
+  if (new URLSearchParams(location.search).get('room')) try { history.replaceState(null, ''); } catch {}
   if (!(await resumeGame())) renderHome();
 }
 /* phone: while the player scrolls down to type names, a small copy of the position stays in the corner
@@ -10801,7 +10838,7 @@ const TX_GRP = {
     'err.nick_taken': "Это имя в группе уже занято. Добавь букву, например «Paul B».", 'err.name_short': "Нужно минимум 2 буквы.", 'err.bad_invite': "Эта ссылка больше не работает. Попроси у друга новую." },
 };
 for (const l of Object.keys(TX_NEW)) Object.assign(TX[l], TX_NEW[l], TX_GRP[l]);
-Object.assign(TX, window.I18NO);   // languages added later: their online texts are in i18n_xx.js
+const moreTexts = () => Object.assign(TX, window.I18NO); moreTexts();   // languages added later: their online texts are in i18n_xx.js
 
 function toast(msg) {
   const el = $('#toast');
@@ -10816,13 +10853,14 @@ const siteUrl = q => location.origin + location.pathname + q;
 
 /* ---------------------------------------------------------------- API */
 let acct = ls.get('online', null);
+const noServer = window.CG_DEMO ? 'offline' : 'server';   // 'offline' says the online games are not open yet: true on the demo only
 async function api(path, { method = 'GET', body } = {}) {
   let r;
   try {
     r = await fetch(API + path, { method, headers: { 'content-type': 'application/json', ...(acct ? { authorization: 'Bearer ' + acct.token } : {}) }, body: body ? JSON.stringify(body) : undefined });
-  } catch { throw new Error('offline'); }
+  } catch { throw new Error(noServer); }
   const data = await r.json().catch(() => null);
-  if (!data) throw new Error(r.status === 404 ? 'offline' : 'server');
+  if (!data) throw new Error(r.status === 404 ? noServer : 'server');
   if (!r.ok) { if (data.error === 'login' && acct) { acct = null; ls.del('online'); } throw new Error(data.error || 'server'); }
   return data;
 }
@@ -10873,9 +10911,9 @@ function addEntryPoints() {
     b.addEventListener('click', () => openOnline('play'));
     nav.insertBefore(b, nav.firstChild);
   }
+  if ($('#online-btn')) $('#online-btn').textContent = t('nav');   // written again each time: the language may have changed
   const slot = $('#home-online');
-  if (slot && !slot.dataset.on) {
-    slot.dataset.on = '1';
+  if (slot) {
     slot.innerHTML = `<button type="button" class="btn ghost big on-home-btn" id="on-home-card"><span>${esc(t('home.title'))}</span><small>${esc(t('home.sub2'))}</small></button>`;
     $('#on-home-card').addEventListener('click', () => openOnline('play'));
   }
@@ -11149,7 +11187,7 @@ function joinRoom(code) {
   Object.assign(L, { code, st: null, playing: false, shown: -1, sent: new Set(), done: false, retry: 0, leaving: false });
   const saved = ss.get('room:' + code);
   if (saved) L.pid = saved.pid;
-  try { history.replaceState(history.state, '', location.pathname + '?room=' + code + (lang() === 'en' ? '&lang=en' : '')); } catch {}
+  try { history.replaceState(history.state, '', location.pathname + '?room=' + code); } catch {}
   showMine('lobby');
   $('#lb-body').innerHTML = '<p class="muted">…</p>';
   connect();
@@ -11161,16 +11199,19 @@ function connect() {
   let opened = false;
   ws.onopen = () => {
     opened = true; L.retry = 0;
-    ws.send(JSON.stringify(saved ? { t: 'join', pid: saved.pid, secret: saved.secret } : { t: 'join', name: readNameSafe(), token: acct ? acct.token : undefined }));
+    ws.send(JSON.stringify({ t: 'join', ...(saved ? { pid: saved.pid, secret: saved.secret } : {}), name: readNameSafe(), token: acct ? acct.token : undefined }));
   };
   ws.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch { return; } onMsg(m); };
   ws.onclose = () => {
     if (L.ws !== ws || L.leaving || !L.code) return;
     if (!opened && !L.st) { toast(t('err.no_room')); return leaveRoom(true); }
-    if (L.retry++ < 8) { if (L.retry === 1) toast(t('err.lost')); setTimeout(() => { if (L.code === code && L.ws === ws) connect(); }, Math.min(8000, 800 * L.retry)); }
+    if (L.retry++ < 8) { if (L.retry === 1) toast(t('err.lost')); L.again = setTimeout(() => { if (L.code === code && L.ws === ws) connect(); }, Math.min(8000, 800 * L.retry)); }
   };
-  clearInterval(L.ping); L.ping = setInterval(() => { if (L.ws && L.ws.readyState === 1) L.ws.send('{"t":"ping"}'); }, 25000);
+  clearInterval(L.ping); clearTimeout(L.again); L.ping = setInterval(() => { if (L.ws && L.ws.readyState === 1) L.ws.send('{"t":"ping"}'); }, 25000);
 }
+// the phone was asleep or without network for longer than the tries above: back at once when it wakes up
+function wakeUp() { if (L.code && !document.hidden && L.ws && L.ws.readyState > 1) { L.retry = 0; connect(); } }
+document.addEventListener('visibilitychange', wakeUp); window.addEventListener('online', wakeUp);
 const readNameSafe = () => guestName() || readName();
 const send = m => { if (L.ws && L.ws.readyState === 1) L.ws.send(JSON.stringify(m)); };
 
@@ -11189,7 +11230,7 @@ function leaveRoom(silent) {
   const c = CGx(); if (c && c.S) { c.S.liveEnd = null; c.S.live = null; }
   Object.assign(L, { ws: null, code: null, st: null, playing: false, timers: [], done: false });
   $('#live-count').hidden = true;
-  try { history.replaceState(history.state, '', location.pathname + (lang() === 'en' ? '?lang=en' : '')); } catch {}
+  try { history.replaceState(history.state, '', location.pathname); } catch {}
   renderDock();
 }
 
@@ -11441,6 +11482,7 @@ document.addEventListener('click', e => {
 });
 
 /* ------------------------------------------------------------- app hooks */
+document.addEventListener('cg:lang', () => { moreTexts(); addEntryPoints(); });
 document.addEventListener('cg:show', e => {
   const id = e.detail && e.detail.id;
   if (!MINE.includes(id)) for (const s of MINE) { const el = $('#' + s); if (el) el.hidden = true; }
