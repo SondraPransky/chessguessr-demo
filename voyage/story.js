@@ -1,4 +1,4 @@
-// The great duels: a story in pictures, inside Chessguessr. Loaded only when the visitor opens it (site/src/app.js, openVoyage(true)).
+// The great duels: a story in pictures, inside Chesswho. Loaded only when the visitor opens it (site/src/app.js, openVoyage(true)).
 // Choose a duel, a side, then live it scene by scene: a real decision (two buttons, then what he really did) or a famous move to find on the board.
 // Every scene exists in three styles, and the visitor can change at any time: bd (comic panels), ombres (shadow theatre), cinema.
 // Pictures: site/voyage/img/<style>/<art>.webp (comic: <art>_a, _b, _c), drawn by code with Blender.

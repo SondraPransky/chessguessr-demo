@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%99%9E%3C/text%3E%3C/svg%3E">
-<title>Chessguessr</title>
+<title>Chesswho</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Devine les joueurs et l'année de 5 000 parties d'échecs célèbres.">
 <style>
-/* Chessguessr — "bulletin de tournoi". The page reads like a tournament bulletin and the answer
+/* Chesswho — "bulletin de tournoi". The page reads like a tournament bulletin and the answer
    form like a FIDE scoresheet: newsprint white, black ink, one printed red, hairline rules,
    a newspaper serif (Newsreader) and a condensed grotesque (Archivo) for labels and figures. */
 :root {
@@ -1747,7 +1747,7 @@ dialog.leave .btn + .btn { margin-top: 10px; }
 }
 @media (orientation: landscape) and (min-width: 560px) and (max-width: 620px) and (max-height: 500px) { #year-field #skip-year { max-width: 86px; white-space: normal; } #guess-sheet > #extras { padding-inline: 14px; } #result-box .choices { gap: 4px; } #result-box .bonus-q { font-size: 13px; letter-spacing: -.01em; } }
 
-/* Chessguessr online screens (online.js). "Bulletin de tournoi" look: hairline rules, no shadows on content,
+/* Chesswho online screens (online.js). "Bulletin de tournoi" look: hairline rules, no shadows on content,
    radius var(--r) at most, Archivo (--f-ui) for labels and figures. Only design tokens from style.css. */
 :where(section).on { max-width: 980px; margin: 0 auto; padding: 28px 16px 120px; }
 :where(section).on h1 { font-family: var(--f-display); font-weight: 600; margin: 0 0 6px; font-size: clamp(28px, 5vw, 42px); line-height: 1.05; }
@@ -2894,6 +2894,9 @@ header.top > .top-back { grid-column: 1; grid-row: 1; align-self: center; } head
 /* two silhouettes face to face: on a tablet the panel is narrow, they step back */
 @media (min-width: 701px) and (max-width: 1100px) { #home .doors .faces img { object-position: 52% 40%; } #home .doors .faces span + span img { object-position: 48% 40%; } }
 @media (max-width: 360px) { #elo-chip { display: inline-flex; } }
+/* ---- bottom of the home page: what the site is, and the pages to read (scripts/build_pages.py) ---- */
+.to-read { width: 100%; font-size: 17px; } .to-read p { max-width: 68ch; margin: 0 0 4px; } .to-read nav { display: flex; flex-wrap: wrap; gap: 0 26px; } .to-read a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--ink); }
+body:has(#home[hidden]) .to-read { display: none; }
 
 /* ---------- Facile: four pairs, one tap (easy.js) ---------- */
 #pairs-field[hidden], #names-field[hidden], #skip-names[hidden], #res-up[hidden] { display: none !important; }
@@ -3101,7 +3104,7 @@ header.top > .top-back { grid-column: 1; grid-row: 1; align-self: center; } head
     <button class="top-back" id="back" type="button" data-ia="grp.back" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg><span data-i="grp.back"></span></button>
     <button class="logo" id="logo" type="button" data-ia="home.aria">
       <svg viewBox="2 2 36 36" aria-hidden="true"><use href="#wn"></use></svg>
-      <span>Chess<b>guessr</b></span>
+      <span>Chess<b>who</b></span>
     </button>
     <div class="hud" id="hud" hidden>
       <span id="hud-mode"></span>
@@ -3574,6 +3577,10 @@ header.top > .top-back { grid-column: 1; grid-row: 1; align-self: center; } head
   <div class="toast" id="toast" role="status" hidden></div>
 
   <footer>
+    <div class="to-read" id="to-read">
+      <p data-i="read.about"></p>
+      <nav><a href="/fr/parties" data-hf="/fr/parties" data-he="/en/games" data-i="read.games"></a><a href="/fr/champions" data-hf="/fr/champions" data-he="/en/champions" data-i="read.champs"></a><a href="/fr/comment-jouer" data-hf="/fr/comment-jouer" data-he="/en/how-to-play" data-i="nav.help"></a></nav>
+    </div>
     <span data-i="footer.data"></span>
     <span><span data-i="footer.pieces"></span> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>)</span>
   </footer>
@@ -3584,7 +3591,7 @@ header.top > .top-back { grid-column: 1; grid-row: 1; align-self: center; } head
 const I18N = {
 fr: {
   locale: 'fr-FR',
-  'home.aria': 'Accueil Chessguessr', loading: 'Chargement des parties…', loadFail: 'Impossible de charger les parties. Recharge la page pour réessayer.',
+  'home.aria': 'Accueil Chesswho', loading: 'Chargement des parties…', loadFail: 'Impossible de charger les parties. Recharge la page pour réessayer.',
   'nav.stats': 'Mes statistiques', 'nav.settings': 'Réglages', 'nav.help': 'Comment jouer', 'hud.round': 'Manche', 'hud.score': 'Score', 'hud.lives': 'Vies',
   'hero.eyebrow': 'Position tirée au hasard parmi {n} parties de maîtres jouées entre 1834 et 2026.',
   'hero.h1': 'Une position.<br>Qui jouait&nbsp;? <em>Et en quelle année&nbsp;?</em>',
@@ -3616,7 +3623,7 @@ fr: {
   'rv.speed': 'Bonus de rapidité', 'rv.speedSub': '{s} s restantes', 'rv.speedMin': ' · il faut au moins 1 000 points', 'rv.purist': 'Position figée',
   'rv.opening': 'Ouverture : {o}', 'rv.openingOk': 'Bien vu !', 'rv.openingNo': 'Ta réponse : {o}', 'rv.openingSkip': 'Pas de réponse',
   'rv.move': 'Coup joué : {m}', 'rv.moveOk': 'C\'est le coup de la partie !', 'rv.moveNo': 'Ton coup : {m}', 'rv.moveSkip': 'Pas de réponse',
-  'rv.elo': 'Elo Chessguessr', 'rv.life': 'Tu perds une vie : il fallait trouver au moins un joueur.', 'rv.lifeOk': 'Vie sauvée : au moins un joueur trouvé.',
+  'rv.elo': 'Elo Chesswho', 'rv.life': 'Tu perds une vie : il fallait trouver au moins un joueur.', 'rv.lifeOk': 'Vie sauvée : au moins un joueur trouvé.',
   next: 'Manche suivante', seeScore: 'Voir mon score', 'replay.first': 'Début de la partie', 'replay.prev': 'Coup précédent', 'replay.puz': 'Revenir à la position', 'replay.next': 'Coup suivant', 'replay.last': 'Fin de la partie', play: 'Lecture', pause: 'Pause', 'replay.aria2': 'Avancer dans la partie', 'replay.aria': 'Lecture automatique',
   'replay.here': 'La position de la manche', 'peek.here': 'Position à deviner', 'peek.back': '{n} {n:coup|coups} en arrière', 'peek.fwd': '{n} {n:coup|coups} en avant · bonus du coup perdu', 'peek.lost': 'Bonus perdu : tu as regardé la suite de la partie.', 'peek.backA': 'Coup précédent', 'peek.fwdA': 'Coup suivant', 'replay.move': '{i} coup sur {n}', 'replay.start': 'Position de départ',
   'champion.m': 'Champion du monde', 'champion.f': 'Championne du monde', 'born.m': 'né en {y}', 'born.f': 'née en {y}', titled: 'Joueur titré', 'pc.age': '{a} ans lors de cette partie', 'pc.games': '{n} {n:partie|parties} ici ({a}–{b})',
@@ -3629,7 +3636,7 @@ fr: {
   'streak.total': 'Série de {n}', 'streak.best': 'Ta meilleure série : {n}.', 'streak.new': 'Nouveau record de série !', 'streak.share': 'Série : {n}', recordStreak: 'Record : série de {n}',
   'rv.streakOk': 'La série continue : {n} !', 'rv.shieldWon': 'Bouclier gagné : 5 manches de suite à 2 ans près. Il absorbera ta prochaine erreur.', 'rv.shieldUsed': 'Le bouclier a absorbé l\'erreur : la série continue !', 'hud.shield': 'Bouclier', 'rv.streakEnd': 'Fin de la série : il fallait trouver au moins un joueur, à la bonne couleur.',
   newBadge: 'Nouveau badge : {b}', duel: 'Défi', 'duel.you': 'Toi', 'duel.win': 'Tu gagnes de {d} points !', 'duel.lose': '{n} gagne de {d} points.', 'duel.tie': 'Égalité parfaite !', yourFriend: 'Ton ami',
-  'elo.change': 'Elo Chessguessr : {r} ({d})', 'elo.up': 'Nouveau titre : {t} !',
+  'elo.change': 'Elo Chesswho : {r} ({d})', 'elo.up': 'Nouveau titre : {t} !',
   'st.title': 'Mes statistiques', 'st.back': 'Retour à l\'accueil', 'st.games': 'Parties jouées', 'st.rounds': 'Manches', 'st.avg': 'Moyenne par manche', 'st.perfect': 'Cartons pleins', 'st.exact': 'Années exactes', 'st.streak': 'Série du jour', 'st.days': '{n} j',
   'st.eras': 'Par époque', 'st.erasSub': 'Précision moyenne sur l\'année (100 % = année exacte), selon l\'époque de la partie.', 'st.players': 'Joueurs que tu reconnais le mieux', 'st.noPlayers': 'Joue quelques parties : les joueurs que tu reconnais apparaîtront ici.', 'st.badges': 'Badges',
   'st.level': 'Ton niveau', 'st.next': 'Prochain titre : {t} à {r}', 'st.top': 'Tu as atteint le titre le plus haut.', 'st.peak': 'Meilleur Elo : {r}', 'st.bonus': 'Bonus réussis', 'st.bonusSub': 'Coups trouvés : {m}', 'st.profile': 'Ton profil', 'st.profileEra': 'Tu es le plus précis sur l\'époque <strong>{a}</strong>, le moins sur <strong>{b}</strong>.', 'st.profileEv': 'Tu reconnais le mieux les joueurs en <strong>{a}</strong>, le moins en <strong>{b}</strong>.', 'st.profileNone': 'Joue encore quelques parties pour voir ton profil.', 'album.title': 'Cartes légendaires', 'album.count': '{n} sur {t}', 'album.none': 'Fais un carton plein sur une position célèbre pour gagner ta première carte.', 'album.new': 'Nouvelle carte légendaire dans ton album !',
@@ -3642,8 +3649,9 @@ fr: {
   'tour.4': 'En plus : devine le vainqueur (+600) ou joue sur l’échiquier le coup de la partie (+300).',
   'tour.5h': 'Bloqué ? Les indices aident, mais coûtent 400 points chacun.', 'tour.5': 'Les flèches sous l\'échiquier font revoir jusqu\'à 5 coups en arrière. Regarder la suite de la partie fait perdre le bonus du coup.',
   'tour.6': 'Valide quand tu es prêt. Bonne partie !',
-  'footer.data': 'Chessguessr · parties de 1834 à 2026 issues de collections PGN publiques.', 'footer.pieces': 'Pièces Cburnett',
-  'meta.desc': 'Devine les joueurs et l\'année de 5 000 parties d\'échecs célèbres.',
+  'read.about': 'Chesswho est un jeu gratuit sur l\'histoire des échecs : une position, deux joueurs et une année à trouver.', 'read.games': 'Parties célèbres', 'read.champs': 'Champions du monde',
+  'footer.data': 'Chesswho · parties de 1834 à 2026 issues de collections PGN publiques.', 'footer.pieces': 'Pièces Cburnett',
+  'meta.title': 'Chesswho : devine qui a joué cette partie d\'échecs', 'meta.desc': 'Une position tirée d\'une vraie partie d\'échecs : qui jouait, et en quelle année ? Joue gratuitement avec 5 000 parties célèbres et un nouveau défi chaque jour.',
   'lvl.0': 'Débutant', 'lvl.1': 'Amateur', 'lvl.2': 'Joueur de club', 'lvl.3': 'Joueur confirmé', 'lvl.4': 'Expert', 'lvl.5': 'Candidat maître', 'lvl.6': 'Maître FIDE', 'lvl.7': 'Maître international', 'lvl.8': 'Grand maître', 'lvl.9': 'Grand Maître de l\'Histoire', 'lvl.10': 'Champion du monde',
   'pk.count': '{n} {n:joueur|joueurs}', 'pk.more': 'Plus de 60 joueurs', 'pk.type': 'Tape au moins 2 lettres du nom', 'pk.none': 'Aucun joueur de la base ne correspond',
   'zoom.in': 'Agrandir l\'échiquier', 'zoom.out': 'Revenir à mes réponses',
@@ -3655,7 +3663,7 @@ fr: {
 },
 en: {
   locale: 'en-GB',
-  'home.aria': 'Chessguessr home', loading: 'Loading games…', loadFail: 'Could not load the games. Reload the page to try again.',
+  'home.aria': 'Chesswho home', loading: 'Loading games…', loadFail: 'Could not load the games. Reload the page to try again.',
   'nav.stats': 'My stats', 'nav.settings': 'Settings', 'nav.help': 'How to play', 'hud.round': 'Round', 'hud.score': 'Score', 'hud.lives': 'Lives',
   'hero.eyebrow': 'A position drawn at random from {n} master games played between 1834 and 2026.',
   'hero.h1': 'One position.<br>Who played it? <em>And when?</em>',
@@ -3687,7 +3695,7 @@ en: {
   'rv.speed': 'Speed bonus', 'rv.speedSub': '{s} s left', 'rv.speedMin': ' · you need at least 1,000 points', 'rv.purist': 'Frozen position',
   'rv.opening': 'Opening: {o}', 'rv.openingOk': 'Well spotted!', 'rv.openingNo': 'Your answer: {o}', 'rv.openingSkip': 'No answer',
   'rv.move': 'Move played: {m}', 'rv.moveOk': 'That\'s the game move!', 'rv.moveNo': 'Your move: {m}', 'rv.moveSkip': 'No answer',
-  'rv.elo': 'Chessguessr rating', 'rv.life': 'You lose a life: you needed to find at least one player.', 'rv.lifeOk': 'Life saved: at least one player found.',
+  'rv.elo': 'Chesswho rating', 'rv.life': 'You lose a life: you needed to find at least one player.', 'rv.lifeOk': 'Life saved: at least one player found.',
   next: 'Next round', seeScore: 'See my score', 'replay.first': 'Start of the game', 'replay.prev': 'Previous move', 'replay.puz': 'Back to the position', 'replay.next': 'Next move', 'replay.last': 'End of the game', play: 'Play', pause: 'Pause', 'replay.aria2': 'Move through the game', 'replay.aria': 'Autoplay',
   'replay.here': 'The round position', 'peek.here': 'Position to guess', 'peek.back': '{n} {n:move|moves} back', 'peek.fwd': '{n} {n:move|moves} ahead · move bonus lost', 'peek.lost': 'Bonus lost: you looked at what came next.', 'peek.backA': 'Previous move', 'peek.fwdA': 'Next move', 'replay.move': 'Move {i} of {n}', 'replay.start': 'Starting position',
   'champion.m': 'World champion', 'champion.f': 'World champion', 'born.m': 'born {y}', 'born.f': 'born {y}', titled: 'Titled player', 'pc.age': 'aged {a} in this game', 'pc.games': '{n} {n:game|games} here ({a}–{b})',
@@ -3700,7 +3708,7 @@ en: {
   'streak.total': 'Streak of {n}', 'streak.best': 'Your best streak: {n}.', 'streak.new': 'New streak record!', 'streak.share': 'Streak: {n}', recordStreak: 'Best: streak of {n}',
   'rv.streakOk': 'The streak goes on: {n}!', 'rv.shieldWon': 'Shield earned: 5 rounds in a row within 2 years. It will absorb your next miss.', 'rv.shieldUsed': 'Your shield absorbed the miss: the streak goes on!', 'hud.shield': 'Shield', 'rv.streakEnd': 'Streak over: you needed at least one player, on the right colour.',
   newBadge: 'New badge: {b}', duel: 'Challenge', 'duel.you': 'You', 'duel.win': 'You win by {d} points!', 'duel.lose': '{n} wins by {d} points.', 'duel.tie': 'Perfect tie!', yourFriend: 'Your friend',
-  'elo.change': 'Chessguessr rating: {r} ({d})', 'elo.up': 'New title: {t}!',
+  'elo.change': 'Chesswho rating: {r} ({d})', 'elo.up': 'New title: {t}!',
   'st.title': 'My stats', 'st.back': 'Back to home', 'st.games': 'Games played', 'st.rounds': 'Rounds', 'st.avg': 'Average per round', 'st.perfect': 'Perfect rounds', 'st.exact': 'Exact years', 'st.streak': 'Daily streak', 'st.days': '{n} d',
   'st.eras': 'By era', 'st.erasSub': 'Average year accuracy (100% = exact year), by era of the game.', 'st.players': 'Players you recognise best', 'st.noPlayers': 'Play a few games: the players you recognise will show up here.', 'st.badges': 'Badges',
   'st.level': 'Your level', 'st.next': 'Next title: {t} at {r}', 'st.top': 'You reached the highest title.', 'st.peak': 'Peak rating: {r}', 'st.bonus': 'Bonuses won', 'st.bonusSub': 'Moves found: {m}', 'st.profile': 'Your profile', 'st.profileEra': 'You are most accurate on <strong>{a}</strong>, least on <strong>{b}</strong>.', 'st.profileEv': 'You recognise players best in <strong>{a}</strong>, least in <strong>{b}</strong>.', 'st.profileNone': 'Play a few more games to see your profile.', 'album.title': 'Legendary cards', 'album.count': '{n} of {t}', 'album.none': 'Get a perfect score on a famous position to win your first card.', 'album.new': 'New legendary card in your album!',
@@ -3713,8 +3721,9 @@ en: {
   'tour.4': 'Extra: guess the winner (+600) or play the game move on the board (+300).',
   'tour.5h': 'Stuck? Hints help, but cost 400 points each.', 'tour.5': 'The arrows under the board take you up to 5 moves back. Looking ahead costs you the move bonus.',
   'tour.6': 'Submit when you are ready. Enjoy!',
-  'footer.data': 'Chessguessr · games from 1834 to 2026 from public PGN collections.', 'footer.pieces': 'Cburnett pieces',
-  'meta.desc': 'Guess the players and the year of 5,000 famous chess games.',
+  'read.about': 'Chesswho is a free game about chess history: one position, two players and a year to find.', 'read.games': 'Famous games', 'read.champs': 'World champions',
+  'footer.data': 'Chesswho · games from 1834 to 2026 from public PGN collections.', 'footer.pieces': 'Cburnett pieces',
+  'meta.title': 'Chesswho: guess who played this chess game', 'meta.desc': 'A position from a real chess game: who was playing, and in which year? Play free with 5,000 famous games and a new challenge every day.',
   'lvl.0': 'Beginner', 'lvl.1': 'Amateur', 'lvl.2': 'Club player', 'lvl.3': 'Strong club player', 'lvl.4': 'Expert', 'lvl.5': 'Candidate Master', 'lvl.6': 'FIDE Master', 'lvl.7': 'International Master', 'lvl.8': 'Grandmaster', 'lvl.9': 'Grandmaster of History', 'lvl.10': 'World Champion',
   'pk.count': '{n} {n:player|players}', 'pk.more': 'More than 60 players', 'pk.type': 'Type at least 2 letters of the name', 'pk.none': 'No player in the database matches',
   'zoom.in': 'Enlarge the board', 'zoom.out': 'Back to my answers',
@@ -3791,7 +3800,7 @@ const I18N_BADGES = {
   streak7: [['Semaine parfaite', 'Jouer le défi du jour 7 jours de suite.'], ['Perfect week', 'Play the daily challenge 7 days in a row.']],
   move10: [['Dans la tête des maîtres', 'Jouer 10 fois le coup de la partie.'], ['Inside their heads', 'Play the game move 10 times.']],
   surv10: [['Survivant', 'Tenir 10 manches en mode Survie.'], ['Survivor', 'Last 10 rounds in Survival mode.']],
-  elo2000: [['Candidat maître', 'Atteindre 2000 Elo Chessguessr.'], ['Candidate Master', 'Reach a 2000 Chessguessr rating.']],
+  elo2000: [['Candidat maître', 'Atteindre 2000 Elo Chesswho.'], ['Candidate Master', 'Reach a 2000 Chesswho rating.']],
 };
 // Opening families (Lichess names, CC0) -> French name, and a group used to pick believable wrong answers.
 const OPENINGS = {
@@ -3880,15 +3889,15 @@ Object.assign(I18N.fr, { 'st.toNext': 'Encore {n} points pour devenir {t}.', 'st
 Object.assign(I18N.en, { 'st.toNext': '{n} more points to become {t}.', 'st.emptyH': 'You haven\'t played yet', 'st.emptyP': 'Play a game: your level, your best players and your badges will show up here.', 'st.emptyGo': 'Play my first game' });
 
 // 2026-11-24 design pass: results screen
-Object.assign(I18N.fr, { 'res.shareBtn': 'Partager mon score', 'res.challenge': 'Défie un ami', 'res.challengeSub': 'Il joue les mêmes positions et tente de battre ton score.', 'res.send': 'Envoyer le défi', 'res.sendText': 'J\'ai fait {n} points sur Chessguessr. Tu fais mieux ?', 'best.none': 'Sur {max} points possibles.' });
+Object.assign(I18N.fr, { 'res.shareBtn': 'Partager mon score', 'res.challenge': 'Défie un ami', 'res.challengeSub': 'Il joue les mêmes positions et tente de battre ton score.', 'res.send': 'Envoyer le défi', 'res.sendText': 'J\'ai fait {n} points sur Chesswho. Tu fais mieux ?', 'best.none': 'Sur {max} points possibles.' });
 
 // 2026-11-24 design pass: results screen
-Object.assign(I18N.en, { 'res.shareBtn': 'Share my score', 'res.challenge': 'Challenge a friend', 'res.challengeSub': 'They play the same positions and try to beat your score.', 'res.send': 'Send the challenge', 'res.sendText': 'I scored {n} points on Chessguessr. Can you beat it?', 'best.none': 'Out of {max} possible points.' });
+Object.assign(I18N.en, { 'res.shareBtn': 'Share my score', 'res.challenge': 'Challenge a friend', 'res.challengeSub': 'They play the same positions and try to beat your score.', 'res.send': 'Send the challenge', 'res.sendText': 'I scored {n} points on Chesswho. Can you beat it?', 'best.none': 'Out of {max} possible points.' });
 
 // Deutsch. Missing keys fall back to English (see t() in app.js).
 I18N.de = {
   locale: 'de-DE',
-  'home.aria': 'Chessguessr Startseite', loading: 'Partien werden geladen…', loadFail: 'Die Partien konnten nicht geladen werden. Lade die Seite neu, um es noch einmal zu versuchen.',
+  'home.aria': 'Chesswho Startseite', loading: 'Partien werden geladen…', loadFail: 'Die Partien konnten nicht geladen werden. Lade die Seite neu, um es noch einmal zu versuchen.',
   'nav.stats': 'Meine Statistik', 'nav.settings': 'Einstellungen', 'nav.help': 'So wird gespielt', 'hud.round': 'Runde', 'hud.score': 'Punkte', 'hud.lives': 'Leben',
   'hero.eyebrow': 'Eine zufällige Stellung aus {n} Meisterpartien, gespielt zwischen 1834 und 2026.',
   'hero.h1': 'Eine Stellung.<br>Wer spielte? <em>Und wann?</em>',
@@ -3922,7 +3931,7 @@ I18N.de = {
   'rv.speed': 'Tempobonus', 'rv.speedSub': 'noch {s} s', 'rv.speedMin': ' · mindestens 1.000 Punkte nötig', 'rv.purist': 'Feste Stellung',
   'rv.opening': 'Eröffnung: {o}', 'rv.openingOk': 'Gut erkannt!', 'rv.openingNo': 'Deine Antwort: {o}', 'rv.openingSkip': 'Keine Antwort',
   'rv.move': 'Gespielter Zug: {m}', 'rv.moveOk': 'Das ist der Partiezug!', 'rv.moveNo': 'Dein Zug: {m}', 'rv.moveSkip': 'Keine Antwort',
-  'rv.elo': 'Chessguessr-Elo', 'rv.life': 'Du verlierst ein Leben: Du musstest mindestens einen Spieler finden.', 'rv.lifeOk': 'Leben gerettet: mindestens ein Spieler gefunden.',
+  'rv.elo': 'Chesswho-Elo', 'rv.life': 'Du verlierst ein Leben: Du musstest mindestens einen Spieler finden.', 'rv.lifeOk': 'Leben gerettet: mindestens ein Spieler gefunden.',
   next: 'Nächste Runde', seeScore: 'Meine Punkte ansehen', 'replay.first': 'Beginn der Partie', 'replay.prev': 'Vorheriger Zug', 'replay.puz': 'Zurück zur Stellung', 'replay.next': 'Nächster Zug', 'replay.last': 'Ende der Partie', play: 'Abspielen', pause: 'Pause', 'replay.aria2': 'Durch die Partie gehen', 'replay.aria': 'Automatisch abspielen',
   'replay.here': 'Die Stellung der Runde', 'peek.here': 'Zu erratende Stellung', 'peek.back': '{n} {n:Zug|Züge} zurück', 'peek.fwd': '{n} {n:Zug|Züge} vor · Zugbonus verloren', 'peek.lost': 'Bonus verloren: Du hast dir die Fortsetzung angesehen.', 'peek.backA': 'Vorheriger Zug', 'peek.fwdA': 'Nächster Zug', 'replay.move': 'Zug {i} von {n}', 'replay.start': 'Ausgangsstellung',
   'champion.m': 'Weltmeister', 'champion.f': 'Weltmeisterin', 'born.m': 'geboren {y}', 'born.f': 'geboren {y}', titled: 'Titelträger', 'pc.age': '{a} Jahre alt in dieser Partie', 'pc.games': '{n} {n:Partie|Partien} hier ({a}–{b})',
@@ -3935,7 +3944,7 @@ I18N.de = {
   'streak.total': 'Serie von {n}', 'streak.best': 'Deine beste Serie: {n}.', 'streak.new': 'Neuer Serienrekord!', 'streak.share': 'Serie: {n}', recordStreak: 'Rekord: Serie von {n}',
   'rv.streakOk': 'Die Serie geht weiter: {n}!', 'rv.shieldWon': 'Schild gewonnen: 5 Runden in Folge auf 2 Jahre genau. Er fängt deinen nächsten Fehler ab.', 'rv.shieldUsed': 'Der Schild hat den Fehler abgefangen: Die Serie geht weiter!', 'hud.shield': 'Schild', 'rv.streakEnd': 'Serie vorbei: Du musstest mindestens einen Spieler mit der richtigen Farbe finden.',
   newBadge: 'Neues Abzeichen: {b}', duel: 'Herausforderung', 'duel.you': 'Du', 'duel.win': 'Du gewinnst mit {d} Punkten Vorsprung!', 'duel.lose': '{n} gewinnt mit {d} Punkten Vorsprung.', 'duel.tie': 'Perfekter Gleichstand!', yourFriend: 'Dein Freund',
-  'elo.change': 'Chessguessr-Elo: {r} ({d})', 'elo.up': 'Neuer Titel: {t}!',
+  'elo.change': 'Chesswho-Elo: {r} ({d})', 'elo.up': 'Neuer Titel: {t}!',
   'st.title': 'Meine Statistik', 'st.back': 'Zurück zur Startseite', 'st.games': 'Gespielte Partien', 'st.rounds': 'Runden', 'st.avg': 'Durchschnitt pro Runde', 'st.perfect': 'Volltreffer', 'st.exact': 'Genaue Jahre', 'st.streak': 'Tagesserie', 'st.days': '{n} T.',
   'st.eras': 'Nach Epoche', 'st.erasSub': 'Durchschnittliche Genauigkeit beim Jahr (100 % = genaues Jahr), nach Epoche der Partie.', 'st.players': 'Die Spieler, die du am besten erkennst', 'st.noPlayers': 'Spiele ein paar Partien: Hier erscheinen die Spieler, die du erkennst.', 'st.badges': 'Abzeichen',
   'st.level': 'Dein Niveau', 'st.next': 'Nächster Titel: {t} bei {r}', 'st.top': 'Du hast den höchsten Titel erreicht.', 'st.peak': 'Bestes Elo: {r}', 'st.bonus': 'Gewonnene Boni', 'st.bonusSub': 'Gefundene Züge: {m}', 'st.profile': 'Dein Profil', 'st.profileEra': 'Am genauesten bist du bei <strong>{a}</strong>, am wenigsten bei <strong>{b}</strong>.', 'st.profileEv': 'Spieler erkennst du am besten bei <strong>{a}</strong>, am wenigsten bei <strong>{b}</strong>.', 'st.profileNone': 'Spiele noch ein paar Partien, um dein Profil zu sehen.', 'album.title': 'Legendäre Karten', 'album.count': '{n} von {t}', 'album.none': 'Erziele einen Volltreffer bei einer berühmten Stellung, um deine erste Karte zu gewinnen.', 'album.new': 'Neue legendäre Karte in deinem Album!',
@@ -3948,8 +3957,9 @@ I18N.de = {
   'tour.4': 'Errate den Sieger (600). Bonus: Spiele auf dem Brett den Zug, der wirklich gespielt wurde (+300).',
   'tour.5h': 'Festgefahren? Hinweise helfen, kosten aber Punkte.', 'tour.5': 'Mit den Pfeilen unter dem Brett kannst du bis zu 5 Züge zurückgehen. Wer die Fortsetzung ansieht, verliert den Zugbonus.',
   'tour.6': 'Gib ab, wenn du so weit bist. Viel Spaß!',
-  'footer.data': 'Chessguessr · Partien von 1834 bis 2026 aus öffentlichen PGN-Sammlungen.', 'footer.pieces': 'Figuren von Cburnett',
-  'meta.desc': 'Errate die Spieler und das Jahr von 5.000 berühmten Schachpartien.',
+  'read.about': 'Chesswho ist ein kostenloses Spiel zur Schachgeschichte: eine Stellung, zwei Spieler und ein Jahr, die du erraten musst.', 'read.games': 'Berühmte Partien', 'read.champs': 'Weltmeister',
+  'footer.data': 'Chesswho · Partien von 1834 bis 2026 aus öffentlichen PGN-Sammlungen.', 'footer.pieces': 'Figuren von Cburnett',
+  'meta.title': 'Chesswho: Wer hat diese Schachpartie gespielt?', 'meta.desc': 'Eine Stellung aus einer echten Schachpartie: Wer spielte, und in welchem Jahr? Kostenlos spielen, mit 5.000 berühmten Partien und jeden Tag einer neuen Aufgabe.',
   'lvl.0': 'Anfänger', 'lvl.1': 'Amateur', 'lvl.2': 'Vereinsspieler', 'lvl.3': 'Erfahrener Spieler', 'lvl.4': 'Experte', 'lvl.5': 'Meisterkandidat', 'lvl.6': 'FIDE-Meister', 'lvl.7': 'Internationaler Meister', 'lvl.8': 'Großmeister', 'lvl.9': 'Großmeister der Geschichte', 'lvl.10': 'Weltmeister',
   'pk.count': '{n} {n:Spieler|Spieler}', 'pk.more': 'Mehr als 60 Spieler', 'pk.type': 'Tippe mindestens 2 Buchstaben des Namens', 'pk.none': 'Kein Spieler der Datenbank passt',
   'zoom.in': 'Brett vergrößern', 'zoom.out': 'Zurück zu meinen Antworten',
@@ -4003,7 +4013,7 @@ I18N.de = {
     cool: ['Kaltblütig', '13.500 Punkte gegen die Uhr.'], expert: ['Experte', '13.500 Punkte auf Schwierigkeit Experte.'],
     streak3: ['3er-Serie', 'Das Tagesrätsel 3 Tage hintereinander spielen.'], streak7: ['Perfekte Woche', 'Das Tagesrätsel 7 Tage hintereinander spielen.'],
     move10: ['Im Kopf der Meister', '10-mal den Partiezug spielen.'], surv10: ['Überlebender', '10 Runden im Modus Überleben schaffen.'],
-    elo2000: ['Meisterkandidat', '2000 Chessguessr-Elo erreichen.'],
+    elo2000: ['Meisterkandidat', '2000 Chesswho-Elo erreichen.'],
   },
   families: {
     epochs: ['Epochen', 'Wähle einen Abschnitt der Geschichte.'], themes: ['Themen', 'Partien mit einem roten Faden.'],
@@ -4037,12 +4047,12 @@ Object.assign(I18N.de, { 'q.who': 'Wer spielte?', 'q.year': 'In welchem Jahr?', 
 Object.assign(I18N.de, { 'st.toNext': 'Noch {n} Punkte bis {t}.', 'st.emptyH': 'Du hast noch nicht gespielt', 'st.emptyP': 'Spiel eine Partie: Dein Niveau, deine besten Spieler und deine Abzeichen erscheinen dann hier.', 'st.emptyGo': 'Meine erste Partie spielen' });
 
 // 2026-11-24 design pass: results screen
-Object.assign(I18N.de, { 'res.shareBtn': 'Mein Ergebnis teilen', 'res.challenge': 'Fordere einen Freund heraus', 'res.challengeSub': 'Er spielt dieselben Stellungen und versucht, dein Ergebnis zu schlagen.', 'res.send': 'Herausforderung senden', 'res.sendText': 'Ich habe {n} Punkte bei Chessguessr. Schaffst du mehr?', 'best.none': 'Von {max} möglichen Punkten.' });
+Object.assign(I18N.de, { 'res.shareBtn': 'Mein Ergebnis teilen', 'res.challenge': 'Fordere einen Freund heraus', 'res.challengeSub': 'Er spielt dieselben Stellungen und versucht, dein Ergebnis zu schlagen.', 'res.send': 'Herausforderung senden', 'res.sendText': 'Ich habe {n} Punkte bei Chesswho. Schaffst du mehr?', 'best.none': 'Von {max} möglichen Punkten.' });
 
 // Español. Missing keys fall back to English (see t() in app.js).
 I18N.es = {
   locale: 'es-ES',
-  'home.aria': 'Inicio de Chessguessr', loading: 'Cargando partidas…', loadFail: 'No se pudieron cargar las partidas. Recarga la página para volver a intentarlo.',
+  'home.aria': 'Inicio de Chesswho', loading: 'Cargando partidas…', loadFail: 'No se pudieron cargar las partidas. Recarga la página para volver a intentarlo.',
   'nav.stats': 'Mis estadísticas', 'nav.settings': 'Ajustes', 'nav.help': 'Cómo jugar', 'hud.round': 'Ronda', 'hud.score': 'Puntos', 'hud.lives': 'Vidas',
   'hero.eyebrow': 'Una posición al azar entre {n} partidas de maestros jugadas entre 1834 y 2026.',
   'hero.h1': 'Una posición.<br>¿Quién jugaba? <em>¿Y en qué año?</em>',
@@ -4076,7 +4086,7 @@ I18N.es = {
   'rv.speed': 'Bonus de rapidez', 'rv.speedSub': '{s} s restantes', 'rv.speedMin': ' · necesitas al menos 1.000 puntos', 'rv.purist': 'Posición fija',
   'rv.opening': 'Apertura: {o}', 'rv.openingOk': '¡Bien visto!', 'rv.openingNo': 'Tu respuesta: {o}', 'rv.openingSkip': 'Sin respuesta',
   'rv.move': 'Jugada: {m}', 'rv.moveOk': '¡Es la jugada de la partida!', 'rv.moveNo': 'Tu jugada: {m}', 'rv.moveSkip': 'Sin respuesta',
-  'rv.elo': 'Elo Chessguessr', 'rv.life': 'Pierdes una vida: había que acertar al menos un jugador.', 'rv.lifeOk': 'Vida salvada: al menos un jugador acertado.',
+  'rv.elo': 'Elo Chesswho', 'rv.life': 'Pierdes una vida: había que acertar al menos un jugador.', 'rv.lifeOk': 'Vida salvada: al menos un jugador acertado.',
   next: 'Siguiente ronda', seeScore: 'Ver mi puntuación', 'replay.first': 'Inicio de la partida', 'replay.prev': 'Jugada anterior', 'replay.puz': 'Volver a la posición', 'replay.next': 'Jugada siguiente', 'replay.last': 'Final de la partida', play: 'Reproducir', pause: 'Pausa', 'replay.aria2': 'Avanzar por la partida', 'replay.aria': 'Reproducción automática',
   'replay.here': 'La posición de la ronda', 'peek.here': 'Posición que adivinar', 'peek.back': '{n} {n:jugada|jugadas} atrás', 'peek.fwd': '{n} {n:jugada|jugadas} adelante · bonus de la jugada perdido', 'peek.lost': 'Bonus perdido: has mirado la continuación.', 'peek.backA': 'Jugada anterior', 'peek.fwdA': 'Jugada siguiente', 'replay.move': 'Jugada {i} de {n}', 'replay.start': 'Posición inicial',
   'champion.m': 'Campeón del mundo', 'champion.f': 'Campeona del mundo', 'born.m': 'nacido en {y}', 'born.f': 'nacida en {y}', titled: 'Jugador titulado', 'pc.age': '{a} años en esta partida', 'pc.games': '{n} {n:partida|partidas} aquí ({a}–{b})',
@@ -4089,7 +4099,7 @@ I18N.es = {
   'streak.total': 'Racha de {n}', 'streak.best': 'Tu mejor racha: {n}.', 'streak.new': '¡Nuevo récord de racha!', 'streak.share': 'Racha: {n}', recordStreak: 'Récord: racha de {n}',
   'rv.streakOk': '¡La racha continúa: {n}!', 'rv.shieldWon': 'Escudo ganado: 5 rondas seguidas con menos de 2 años de error. Absorberá tu próximo fallo.', 'rv.shieldUsed': 'El escudo ha absorbido el fallo: ¡la racha continúa!', 'hud.shield': 'Escudo', 'rv.streakEnd': 'Fin de la racha: había que acertar al menos un jugador, con el color correcto.',
   newBadge: 'Nueva insignia: {b}', duel: 'Desafío', 'duel.you': 'Tú', 'duel.win': '¡Ganas por {d} puntos!', 'duel.lose': '{n} gana por {d} puntos.', 'duel.tie': '¡Empate perfecto!', yourFriend: 'Tu amigo',
-  'elo.change': 'Elo Chessguessr: {r} ({d})', 'elo.up': '¡Nuevo título: {t}!',
+  'elo.change': 'Elo Chesswho: {r} ({d})', 'elo.up': '¡Nuevo título: {t}!',
   'st.title': 'Mis estadísticas', 'st.back': 'Volver al inicio', 'st.games': 'Partidas jugadas', 'st.rounds': 'Rondas', 'st.avg': 'Media por ronda', 'st.perfect': 'Plenos', 'st.exact': 'Años exactos', 'st.streak': 'Racha diaria', 'st.days': '{n} d',
   'st.eras': 'Por época', 'st.erasSub': 'Precisión media en el año (100 % = año exacto), según la época de la partida.', 'st.players': 'Los jugadores que mejor reconoces', 'st.noPlayers': 'Juega algunas partidas: aquí aparecerán los jugadores que reconoces.', 'st.badges': 'Insignias',
   'st.level': 'Tu nivel', 'st.next': 'Próximo título: {t} con {r}', 'st.top': 'Has alcanzado el título más alto.', 'st.peak': 'Mejor Elo: {r}', 'st.bonus': 'Bonus conseguidos', 'st.bonusSub': 'Jugadas acertadas: {m}', 'st.profile': 'Tu perfil', 'st.profileEra': 'Eres más preciso en <strong>{a}</strong> y menos en <strong>{b}</strong>.', 'st.profileEv': 'Reconoces mejor a los jugadores en <strong>{a}</strong> y peor en <strong>{b}</strong>.', 'st.profileNone': 'Juega algunas partidas más para ver tu perfil.', 'album.title': 'Cartas legendarias', 'album.count': '{n} de {t}', 'album.none': 'Haz un pleno en una posición célebre para ganar tu primera carta.', 'album.new': '¡Nueva carta legendaria en tu álbum!',
@@ -4102,8 +4112,9 @@ I18N.es = {
   'tour.4': 'Adivina el ganador (600). Bonus: juega en el tablero la jugada que se hizo de verdad (+300).',
   'tour.5h': '¿Atascado? Las pistas ayudan, pero cuestan puntos.', 'tour.5': 'Las flechas bajo el tablero permiten ver hasta 5 jugadas atrás. Mirar la continuación hace perder el bonus de la jugada.',
   'tour.6': 'Valida cuando estés listo. ¡Buena partida!',
-  'footer.data': 'Chessguessr · partidas de 1834 a 2026 de colecciones PGN públicas.', 'footer.pieces': 'Piezas Cburnett',
-  'meta.desc': 'Adivina los jugadores y el año de 5.000 partidas de ajedrez célebres.',
+  'read.about': 'Chesswho es un juego gratuito sobre la historia del ajedrez: una posición, dos jugadores y un año por descubrir.', 'read.games': 'Partidas célebres', 'read.champs': 'Campeones del mundo',
+  'footer.data': 'Chesswho · partidas de 1834 a 2026 de colecciones PGN públicas.', 'footer.pieces': 'Piezas Cburnett',
+  'meta.title': 'Chesswho: adivina quién jugó esta partida de ajedrez', 'meta.desc': 'Una posición de una partida de ajedrez real: ¿quién jugaba y en qué año? Juega gratis con 5.000 partidas célebres y un reto nuevo cada día.',
   'lvl.0': 'Principiante', 'lvl.1': 'Aficionado', 'lvl.2': 'Jugador de club', 'lvl.3': 'Jugador experimentado', 'lvl.4': 'Experto', 'lvl.5': 'Candidato a maestro', 'lvl.6': 'Maestro FIDE', 'lvl.7': 'Maestro internacional', 'lvl.8': 'Gran maestro', 'lvl.9': 'Gran Maestro de la Historia', 'lvl.10': 'Campeón del mundo',
   'pk.count': '{n} {n:jugador|jugadores}', 'pk.more': 'Más de 60 jugadores', 'pk.type': 'Escribe al menos 2 letras del nombre', 'pk.none': 'Ningún jugador de la base coincide',
   'zoom.in': 'Ampliar el tablero', 'zoom.out': 'Volver a mis respuestas',
@@ -4157,7 +4168,7 @@ I18N.es = {
     cool: ['Sangre fría', '13.500 puntos en contrarreloj.'], expert: ['Experto', '13.500 puntos en dificultad Experto.'],
     streak3: ['Racha de 3', 'Jugar el reto del día 3 días seguidos.'], streak7: ['Semana perfecta', 'Jugar el reto del día 7 días seguidos.'],
     move10: ['En la mente de los maestros', 'Jugar 10 veces la jugada de la partida.'], surv10: ['Superviviente', 'Aguantar 10 rondas en modo Supervivencia.'],
-    elo2000: ['Candidato a maestro', 'Alcanzar 2000 de Elo Chessguessr.'],
+    elo2000: ['Candidato a maestro', 'Alcanzar 2000 de Elo Chesswho.'],
   },
   families: {
     epochs: ['Épocas', 'Elige un periodo de la historia.'], themes: ['Temas', 'Partidas con un mismo hilo conductor.'],
@@ -4191,12 +4202,12 @@ Object.assign(I18N.es, { 'q.who': '¿Quién jugaba?', 'q.year': '¿En qué año?
 Object.assign(I18N.es, { 'st.toNext': 'Te faltan {n} puntos para ser {t}.', 'st.emptyH': 'Todavía no has jugado', 'st.emptyP': 'Juega una partida: tu nivel, tus mejores jugadores y tus insignias aparecerán aquí.', 'st.emptyGo': 'Jugar mi primera partida' });
 
 // 2026-11-24 design pass: results screen
-Object.assign(I18N.es, { 'res.shareBtn': 'Compartir mi puntuación', 'res.challenge': 'Reta a un amigo', 'res.challengeSub': 'Juega las mismas posiciones e intenta superar tu puntuación.', 'res.send': 'Enviar el reto', 'res.sendText': 'He hecho {n} puntos en Chessguessr. ¿Lo superas?', 'best.none': 'De {max} puntos posibles.' });
+Object.assign(I18N.es, { 'res.shareBtn': 'Compartir mi puntuación', 'res.challenge': 'Reta a un amigo', 'res.challengeSub': 'Juega las mismas posiciones e intenta superar tu puntuación.', 'res.send': 'Enviar el reto', 'res.sendText': 'He hecho {n} puntos en Chesswho. ¿Lo superas?', 'best.none': 'De {max} puntos posibles.' });
 
 // Italiano. Missing keys fall back to English (see t() in app.js).
 I18N.it = {
   locale: 'it-IT',
-  'home.aria': 'Home di Chessguessr', loading: 'Caricamento delle partite…', loadFail: 'Impossibile caricare le partite. Ricarica la pagina per riprovare.',
+  'home.aria': 'Home di Chesswho', loading: 'Caricamento delle partite…', loadFail: 'Impossibile caricare le partite. Ricarica la pagina per riprovare.',
   'nav.stats': 'Le mie statistiche', 'nav.settings': 'Impostazioni', 'nav.help': 'Come si gioca', 'hud.round': 'Turno', 'hud.score': 'Punti', 'hud.lives': 'Vite',
   'hero.eyebrow': 'Una posizione estratta a caso tra {n} partite di maestri giocate tra il 1834 e il 2026.',
   'hero.h1': 'Una posizione.<br>Chi giocava? <em>E in che anno?</em>',
@@ -4230,7 +4241,7 @@ I18N.it = {
   'rv.speed': 'Bonus velocità', 'rv.speedSub': '{s} s rimasti', 'rv.speedMin': ' · servono almeno 1.000 punti', 'rv.purist': 'Posizione bloccata',
   'rv.opening': 'Apertura: {o}', 'rv.openingOk': 'Ben visto!', 'rv.openingNo': 'La tua risposta: {o}', 'rv.openingSkip': 'Nessuna risposta',
   'rv.move': 'Mossa giocata: {m}', 'rv.moveOk': 'È la mossa della partita!', 'rv.moveNo': 'La tua mossa: {m}', 'rv.moveSkip': 'Nessuna risposta',
-  'rv.elo': 'Elo Chessguessr', 'rv.life': 'Perdi una vita: bisognava trovare almeno un giocatore.', 'rv.lifeOk': 'Vita salva: almeno un giocatore trovato.',
+  'rv.elo': 'Elo Chesswho', 'rv.life': 'Perdi una vita: bisognava trovare almeno un giocatore.', 'rv.lifeOk': 'Vita salva: almeno un giocatore trovato.',
   next: 'Turno successivo', seeScore: 'Vedi il mio punteggio', 'replay.first': 'Inizio della partita', 'replay.prev': 'Mossa precedente', 'replay.puz': 'Torna alla posizione', 'replay.next': 'Mossa successiva', 'replay.last': 'Fine della partita', play: 'Riproduci', pause: 'Pausa', 'replay.aria2': 'Scorri la partita', 'replay.aria': 'Riproduzione automatica',
   'replay.here': 'La posizione del turno', 'peek.here': 'Posizione da indovinare', 'peek.back': '{n} {n:mossa|mosse} indietro', 'peek.fwd': '{n} {n:mossa|mosse} avanti · bonus della mossa perso', 'peek.lost': 'Bonus perso: hai guardato il seguito della partita.', 'peek.backA': 'Mossa precedente', 'peek.fwdA': 'Mossa successiva', 'replay.move': 'Mossa {i} di {n}', 'replay.start': 'Posizione iniziale',
   'champion.m': 'Campione del mondo', 'champion.f': 'Campionessa del mondo', 'born.m': 'nato nel {y}', 'born.f': 'nata nel {y}', titled: 'Giocatore titolato', 'pc.age': '{a} anni in questa partita', 'pc.games': '{n} {n:partita|partite} qui ({a}–{b})',
@@ -4243,7 +4254,7 @@ I18N.it = {
   'streak.total': 'Serie di {n}', 'streak.best': 'La tua serie migliore: {n}.', 'streak.new': 'Nuovo record di serie!', 'streak.share': 'Serie: {n}', recordStreak: 'Record: serie di {n}',
   'rv.streakOk': 'La serie continua: {n}!', 'rv.shieldWon': 'Scudo guadagnato: 5 turni di fila con meno di 2 anni di scarto. Assorbirà il tuo prossimo errore.', 'rv.shieldUsed': 'Lo scudo ha assorbito l\'errore: la serie continua!', 'hud.shield': 'Scudo', 'rv.streakEnd': 'Fine della serie: bisognava trovare almeno un giocatore, con il colore giusto.',
   newBadge: 'Nuovo distintivo: {b}', duel: 'Sfida', 'duel.you': 'Tu', 'duel.win': 'Vinci di {d} punti!', 'duel.lose': '{n} vince di {d} punti.', 'duel.tie': 'Parità perfetta!', yourFriend: 'Il tuo amico',
-  'elo.change': 'Elo Chessguessr: {r} ({d})', 'elo.up': 'Nuovo titolo: {t}!',
+  'elo.change': 'Elo Chesswho: {r} ({d})', 'elo.up': 'Nuovo titolo: {t}!',
   'st.title': 'Le mie statistiche', 'st.back': 'Torna alla home', 'st.games': 'Partite giocate', 'st.rounds': 'Turni', 'st.avg': 'Media per turno', 'st.perfect': 'En plein', 'st.exact': 'Anni esatti', 'st.streak': 'Serie giornaliera', 'st.days': '{n} g',
   'st.eras': 'Per epoca', 'st.erasSub': 'Precisione media sull\'anno (100% = anno esatto), secondo l\'epoca della partita.', 'st.players': 'I giocatori che riconosci meglio', 'st.noPlayers': 'Gioca qualche partita: qui compariranno i giocatori che riconosci.', 'st.badges': 'Distintivi',
   'st.level': 'Il tuo livello', 'st.next': 'Prossimo titolo: {t} a {r}', 'st.top': 'Hai raggiunto il titolo più alto.', 'st.peak': 'Elo migliore: {r}', 'st.bonus': 'Bonus ottenuti', 'st.bonusSub': 'Mosse trovate: {m}', 'st.profile': 'Il tuo profilo', 'st.profileEra': 'Sei più preciso su <strong>{a}</strong>, meno su <strong>{b}</strong>.', 'st.profileEv': 'Riconosci meglio i giocatori in <strong>{a}</strong>, meno in <strong>{b}</strong>.', 'st.profileNone': 'Gioca ancora qualche partita per vedere il tuo profilo.', 'album.title': 'Carte leggendarie', 'album.count': '{n} su {t}', 'album.none': 'Fai en plein su una posizione celebre per vincere la tua prima carta.', 'album.new': 'Nuova carta leggendaria nel tuo album!',
@@ -4256,8 +4267,9 @@ I18N.it = {
   'tour.4': 'Indovina il vincitore (600). Bonus: gioca sulla scacchiera la mossa giocata davvero (+300).',
   'tour.5h': 'Bloccato? Gli aiuti servono, ma costano punti.', 'tour.5': 'Le frecce sotto la scacchiera fanno tornare indietro fino a 5 mosse. Guardare il seguito fa perdere il bonus della mossa.',
   'tour.6': 'Conferma quando sei pronto. Buona partita!',
-  'footer.data': 'Chessguessr · partite dal 1834 al 2026 da raccolte PGN pubbliche.', 'footer.pieces': 'Pezzi Cburnett',
-  'meta.desc': 'Indovina i giocatori e l\'anno di 5.000 celebri partite a scacchi.',
+  'read.about': 'Chesswho è un gioco gratuito sulla storia degli scacchi: una posizione, due giocatori e un anno da indovinare.', 'read.games': 'Partite celebri', 'read.champs': 'Campioni del mondo',
+  'footer.data': 'Chesswho · partite dal 1834 al 2026 da raccolte PGN pubbliche.', 'footer.pieces': 'Pezzi Cburnett',
+  'meta.title': 'Chesswho: indovina chi ha giocato questa partita a scacchi', 'meta.desc': 'Una posizione da una vera partita a scacchi: chi giocava, e in che anno? Gioca gratis con 5.000 partite celebri e una nuova sfida ogni giorno.',
   'lvl.0': 'Principiante', 'lvl.1': 'Dilettante', 'lvl.2': 'Giocatore di circolo', 'lvl.3': 'Giocatore esperto', 'lvl.4': 'Esperto', 'lvl.5': 'Candidato maestro', 'lvl.6': 'Maestro FIDE', 'lvl.7': 'Maestro internazionale', 'lvl.8': 'Grande maestro', 'lvl.9': 'Grande Maestro della Storia', 'lvl.10': 'Campione del mondo',
   'pk.count': '{n} {n:giocatore|giocatori}', 'pk.more': 'Più di 60 giocatori', 'pk.type': 'Scrivi almeno 2 lettere del nome', 'pk.none': 'Nessun giocatore del database corrisponde',
   'zoom.in': 'Ingrandisci la scacchiera', 'zoom.out': 'Torna alle mie risposte',
@@ -4311,7 +4323,7 @@ I18N.it = {
     cool: ['Sangue freddo', '13.500 punti a cronometro.'], expert: ['Esperto', '13.500 punti in difficoltà Esperto.'],
     streak3: ['Serie di 3', 'Giocare la sfida del giorno 3 giorni di fila.'], streak7: ['Settimana perfetta', 'Giocare la sfida del giorno 7 giorni di fila.'],
     move10: ['Nella testa dei maestri', 'Giocare 10 volte la mossa della partita.'], surv10: ['Sopravvissuto', 'Resistere 10 turni in modalità Sopravvivenza.'],
-    elo2000: ['Candidato maestro', 'Raggiungere 2000 di Elo Chessguessr.'],
+    elo2000: ['Candidato maestro', 'Raggiungere 2000 di Elo Chesswho.'],
   },
   families: {
     epochs: ['Epoche', 'Scegli un periodo della storia.'], themes: ['Temi', 'Partite legate da un filo conduttore.'],
@@ -4345,12 +4357,12 @@ Object.assign(I18N.it, { 'q.who': 'Chi giocava?', 'q.year': 'In che anno?', 'rv.
 Object.assign(I18N.it, { 'st.toNext': 'Ancora {n} punti per diventare {t}.', 'st.emptyH': 'Non hai ancora giocato', 'st.emptyP': 'Gioca una partita: il tuo livello, i tuoi giocatori migliori e i tuoi badge appariranno qui.', 'st.emptyGo': 'Gioca la mia prima partita' });
 
 // 2026-11-24 design pass: results screen
-Object.assign(I18N.it, { 'res.shareBtn': 'Condividi il mio punteggio', 'res.challenge': 'Sfida un amico', 'res.challengeSub': 'Gioca le stesse posizioni e prova a battere il tuo punteggio.', 'res.send': 'Invia la sfida', 'res.sendText': 'Ho fatto {n} punti su Chessguessr. Riesci a fare meglio?', 'best.none': 'Su {max} punti possibili.' });
+Object.assign(I18N.it, { 'res.shareBtn': 'Condividi il mio punteggio', 'res.challenge': 'Sfida un amico', 'res.challengeSub': 'Gioca le stesse posizioni e prova a battere il tuo punteggio.', 'res.send': 'Invia la sfida', 'res.sendText': 'Ho fatto {n} punti su Chesswho. Riesci a fare meglio?', 'best.none': 'Su {max} punti possibili.' });
 
 // Português (Brasil). Missing keys fall back to English (see t() in app.js).
 I18N.pt = {
   locale: 'pt-BR',
-  'home.aria': 'Início do Chessguessr', loading: 'Carregando partidas…', loadFail: 'Não foi possível carregar as partidas. Recarregue a página para tentar de novo.',
+  'home.aria': 'Início do Chesswho', loading: 'Carregando partidas…', loadFail: 'Não foi possível carregar as partidas. Recarregue a página para tentar de novo.',
   'nav.stats': 'Minhas estatísticas', 'nav.settings': 'Configurações', 'nav.help': 'Como jogar', 'hud.round': 'Rodada', 'hud.score': 'Pontos', 'hud.lives': 'Vidas',
   'hero.eyebrow': 'Uma posição sorteada entre {n} partidas de mestres jogadas entre 1834 e 2026.',
   'hero.h1': 'Uma posição.<br>Quem jogava? <em>E em que ano?</em>',
@@ -4384,7 +4396,7 @@ I18N.pt = {
   'rv.speed': 'Bônus de rapidez', 'rv.speedSub': '{s} s restantes', 'rv.speedMin': ' · é preciso pelo menos 1.000 pontos', 'rv.purist': 'Posição fixa',
   'rv.opening': 'Abertura: {o}', 'rv.openingOk': 'Bem visto!', 'rv.openingNo': 'Sua resposta: {o}', 'rv.openingSkip': 'Sem resposta',
   'rv.move': 'Lance jogado: {m}', 'rv.moveOk': 'É o lance da partida!', 'rv.moveNo': 'Seu lance: {m}', 'rv.moveSkip': 'Sem resposta',
-  'rv.elo': 'Elo Chessguessr', 'rv.life': 'Você perde uma vida: era preciso achar pelo menos um jogador.', 'rv.lifeOk': 'Vida salva: pelo menos um jogador encontrado.',
+  'rv.elo': 'Elo Chesswho', 'rv.life': 'Você perde uma vida: era preciso achar pelo menos um jogador.', 'rv.lifeOk': 'Vida salva: pelo menos um jogador encontrado.',
   next: 'Próxima rodada', seeScore: 'Ver minha pontuação', 'replay.first': 'Início da partida', 'replay.prev': 'Lance anterior', 'replay.puz': 'Voltar à posição', 'replay.next': 'Próximo lance', 'replay.last': 'Fim da partida', play: 'Reproduzir', pause: 'Pausar', 'replay.aria2': 'Avançar pela partida', 'replay.aria': 'Reprodução automática',
   'replay.here': 'A posição da rodada', 'peek.here': 'Posição a adivinhar', 'peek.back': '{n} {n:lance|lances} atrás', 'peek.fwd': '{n} {n:lance|lances} à frente · bônus do lance perdido', 'peek.lost': 'Bônus perdido: você olhou a continuação.', 'peek.backA': 'Lance anterior', 'peek.fwdA': 'Próximo lance', 'replay.move': 'Lance {i} de {n}', 'replay.start': 'Posição inicial',
   'champion.m': 'Campeão mundial', 'champion.f': 'Campeã mundial', 'born.m': 'nascido em {y}', 'born.f': 'nascida em {y}', titled: 'Jogador titulado', 'pc.age': '{a} anos nesta partida', 'pc.games': '{n} {n:partida|partidas} aqui ({a}–{b})',
@@ -4397,7 +4409,7 @@ I18N.pt = {
   'streak.total': 'Sequência de {n}', 'streak.best': 'Sua melhor sequência: {n}.', 'streak.new': 'Novo recorde de sequência!', 'streak.share': 'Sequência: {n}', recordStreak: 'Recorde: sequência de {n}',
   'rv.streakOk': 'A sequência continua: {n}!', 'rv.shieldWon': 'Escudo conquistado: 5 rodadas seguidas com menos de 2 anos de erro. Ele vai absorver seu próximo erro.', 'rv.shieldUsed': 'O escudo absorveu o erro: a sequência continua!', 'hud.shield': 'Escudo', 'rv.streakEnd': 'Fim da sequência: era preciso achar pelo menos um jogador, com a cor certa.',
   newBadge: 'Nova medalha: {b}', duel: 'Desafio', 'duel.you': 'Você', 'duel.win': 'Você vence por {d} pontos!', 'duel.lose': '{n} vence por {d} pontos.', 'duel.tie': 'Empate perfeito!', yourFriend: 'Seu amigo',
-  'elo.change': 'Elo Chessguessr: {r} ({d})', 'elo.up': 'Novo título: {t}!',
+  'elo.change': 'Elo Chesswho: {r} ({d})', 'elo.up': 'Novo título: {t}!',
   'st.title': 'Minhas estatísticas', 'st.back': 'Voltar ao início', 'st.games': 'Partidas jogadas', 'st.rounds': 'Rodadas', 'st.avg': 'Média por rodada', 'st.perfect': 'Gabaritos', 'st.exact': 'Anos exatos', 'st.streak': 'Sequência diária', 'st.days': '{n} d',
   'st.eras': 'Por época', 'st.erasSub': 'Precisão média no ano (100% = ano exato), segundo a época da partida.', 'st.players': 'Os jogadores que você reconhece melhor', 'st.noPlayers': 'Jogue algumas partidas: os jogadores que você reconhece aparecerão aqui.', 'st.badges': 'Medalhas',
   'st.level': 'Seu nível', 'st.next': 'Próximo título: {t} com {r}', 'st.top': 'Você chegou ao título mais alto.', 'st.peak': 'Melhor Elo: {r}', 'st.bonus': 'Bônus conquistados', 'st.bonusSub': 'Lances encontrados: {m}', 'st.profile': 'Seu perfil', 'st.profileEra': 'Você é mais preciso em <strong>{a}</strong> e menos em <strong>{b}</strong>.', 'st.profileEv': 'Você reconhece melhor os jogadores em <strong>{a}</strong> e menos em <strong>{b}</strong>.', 'st.profileNone': 'Jogue mais algumas partidas para ver seu perfil.', 'album.title': 'Cartas lendárias', 'album.count': '{n} de {t}', 'album.none': 'Gabarite uma posição célebre para ganhar sua primeira carta.', 'album.new': 'Nova carta lendária no seu álbum!',
@@ -4410,8 +4422,9 @@ I18N.pt = {
   'tour.4': 'Adivinhe o vencedor (600). Bônus: jogue no tabuleiro o lance que foi realmente jogado (+300).',
   'tour.5h': 'Travou? As dicas ajudam, mas custam pontos.', 'tour.5': 'As setas sob o tabuleiro mostram até 5 lances para trás. Olhar a continuação faz perder o bônus do lance.',
   'tour.6': 'Confirme quando estiver pronto. Boa partida!',
-  'footer.data': 'Chessguessr · partidas de 1834 a 2026 de coleções PGN públicas.', 'footer.pieces': 'Peças Cburnett',
-  'meta.desc': 'Adivinhe os jogadores e o ano de 5.000 partidas de xadrez famosas.',
+  'read.about': 'Chesswho é um jogo gratuito sobre a história do xadrez: uma posição, dois jogadores e um ano para descobrir.', 'read.games': 'Partidas famosas', 'read.champs': 'Campeões mundiais',
+  'footer.data': 'Chesswho · partidas de 1834 a 2026 de coleções PGN públicas.', 'footer.pieces': 'Peças Cburnett',
+  'meta.title': 'Chesswho: adivinhe quem jogou esta partida de xadrez', 'meta.desc': 'Uma posição de uma partida de xadrez real: quem jogava, e em que ano? Jogue grátis com 5.000 partidas famosas e um novo desafio todo dia.',
   'lvl.0': 'Iniciante', 'lvl.1': 'Amador', 'lvl.2': 'Jogador de clube', 'lvl.3': 'Jogador experiente', 'lvl.4': 'Especialista', 'lvl.5': 'Candidato a mestre', 'lvl.6': 'Mestre FIDE', 'lvl.7': 'Mestre internacional', 'lvl.8': 'Grande mestre', 'lvl.9': 'Grande Mestre da História', 'lvl.10': 'Campeão mundial',
   'pk.count': '{n} {n:jogador|jogadores}', 'pk.more': 'Mais de 60 jogadores', 'pk.type': 'Digite pelo menos 2 letras do nome', 'pk.none': 'Nenhum jogador da base corresponde',
   'zoom.in': 'Ampliar o tabuleiro', 'zoom.out': 'Voltar às minhas respostas',
@@ -4465,7 +4478,7 @@ I18N.pt = {
     cool: ['Sangue-frio', '13.500 pontos contra o relógio.'], expert: ['Especialista', '13.500 pontos na dificuldade Especialista.'],
     streak3: ['Sequência de 3', 'Jogar o desafio do dia 3 dias seguidos.'], streak7: ['Semana perfeita', 'Jogar o desafio do dia 7 dias seguidos.'],
     move10: ['Na cabeça dos mestres', 'Jogar 10 vezes o lance da partida.'], surv10: ['Sobrevivente', 'Aguentar 10 rodadas no modo Sobrevivência.'],
-    elo2000: ['Candidato a mestre', 'Chegar a 2000 de Elo Chessguessr.'],
+    elo2000: ['Candidato a mestre', 'Chegar a 2000 de Elo Chesswho.'],
   },
   families: {
     epochs: ['Épocas', 'Escolha um período da história.'], themes: ['Temas', 'Partidas ligadas por um mesmo fio.'],
@@ -4499,12 +4512,12 @@ Object.assign(I18N.pt, { 'q.who': 'Quem jogava?', 'q.year': 'Em que ano?', 'rv.w
 Object.assign(I18N.pt, { 'st.toNext': 'Faltam {n} pontos para virar {t}.', 'st.emptyH': 'Você ainda não jogou', 'st.emptyP': 'Jogue uma partida: seu nível, seus melhores jogadores e suas medalhas vão aparecer aqui.', 'st.emptyGo': 'Jogar minha primeira partida' });
 
 // 2026-11-24 design pass: results screen
-Object.assign(I18N.pt, { 'res.shareBtn': 'Compartilhar minha pontuação', 'res.challenge': 'Desafie um amigo', 'res.challengeSub': 'Ele joga as mesmas posições e tenta bater a sua pontuação.', 'res.send': 'Enviar o desafio', 'res.sendText': 'Fiz {n} pontos no Chessguessr. Consegue fazer melhor?', 'best.none': 'De {max} pontos possíveis.' });
+Object.assign(I18N.pt, { 'res.shareBtn': 'Compartilhar minha pontuação', 'res.challenge': 'Desafie um amigo', 'res.challengeSub': 'Ele joga as mesmas posições e tenta bater a sua pontuação.', 'res.send': 'Enviar o desafio', 'res.sendText': 'Fiz {n} pontos no Chesswho. Consegue fazer melhor?', 'best.none': 'De {max} pontos possíveis.' });
 
 // Русский. Missing keys fall back to English (see t() in app.js). Plurals: {n:один|два|пять}.
 I18N.ru = {
   locale: 'ru-RU',
-  'home.aria': 'Главная Chessguessr', loading: 'Загружаем партии…', loadFail: 'Не удалось загрузить партии. Обновите страницу, чтобы попробовать снова.',
+  'home.aria': 'Главная Chesswho', loading: 'Загружаем партии…', loadFail: 'Не удалось загрузить партии. Обновите страницу, чтобы попробовать снова.',
   'nav.stats': 'Моя статистика', 'nav.settings': 'Настройки', 'nav.help': 'Как играть', 'hud.round': 'Раунд', 'hud.score': 'Очки', 'hud.lives': 'Жизни',
   'hero.eyebrow': 'Случайная позиция из {n} партий мастеров, сыгранных с 1834 по 2026 год.',
   'hero.h1': 'Одна позиция.<br>Кто играл? <em>И в каком году?</em>',
@@ -4538,7 +4551,7 @@ I18N.ru = {
   'rv.speed': 'Бонус за скорость', 'rv.speedSub': 'осталось {s} с', 'rv.speedMin': ' · нужно минимум 1000 очков', 'rv.purist': 'Застывшая позиция',
   'rv.opening': 'Дебют: {o}', 'rv.openingOk': 'Верно!', 'rv.openingNo': 'Ваш ответ: {o}', 'rv.openingSkip': 'Нет ответа',
   'rv.move': 'Сыгранный ход: {m}', 'rv.moveOk': 'Это ход из партии!', 'rv.moveNo': 'Ваш ход: {m}', 'rv.moveSkip': 'Нет ответа',
-  'rv.elo': 'Рейтинг Chessguessr', 'rv.life': 'Вы теряете жизнь: нужно было угадать хотя бы одного игрока.', 'rv.lifeOk': 'Жизнь сохранена: хотя бы один игрок угадан.',
+  'rv.elo': 'Рейтинг Chesswho', 'rv.life': 'Вы теряете жизнь: нужно было угадать хотя бы одного игрока.', 'rv.lifeOk': 'Жизнь сохранена: хотя бы один игрок угадан.',
   next: 'Следующий раунд', seeScore: 'Мой результат', 'replay.first': 'Начало партии', 'replay.prev': 'Предыдущий ход', 'replay.puz': 'Вернуться к позиции', 'replay.next': 'Следующий ход', 'replay.last': 'Конец партии', play: 'Воспроизвести', pause: 'Пауза', 'replay.aria2': 'Ход партии', 'replay.aria': 'Автопроигрывание',
   'replay.here': 'Позиция раунда', 'peek.here': 'Позиция для угадывания', 'peek.back': 'на {n} {n:ход|хода|ходов} назад', 'peek.fwd': 'на {n} {n:ход|хода|ходов} вперёд · бонус за ход потерян', 'peek.lost': 'Бонус потерян: вы посмотрели продолжение партии.', 'peek.backA': 'Предыдущий ход', 'peek.fwdA': 'Следующий ход', 'replay.move': 'Ход {i} из {n}', 'replay.start': 'Начальная позиция',
   'champion.m': 'Чемпион мира', 'champion.f': 'Чемпионка мира', 'born.m': 'родился в {y}', 'born.f': 'родилась в {y}', titled: 'Титулованный игрок', 'pc.age': '{a} {a:год|года|лет} в этой партии', 'pc.games': '{n} {n:партия|партии|партий} здесь ({a}–{b})',
@@ -4551,7 +4564,7 @@ I18N.ru = {
   'streak.total': 'Серия: {n}', 'streak.best': 'Ваша лучшая серия: {n}.', 'streak.new': 'Новый рекорд серии!', 'streak.share': 'Серия: {n}', recordStreak: 'Рекорд: серия {n}',
   'rv.streakOk': 'Серия продолжается: {n}!', 'rv.shieldWon': 'Щит получен: 5 раундов подряд с точностью до 2 лет. Он поглотит вашу следующую ошибку.', 'rv.shieldUsed': 'Щит поглотил ошибку: серия продолжается!', 'hud.shield': 'Щит', 'rv.streakEnd': 'Серия окончена: нужно было угадать хотя бы одного игрока правильным цветом.',
   newBadge: 'Новый значок: {b}', duel: 'Вызов', 'duel.you': 'Вы', 'duel.win': 'Вы выиграли с разницей {d} очков!', 'duel.lose': '{n} выигрывает с разницей {d} очков.', 'duel.tie': 'Идеальная ничья!', yourFriend: 'Ваш друг',
-  'elo.change': 'Рейтинг Chessguessr: {r} ({d})', 'elo.up': 'Новое звание: {t}!',
+  'elo.change': 'Рейтинг Chesswho: {r} ({d})', 'elo.up': 'Новое звание: {t}!',
   'st.title': 'Моя статистика', 'st.back': 'На главную', 'st.games': 'Сыграно партий', 'st.rounds': 'Раунды', 'st.avg': 'В среднем за раунд', 'st.perfect': 'Идеальные раунды', 'st.exact': 'Точные годы', 'st.streak': 'Ежедневная серия', 'st.days': '{n} дн.',
   'st.eras': 'По эпохам', 'st.erasSub': 'Средняя точность по году (100 % = точный год) в зависимости от эпохи партии.', 'st.players': 'Игроки, которых вы узнаёте лучше всего', 'st.noPlayers': 'Сыграйте несколько партий: здесь появятся игроки, которых вы узнаёте.', 'st.badges': 'Значки',
   'st.level': 'Ваш уровень', 'st.next': 'Следующее звание: {t} при {r}', 'st.top': 'Вы достигли высшего звания.', 'st.peak': 'Лучший рейтинг: {r}', 'st.bonus': 'Полученные бонусы', 'st.bonusSub': 'Найдено ходов: {m}', 'st.profile': 'Ваш профиль', 'st.profileEra': 'Точнее всего вы в эпохе <strong>{a}</strong>, хуже всего — <strong>{b}</strong>.', 'st.profileEv': 'Лучше всего вы узнаёте игроков в категории <strong>{a}</strong>, хуже всего — <strong>{b}</strong>.', 'st.profileNone': 'Сыграйте ещё несколько партий, чтобы увидеть свой профиль.', 'album.title': 'Легендарные карточки', 'album.count': '{n} из {t}', 'album.none': 'Дайте идеальный ответ на знаменитой позиции, чтобы получить первую карточку.', 'album.new': 'Новая легендарная карточка в вашем альбоме!',
@@ -4564,8 +4577,9 @@ I18N.ru = {
   'tour.4': 'Угадайте победителя (600). Бонус: сыграйте на доске ход, который был сделан на самом деле (+300).',
   'tour.5h': 'Застряли? Подсказки помогают, но стоят очков.', 'tour.5': 'Стрелки под доской позволяют вернуться на 5 ходов назад. Если посмотреть продолжение, бонус за ход пропадёт.',
   'tour.6': 'Подтвердите, когда будете готовы. Удачи!',
-  'footer.data': 'Chessguessr · партии с 1834 по 2026 год из открытых PGN-коллекций.', 'footer.pieces': 'Фигуры Cburnett',
-  'meta.desc': 'Угадайте игроков и год 5000 знаменитых шахматных партий.',
+  'read.about': 'Chesswho — бесплатная игра об истории шахмат: одна позиция, два игрока и год, которые нужно угадать.', 'read.games': 'Знаменитые партии', 'read.champs': 'Чемпионы мира',
+  'footer.data': 'Chesswho · партии с 1834 по 2026 год из открытых PGN-коллекций.', 'footer.pieces': 'Фигуры Cburnett',
+  'meta.title': 'Chesswho: угадай, кто играл эту шахматную партию', 'meta.desc': 'Позиция из настоящей шахматной партии: кто играл и в каком году? Играйте бесплатно: 5000 знаменитых партий и новое задание каждый день.',
   'lvl.0': 'Новичок', 'lvl.1': 'Любитель', 'lvl.2': 'Клубный игрок', 'lvl.3': 'Опытный игрок', 'lvl.4': 'Эксперт', 'lvl.5': 'Кандидат в мастера', 'lvl.6': 'Мастер ФИДЕ', 'lvl.7': 'Международный мастер', 'lvl.8': 'Гроссмейстер', 'lvl.9': 'Гроссмейстер истории', 'lvl.10': 'Чемпион мира',
   'pk.count': '{n} {n:игрок|игрока|игроков}', 'pk.more': 'Больше 60 игроков', 'pk.type': 'Введите хотя бы 2 буквы имени', 'pk.none': 'В базе нет подходящего игрока',
   'zoom.in': 'Увеличить доску', 'zoom.out': 'Вернуться к ответам',
@@ -4619,7 +4633,7 @@ I18N.ru = {
     cool: ['Хладнокровие', '13 500 очков в игре на время.'], expert: ['Эксперт', '13 500 очков на уровне «Эксперт».'],
     streak3: ['Серия из 3', 'Выполнять задание дня 3 дня подряд.'], streak7: ['Идеальная неделя', 'Выполнять задание дня 7 дней подряд.'],
     move10: ['В голове у мастеров', '10 раз сыграть ход из партии.'], surv10: ['Выживший', 'Продержаться 10 раундов в режиме «Выживание».'],
-    elo2000: ['Кандидат в мастера', 'Достичь рейтинга Chessguessr 2000.'],
+    elo2000: ['Кандидат в мастера', 'Достичь рейтинга Chesswho 2000.'],
   },
   families: {
     epochs: ['Эпохи', 'Выберите период истории.'], themes: ['Темы', 'Партии, объединённые общей нитью.'],
@@ -4653,7 +4667,7 @@ Object.assign(I18N.ru, { 'q.who': 'Кто играл?', 'q.year': 'В каком
 Object.assign(I18N.ru, { 'st.toNext': 'Ещё {n} очков до звания «{t}».', 'st.emptyH': 'Ты ещё не играл', 'st.emptyP': 'Сыграй партию: здесь появятся твой уровень, лучшие игроки и значки.', 'st.emptyGo': 'Сыграть первую партию' });
 
 // 2026-11-24 design pass: results screen
-Object.assign(I18N.ru, { 'res.shareBtn': 'Поделиться результатом', 'res.challenge': 'Брось вызов другу', 'res.challengeSub': 'Он сыграет те же позиции и попробует побить твой результат.', 'res.send': 'Отправить вызов', 'res.sendText': 'Я набрал {n} очков в Chessguessr. Сможешь лучше?', 'best.none': 'Из {max} возможных очков.' });
+Object.assign(I18N.ru, { 'res.shareBtn': 'Поделиться результатом', 'res.challenge': 'Брось вызов другу', 'res.challengeSub': 'Он сыграет те же позиции и попробует побить твой результат.', 'res.send': 'Отправить вызов', 'res.sendText': 'Я набрал {n} очков в Chesswho. Сможешь лучше?', 'best.none': 'Из {max} возможных очков.' });
 
 // Extra spellings accepted when typing a name (never shown): Russian Cyrillic and a few German/Spanish/Italian forms.
 // Keyed by the displayed international name. Common transliteration differences (Kortschnoi, Smyslow, Tchigorine...)
@@ -4729,7 +4743,7 @@ window.NAME_VARIANTS = {
    drawn as images so they show on every system (Windows has no flag emoji) */
 const FLAG_SVG = {"AM":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><path fill=\"#d90012\" d=\"M0 0h640v160H0z\"/><path fill=\"#0033a0\" d=\"M0 160h640v160H0z\"/><path fill=\"#f2a800\" d=\"M0 320h640v160H0z\"/></svg>","AR":"<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 640 480\"><path fill=\"#74acdf\" d=\"M0 0h640v480H0z\"/><path fill=\"#fff\" d=\"M0 160h640v160H0z\"/><g id=\"ar-c\" transform=\"translate(-64)scale(.96)\"><path id=\"ar-a\" fill=\"#f6b40e\" stroke=\"#85340a\" stroke-width=\"1.1\" d=\"m396.8 251.3 28.5 62s.5 1.2 1.3.9c.8-.4.3-1.6.3-1.6l-23.7-64m-.7 24.2c-.4 9.4 5.4 14.6 4.7 23-.8 8.5 3.8 13.2 5 16.5 1 3.3-1.2 5.2-.3 5.7 1 .5 3-2.1 2.4-6.8-.7-4.6-4.2-6-3.4-16.3.8-10.3-4.2-12.7-3-22\"/><use xlink:href=\"#ar-a\" width=\"100%\" height=\"100%\" transform=\"rotate(22.5 400 250)\"/><use xlink:href=\"#ar-a\" width=\"100%\" height=\"100%\" transform=\"rotate(45 400 250)\"/><use xlink:href=\"#ar-a\" width=\"100%\" height=\"100%\" transform=\"rotate(67.5 400 250)\"/><path id=\"ar-b\" fill=\"#85340a\" d=\"M404.3 274.4c.5 9 5.6 13 4.6 21.3 2.2-6.5-3.1-11.6-2.8-21.2m-7.7-23.8 19.5 42.6-16.3-43.9\"/><use xlink:href=\"#ar-b\" width=\"100%\" height=\"100%\" transform=\"rotate(22.5 400 250)\"/><use xlink:href=\"#ar-b\" width=\"100%\" height=\"100%\" transform=\"rotate(45 400 250)\"/><use xlink:href=\"#ar-b\" width=\"100%\" height=\"100%\" transform=\"rotate(67.5 400 250)\"/></g><use xlink:href=\"#ar-c\" width=\"100%\" height=\"100%\" transform=\"rotate(90 320 240)\"/><use xlink:href=\"#ar-c\" width=\"100%\" height=\"100%\" transform=\"rotate(180 320 240)\"/><use xlink:href=\"#ar-c\" width=\"100%\" height=\"100%\" transform=\"rotate(-90 320 240)\"/><circle cx=\"320\" cy=\"240\" r=\"26.7\" fill=\"#f6b40e\" stroke=\"#85340a\" stroke-width=\"1.4\"/><path id=\"ar-h\" fill=\"#843511\" stroke-width=\"1\" d=\"M329 234.3c-1.7 0-3.5.8-4.5 2.4 2 1.9 6.6 2 9.7-.2a7 7 0 0 0-5.1-2.2zm0 .4c1.8 0 3.5.8 3.7 1.6-2 2.3-5.3 2-7.4.4 1-1.4 2.4-2 3.8-2z\"/><use xlink:href=\"#ar-d\" width=\"100%\" height=\"100%\" transform=\"matrix(-1 0 0 1 640.2 0)\"/><use xlink:href=\"#ar-e\" width=\"100%\" height=\"100%\" transform=\"matrix(-1 0 0 1 640.2 0)\"/><use xlink:href=\"#ar-f\" width=\"100%\" height=\"100%\" transform=\"translate(18.1)\"/><use xlink:href=\"#ar-g\" width=\"100%\" height=\"100%\" transform=\"matrix(-1 0 0 1 640.2 0)\"/><path fill=\"#85340a\" d=\"M316 243.7a1.8 1.8 0 1 0 1.8 2.9 4 4 0 0 0 2.2.6h.2c.6 0 1.6-.1 2.3-.6.3.5.9.7 1.5.7a1.8 1.8 0 0 0 .3-3.6c.5.2.8.6.8 1.2a1.2 1.2 0 0 1-2.4 0 3 3 0 0 1-2.6 1.7 3 3 0 0 1-2.5-1.7c0 .7-.6 1.2-1.3 1.2-.6 0-1.2-.6-1.2-1.2s.3-1 .8-1.2zm2 5.4c-2.1 0-3 2-4.8 3.1 1-.4 1.8-1.2 3.3-2 1.4-.8 2.6.2 3.5.2.8 0 2-1 3.5-.2 1.4.8 2.3 1.6 3.3 2-1.9-1.2-2.7-3-4.8-3-.4 0-1.2.2-2 .6z\"/><path fill=\"#85340a\" d=\"M317.2 251.6c-.8 0-1.8.2-3.4.6 3.7-.8 4.5.5 6.2.5 1.6 0 2.5-1.3 6.1-.5-4-1.2-4.9-.4-6.1-.4-.8 0-1.4-.3-2.8-.2\"/><path fill=\"#85340a\" d=\"M314 252.2h-.8c4.3.5 2.3 3 6.8 3s2.5-2.5 6.8-3c-4.5-.4-3.1 2.3-6.8 2.3-3.5 0-2.4-2.3-6-2.3\"/><path fill=\"#85340a\" d=\"M323.7 258.9a3.7 3.7 0 0 0-7.4 0 3.8 3.8 0 0 1 7.4 0\"/><path id=\"ar-e\" fill=\"#85340a\" stroke-width=\"1\" d=\"M303.4 234.3c4.7-4.1 10.7-4.8 14-1.7a8 8 0 0 1 1.5 3.4c.4 2.4-.3 4.9-2.1 7.5l.8.4c1.6-3.1 2.2-6.3 1.6-9.4l-.6-2.3c-4.5-3.7-10.7-4-15.2 2z\"/><path id=\"ar-d\" fill=\"#85340a\" stroke-width=\"1\" d=\"M310.8 233c2.7 0 3.3.6 4.5 1.7 1.2 1 1.9.8 2 1 .3.2 0 .8-.3.6-.5-.2-1.3-.6-2.5-1.6s-2.5-1-3.7-1c-3.7 0-5.7 3-6.1 2.8-.5-.2 2-3.5 6.1-3.5\"/><use xlink:href=\"#ar-h\" width=\"100%\" height=\"100%\" transform=\"translate(-18.4)\"/><circle id=\"ar-f\" cx=\"310.9\" cy=\"236.3\" r=\"1.8\" fill=\"#85340a\" stroke-width=\"1\"/><path id=\"ar-g\" fill=\"#85340a\" stroke-width=\"1\" d=\"M305.9 237.5c3.5 2.7 7 2.5 9 1.3 2-1.3 2-1.7 1.6-1.7-.4 0-.8.4-2.4 1.3-1.7.8-4.1.8-8.2-.9\"/></svg>","AT":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><path fill=\"#fff\" d=\"M0 160h640v160H0z\"/><path fill=\"#c8102e\" d=\"M0 0h640v160H0zm0 320h640v160H0z\"/></svg>","AZ":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><path fill=\"#3f9c35\" d=\"M.1 0h640v480H.1z\"/><path fill=\"#ed2939\" d=\"M.1 0h640v320H.1z\"/><path fill=\"#00b9e4\" d=\"M.1 0h640v160H.1z\"/><circle cx=\"304\" cy=\"240\" r=\"72\" fill=\"#fff\"/><circle cx=\"320\" cy=\"240\" r=\"60\" fill=\"#ed2939\"/><path fill=\"#fff\" d=\"m384 200 7.7 21.5 20.6-9.8-9.8 20.7L424 240l-21.5 7.7 9.8 20.6-20.6-9.8L384 280l-7.7-21.5-20.6 9.8 9.8-20.6L344 240l21.5-7.7-9.8-20.6 20.6 9.8z\"/></svg>","BA":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><defs><clipPath id=\"ba-a\"><path fill-opacity=\".7\" d=\"M-85.3 0h682.6v512H-85.3z\"/></clipPath></defs><g fill-rule=\"evenodd\" clip-path=\"url(#ba-a)\" transform=\"translate(80)scale(.9375)\"><path fill=\"#009\" d=\"M-85.3 0h682.6v512H-85.3z\"/><path fill=\"#FC0\" d=\"m56.5 0 511 512.3V.3z\"/><path fill=\"#FFF\" d=\"M439.9 481.5 412 461.2l-28.6 20.2 10.8-33.2-28.2-20.5h35l10.8-33.2 10.7 33.3h35l-28 20.7zm81.3 10.4-35-.1-10.7-33.3-10.8 33.2h-35l28.2 20.5-10.8 33.2 28.6-20.2 28 20.3-10.5-33zM365.6 384.7l28-20.7-35-.1-10.7-33.2-10.8 33.2-35-.1 28.2 20.5-10.8 33.3 28.6-20.3 28 20.4zm-64.3-64.5 28-20.6-35-.1-10.7-33.3-10.9 33.2h-34.9l28.2 20.5-10.8 33.2 28.6-20.2 27.9 20.3zm-63.7-63.6 28-20.7h-35L220 202.5l-10.8 33.2h-35l28.2 20.4-10.8 33.3 28.6-20.3 28 20.4-10.5-33zm-64.4-64.3 28-20.6-35-.1-10.7-33.3-10.9 33.2h-34.9L138 192l-10.8 33.2 28.6-20.2 27.9 20.3-10.4-33zm-63.6-63.9 27.9-20.7h-35L91.9 74.3 81 107.6H46L74.4 128l-10.9 33.2L92.1 141l27.8 20.4zm-64-64 27.9-20.7h-35L27.9 10.3 17 43.6h-35L10.4 64l-11 33.3L28.1 77l27.8 20.4zm-64-64L9.4-20.3h-35l-10.7-33.3L-47-20.4h-35L-53.7 0l-10.8 33.2L-35.9 13l27.8 20.4z\"/></g></svg>","BE":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><g fill-rule=\"evenodd\" stroke-width=\"1pt\"><path fill=\"#000001\" d=\"M0 0h213.3v480H0z\"/><path fill=\"#ffd90c\" d=\"M213.3 0h213.4v480H213.3z\"/><path fill=\"#f31830\" d=\"M426.7 0H640v480H426.7z\"/></g></svg>","BG":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><path fill=\"#fff\" d=\"M0 0h640v160H0z\"/><path fill=\"#00966e\" d=\"M0 160h640v160H0z\"/><path fill=\"#d62612\" d=\"M0 320h640v160H0z\"/></svg>","BY":"<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xml:space=\"preserve\" viewBox=\"0 0 640 480\"><defs><clipPath id=\"by-a\"><path d=\"M0 0h200v608h8v284l-8 8H0z\"/></clipPath></defs><path fill=\"#ce1720\" stroke-width=\"2.07364\" d=\"M0 0h640v480H0Z\"/><g fill=\"#fff\" clip-path=\"url(#by-a)\" transform=\"matrix(.52885 0 0 .53333 5 0)\"><g id=\"by-c\"><path id=\"by-b\" d=\"M36 0v14h-9v14H16v16H8v13H-8V24H8V6H-8V0Zm26 77v15h-8v12h-8V92h-8V77h-8V57h8V42h8V30h8v12h8v15h8v20Zm-17-1h10V58H45ZM19 183h8v-18h-8zm54 0h8v-18h-8ZM-8 305H6v13h6v16h9v15h12v-15h9v-16h8v-13H38v-15h21v10h13v17h11v19h-8v14h-7v13h-6v14h-9v12h-7v11h-9v14H24v-15h-9v-14H8v-9H-8v-23H8v-20H-8Z\"/><use xlink:href=\"#by-b\" transform=\"matrix(-1 0 0 1 200 0)\"/><path d=\"M96 0v32h8V0h32v14h-8v14h-12v16h-8v13H92V44h-8V28H72V14h-8V0Zm-2 274v-11h-6v-13h-7v-14h-8v-14h-8v-10h-9v-14H44v14h-9v10h-7v14h-8v14h-6v13H8v17H-8v-44H8v-20H-8v-33H8v14h10v14h10v-14h10v-14h8v-18h-8v-14H28v-14H18v14H8v14H-8v-41H8v-19H-8V77H8v13h8v16h11v13h9v15h7v12h14v-12h7v-15h9v-13h11V90h8V77h16v13h8v16h11v13h9v15h7v12h14v-12h7v-15h9v-13h11V90h8V77h16v28h-16v19h16v41h-16v-14h-10v-14h-10v14h-10v14h-8v18h8v14h10v14h10v-14h10v-14h16v33h-16v20h16v44h-16v-17h-6v-13h-6v-14h-8v-14h-7v-10h-9v-14h-12v14h-9v10h-8v14h-8v14h-7v13h-6v11zm2-167v27h8v-27zm-4 58v-14H82v-14H72v14H62v14h-8v18h8v14h10v14h10v-14h10v-14h16v14h10v14h10v-14h10v-14h8v-18h-8v-14h-10v-14h-10v14h-10v14zm4 46v27h8v-27z\"/></g><use xlink:href=\"#by-c\" transform=\"matrix(1 0 0 -1 0 900)\"/><path d=\"M-8 408H8v14h7v8h8v14h7v12h-7v14h-8v8H8v14H-8Zm216 0v84h-16v-14h-7v-8h-8v-14h-7v-12h7v-14h8v-8h7v-14ZM62 459h8v-18h-8zm76 0v-18h-8v18zm-42-59h8v-18h-8zm0 100v18h8v-18Zm-50-75h14v-11h10v-10h5v-10h6v-14h8v-14h4v-13h14v13h4v14h8v14h6v10h5v10h10v11h14v50h-14v11h-10v10h-5v10h-6v14h-8v14h-4v13H93v-13h-4v-14h-8v-14h-6v-10h-5v-10H60v-11H46Zm50 9v-15h-8v-10h-8v25h8v9h5v14h-5v9h-8v25h8v-10h8v-15h8v15h8v10h8v-25h-8v-9h-5v-14h5v-9h8v-25h-8v10h-8v15z\"/></g><path fill=\"#007c30\" stroke-width=\"2.00749\" d=\"M110 320h530v160H110Z\"/></svg>","CH":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><g fill-rule=\"evenodd\" stroke-width=\"1pt\"><path fill=\"red\" d=\"M0 0h640v480H0z\"/><g fill=\"#fff\"><path d=\"M170 195h300v90H170z\"/><path d=\"M275 90h90v300h-90z\"/></g></g></svg>","CL":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><defs><clipPath id=\"cl-a\"><path fill-opacity=\".7\" d=\"M0 0h682.7v512H0z\"/></clipPath></defs><g fill-rule=\"evenodd\" clip-path=\"url(#cl-a)\" transform=\"scale(.9375)\"><path fill=\"#fff\" d=\"M256 0h512v256H256z\"/><path fill=\"#0039a6\" d=\"M0 0h256v256H0z\"/><path fill=\"#fff\" d=\"M167.8 191.7 128.2 162l-39.5 30 14.7-48.8L64 113.1l48.7-.5L127.8 64l15.5 48.5 48.7.1-39.2 30.4z\"/><path fill=\"#d52b1e\" d=\"M0 256h768v256H0z\"/></g></svg>","CN":"<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 640 480\"><defs><path id=\"cn-a\" fill=\"#ff0\" d=\"M-.6.8 0-1 .6.8-1-.3h2z\"/></defs><path fill=\"#ee1c25\" d=\"M0 0h640v480H0z\"/><use xlink:href=\"#cn-a\" width=\"30\" height=\"20\" transform=\"matrix(71.9991 0 0 72 120 120)\"/><use xlink:href=\"#cn-a\" width=\"30\" height=\"20\" transform=\"matrix(-12.33562 -20.5871 20.58684 -12.33577 240.3 48)\"/><use xlink:href=\"#cn-a\" width=\"30\" height=\"20\" transform=\"matrix(-3.38573 -23.75998 23.75968 -3.38578 288 95.8)\"/><use xlink:href=\"#cn-a\" width=\"30\" height=\"20\" transform=\"matrix(6.5991 -23.0749 23.0746 6.59919 288 168)\"/><use xlink:href=\"#cn-a\" width=\"30\" height=\"20\" transform=\"matrix(14.9991 -18.73557 18.73533 14.99929 240 216)\"/></svg>","CU":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><defs><clipPath id=\"cu-a\"><path fill-opacity=\".7\" d=\"M-32 0h682.7v512H-32z\"/></clipPath></defs><g fill-rule=\"evenodd\" clip-path=\"url(#cu-a)\" transform=\"translate(30)scale(.94)\"><path fill=\"#002a8f\" d=\"M-32 0h768v512H-32z\"/><path fill=\"#fff\" d=\"M-32 102.4h768v102.4H-32zm0 204.8h768v102.4H-32z\"/><path fill=\"#cb1515\" d=\"m-32 0 440.7 255.7L-32 511z\"/><path fill=\"#fff\" d=\"M161.8 325.5 114.3 290l-47.2 35.8 17.6-58.1-47.2-36 58.3-.4 18.1-58 18.5 57.8 58.3.1-46.9 36.3z\"/></g></svg>","CZ":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><path fill=\"#fff\" d=\"M0 0h640v240H0z\"/><path fill=\"#d7141a\" d=\"M0 240h640v240H0z\"/><path fill=\"#11457e\" d=\"M360 240 0 0v480z\"/></svg>","DE":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><path fill=\"#fc0\" d=\"M0 320h640v160H0z\"/><path fill=\"#000001\" d=\"M0 0h640v160H0z\"/><path fill=\"red\" d=\"M0 160h640v160H0z\"/></svg>","DK":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><path fill=\"#c8102e\" d=\"M0 0h640.1v480H0z\"/><path fill=\"#fff\" d=\"M205.7 0h68.6v480h-68.6z\"/><path fill=\"#fff\" d=\"M0 205.7h640.1v68.6H0z\"/></svg>","EE":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><path fill=\"#1791ff\" d=\"M0 0h640v160H0z\"/><path fill=\"#000001\" d=\"M0 160h640v160H0z\"/><path fill=\"#fff\" d=\"M0 320h640v160H0z\"/></svg>","ES":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><path fill=\"#AA151B\" d=\"M0 0h640v480H0z\"/><path fill=\"#F1BF00\" d=\"M0 120h640v240H0z\"/><rect x=\"150\" y=\"185\" width=\"70\" height=\"110\" rx=\"12\" fill=\"#AD1519\"/></svg>","FR":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><path fill=\"#fff\" d=\"M0 0h640v480H0z\"/><path fill=\"#000091\" d=\"M0 0h213.3v480H0z\"/><path fill=\"#e1000f\" d=\"M426.7 0H640v480H426.7z\"/></svg>","GB":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><path fill=\"#012169\" d=\"M0 0h640v480H0z\"/><path fill=\"#FFF\" d=\"m75 0 244 181L562 0h78v62L400 241l240 178v61h-80L320 301 81 480H0v-60l239-178L0 64V0z\"/><path fill=\"#C8102E\" d=\"m424 281 216 159v40L369 281zm-184 20 6 35L54 480H0zM640 0v3L391 191l2-44L590 0zM0 0l239 176h-60L0 42z\"/><path fill=\"#FFF\" d=\"M241 0v480h160V0zM0 160v160h640V160z\"/><path fill=\"#C8102E\" d=\"M0 193v96h640v-96zM273 0v480h96V0z\"/></svg>","GE":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><path fill=\"#fff\" d=\"M0 0h640v480H0z\"/><path fill=\"red\" d=\"M272 0h96v480h-96z\"/><path fill=\"red\" d=\"M0 192h640v96H0z\"/><path fill=\"red\" fill-rule=\"evenodd\" d=\"M146.8 373.1c1-16.8 4-31.1 4-31.1s-9.8 1-14.8 1c-4.9 0-14.8-1-14.8-1s3 14.3 4 31.2c-16.9-1-31.2-4-31.2-4s1 7.4 1 14.8-1 14.8-1 14.8 14.3-3 31.2-4c-1 16.9-4 31.2-4 31.2s7.4-1 14.8-1 14.8 1 14.8 1-3-14.3-4-31.2c16.9 1 31.2 4 31.2 4s-1-9.8-1-14.8c0-4.9 1-14.8 1-14.8s-14.3 3-31.1 4zm368-288c1-16.8 4-31.1 4-31.1s-9.8 1-14.8 1c-4.9 0-14.8-1-14.8-1s3 14.3 4 31.1c-16.9-1-31.2-3.9-31.2-3.9s1 7.4 1 14.8-1 14.8-1 14.8 14.3-3 31.2-4c-1 16.9-4 31.2-4 31.2s7.4-1 14.8-1 14.8 1 14.8 1-3-14.3-4-31.1c16.9 1 31.2 4 31.2 4s-1-10-1-14.9 1-14.8 1-14.8-14.3 3-31.2 4zm-368 0c1-16.8 4-31.1 4-31.1s-9.8 1-14.8 1c-4.9 0-14.8-1-14.8-1s3 14.3 4 31.2c-16.9-1-31.2-4-31.2-4s1 7.4 1 14.8-1 14.8-1 14.8 14.3-3 31.2-4c-1 16.9-4 31.2-4 31.2s7.4-1 14.8-1 14.8 1 14.8 1-3-14.3-4-31.2c16.9 1 31.2 4 31.2 4s-1-9.8-1-14.8c0-4.9 1-14.8 1-14.8s-14.3 3-31.1 4zm368 288c1-16.8 4-31.1 4-31.1s-9.8 1-14.8 1c-4.9 0-14.8-1-14.8-1s3 14.3 4 31.2c-16.9-1-31.2-4-31.2-4s1 7.4 1 14.8-1 14.8-1 14.8 14.3-3 31.2-4c-1 16.9-4 31.2-4 31.2s7.4-1 14.8-1 14.8 1 14.8 1-3-14.3-4-31.2c16.9 1 31.2 4 31.2 4s-1-9.8-1-14.8c0-4.9 1-14.8 1-14.8s-14.3 3-31.2 4z\"/></svg>","GR":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><path fill=\"#0d5eaf\" fill-rule=\"evenodd\" d=\"M0 0h640v53.3H0z\"/><path fill=\"#fff\" fill-rule=\"evenodd\" d=\"M0 53.3h640v53.4H0z\"/><path fill=\"#0d5eaf\" fill-rule=\"evenodd\" d=\"M0 106.7h640V160H0z\"/><path fill=\"#fff\" fill-rule=\"evenodd\" d=\"M0 160h640v53.3H0z\"/><path fill=\"#0d5eaf\" d=\"M0 0h266.7v266.7H0z\"/><path fill=\"#0d5eaf\" fill-rule=\"evenodd\" d=\"M0 213.3h640v53.4H0z\"/><path fill=\"#fff\" fill-rule=\"evenodd\" d=\"M0 266.7h640V320H0z\"/><path fill=\"#0d5eaf\" fill-rule=\"evenodd\" d=\"M0 320h640v53.3H0z\"/><path fill=\"#fff\" fill-rule=\"evenodd\" d=\"M0 373.3h640v53.4H0z\"/><g fill=\"#fff\" fill-rule=\"evenodd\" stroke-width=\"1.3\"><path d=\"M106.7 0H160v266.7h-53.3z\"/><path d=\"M0 106.7h266.7V160H0z\"/></g><path fill=\"#0d5eaf\" d=\"M0 426.7h640V480H0z\"/></svg>","HR":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><path fill=\"#171796\" d=\"M0 0h640v480H0z\"/><path fill=\"#fff\" d=\"M0 0h640v320H0z\"/><path fill=\"#f00\" d=\"M0 0h640v160H0z\"/><path fill=\"#fff\" stroke=\"#f00\" stroke-width=\"6\" d=\"M260 130h120v130a60 60 0 0 1-120 0z\"/><path fill=\"#f00\" d=\"M260 130h40v40h-40zm80 0h40v40h-40zm-40 40h40v40h-40zm-40 40h40v40h-40zm80 0h40v40h-40z\"/></svg>","HU":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><g fill-rule=\"evenodd\"><path fill=\"#fff\" d=\"M640 480H0V0h640z\"/><path fill=\"#388d00\" d=\"M640 480H0V320h640z\"/><path fill=\"#d43516\" d=\"M640 160.1H0V.1h640z\"/></g></svg>","IL":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><defs><clipPath id=\"il-a\"><path fill-opacity=\".7\" d=\"M-87.6 0H595v512H-87.6z\"/></clipPath></defs><g fill-rule=\"evenodd\" clip-path=\"url(#il-a)\" transform=\"translate(82.1)scale(.94)\"><path fill=\"#fff\" d=\"M619.4 512H-112V0h731.4z\"/><path fill=\"#0038b8\" d=\"M619.4 115.2H-112V48h731.4zm0 350.5H-112v-67.2h731.4zm-483-275 110.1 191.6L359 191.6z\"/><path fill=\"#fff\" d=\"m225.8 317.8 20.9 35.5 21.4-35.3z\"/><path fill=\"#0038b8\" d=\"M136 320.6 246.2 129l112.4 190.8z\"/><path fill=\"#fff\" d=\"m225.8 191.6 20.9-35.5 21.4 35.4zM182 271.1l-21.7 36 41-.1-19.3-36zm-21.3-66.5 41.2.3-19.8 36.3zm151.2 67 20.9 35.5-41.7-.5zm20.5-67-41.2.3 19.8 36.3zm-114.3 0L189.7 256l28.8 50.3 52.8 1.2 32-51.5-29.6-52z\"/></g></svg>","IN":"<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 640 480\"><path fill=\"#f93\" d=\"M0 0h640v160H0z\"/><path fill=\"#fff\" d=\"M0 160h640v160H0z\"/><path fill=\"#128807\" d=\"M0 320h640v160H0z\"/><g transform=\"matrix(3.2 0 0 3.2 320 240)\"><circle r=\"20\" fill=\"#008\"/><circle r=\"17.5\" fill=\"#fff\"/><circle r=\"3.5\" fill=\"#008\"/><g id=\"in-d\"><g id=\"in-c\"><g id=\"in-b\"><g id=\"in-a\" fill=\"#008\"><circle r=\".9\" transform=\"rotate(7.5 -8.8 133.5)\"/><path d=\"M0 17.5.6 7 0 2l-.6 5z\"/></g><use xlink:href=\"#in-a\" width=\"100%\" height=\"100%\" transform=\"rotate(15)\"/></g><use xlink:href=\"#in-b\" width=\"100%\" height=\"100%\" transform=\"rotate(30)\"/></g><use xlink:href=\"#in-c\" width=\"100%\" height=\"100%\" transform=\"rotate(60)\"/></g><use xlink:href=\"#in-d\" width=\"100%\" height=\"100%\" transform=\"rotate(120)\"/><use xlink:href=\"#in-d\" width=\"100%\" height=\"100%\" transform=\"rotate(-120)\"/></g></svg>","IR":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><path fill=\"#da0000\" d=\"M0 0h640v480H0z\"/><path fill=\"#fff\" d=\"M0 0h640v320H0z\"/><path fill=\"#239f40\" d=\"M0 0h640v160H0z\"/><circle cx=\"320\" cy=\"240\" r=\"45\" fill=\"none\" stroke=\"#da0000\" stroke-width=\"18\"/></svg>","IS":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><defs><clipPath id=\"is-a\"><path fill-opacity=\".7\" d=\"M0 0h640v480H0z\"/></clipPath></defs><g fill-rule=\"evenodd\" stroke-width=\"0\" clip-path=\"url(#is-a)\"><path fill=\"#003897\" d=\"M0 0h666.7v480H0z\"/><path fill=\"#fff\" d=\"M0 186.7h186.7V0h106.6v186.7h373.4v106.6H293.3V480H186.7V293.3H0z\"/><path fill=\"#d72828\" d=\"M0 213.3h213.3V0h53.4v213.3h400v53.4h-400V480h-53.4V266.7H0z\"/></g></svg>","IT":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><g fill-rule=\"evenodd\" stroke-width=\"1pt\"><path fill=\"#fff\" d=\"M0 0h640v480H0z\"/><path fill=\"#009246\" d=\"M0 0h213.3v480H0z\"/><path fill=\"#ce2b37\" d=\"M426.7 0H640v480H426.7z\"/></g></svg>","LT":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><g fill-rule=\"evenodd\" stroke-width=\"1pt\" transform=\"scale(.64143 .96773)\"><rect width=\"1063\" height=\"708.7\" fill=\"#006a44\" rx=\"0\" ry=\"0\" transform=\"scale(.93865 .69686)\"/><rect width=\"1063\" height=\"236.2\" y=\"475.6\" fill=\"#c1272d\" rx=\"0\" ry=\"0\" transform=\"scale(.93865 .69686)\"/><path fill=\"#fdb913\" d=\"M0 0h997.8v164.6H0z\"/></g></svg>","LV":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><g fill-rule=\"evenodd\"><path fill=\"#fff\" d=\"M0 0h640v480H0z\"/><path fill=\"#981e32\" d=\"M0 0h640v192H0zm0 288h640v192H0z\"/></g></svg>","MD":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><path fill=\"#cc092f\" d=\"M0 0h640v480H0z\"/><path fill=\"#ffd200\" d=\"M0 0h426.7v480H0z\"/><path fill=\"#0046ae\" d=\"M0 0h213.3v480H0z\"/><path fill=\"#b07e50\" d=\"M280 170h80v90a40 40 0 0 1-80 0z\"/></svg>","MX":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><path fill=\"#ce1126\" d=\"M0 0h640v480H0z\"/><path fill=\"#fff\" d=\"M0 0h426.7v480H0z\"/><path fill=\"#006847\" d=\"M0 0h213.3v480H0z\"/><circle cx=\"320\" cy=\"240\" r=\"58\" fill=\"#8c5a2b\"/><path fill=\"#006847\" d=\"M270 280q50 40 100 0\" stroke=\"#006847\" stroke-width=\"10\"/></svg>","NL":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><path fill=\"#ae1c28\" d=\"M0 0h640v160H0z\"/><path fill=\"#fff\" d=\"M0 160h640v160H0z\"/><path fill=\"#21468b\" d=\"M0 320h640v160H0z\"/></svg>","NO":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><path fill=\"#ed2939\" d=\"M0 0h640v480H0z\"/><path fill=\"#fff\" d=\"M180 0h120v480H180z\"/><path fill=\"#fff\" d=\"M0 180h640v120H0z\"/><path fill=\"#002664\" d=\"M210 0h60v480h-60z\"/><path fill=\"#002664\" d=\"M0 210h640v60H0z\"/></svg>","PE":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><path fill=\"#D91023\" d=\"M0 0h640v480H0z\"/><path fill=\"#fff\" d=\"M213.3 0h213.4v480H213.3z\"/></svg>","PL":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><g fill-rule=\"evenodd\"><path fill=\"#fff\" d=\"M640 480H0V0h640z\"/><path fill=\"#dc143c\" d=\"M640 480H0V240h640z\"/></g></svg>","PY":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><path fill=\"#0038a8\" d=\"M0 0h640v480H0z\"/><path fill=\"#fff\" d=\"M0 0h640v320H0z\"/><path fill=\"#d52b1e\" d=\"M0 0h640v160H0z\"/><circle cx=\"320\" cy=\"240\" r=\"50\" fill=\"none\" stroke=\"#0038a8\" stroke-width=\"10\"/><circle cx=\"320\" cy=\"240\" r=\"14\" fill=\"#fedf00\"/></svg>","RS":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><path fill=\"#fff\" d=\"M0 0h640v480H0z\"/><path fill=\"#0c4076\" d=\"M0 0h640v320H0z\"/><path fill=\"#c6363c\" d=\"M0 0h640v160H0z\"/><path fill=\"#c6363c\" stroke=\"#edb92e\" stroke-width=\"8\" d=\"M170 120h120v150a60 60 0 0 1-120 0z\"/></svg>","RU":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><path fill=\"#fff\" d=\"M0 0h640v160H0z\"/><path fill=\"#0039a6\" d=\"M0 160h640v160H0z\"/><path fill=\"#d52b1e\" d=\"M0 320h640v160H0z\"/></svg>","SE":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><path fill=\"#005293\" d=\"M0 0h640v480H0z\"/><path fill=\"#fecb00\" d=\"M176 0v192H0v96h176v192h96V288h368v-96H272V0z\"/></svg>","SG":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><defs><clipPath id=\"sg-a\"><path fill-opacity=\".7\" d=\"M0 0h640v480H0z\"/></clipPath></defs><g fill-rule=\"evenodd\" clip-path=\"url(#sg-a)\"><path fill=\"#fff\" d=\"M-20 0h720v480H-20z\"/><path fill=\"#df0000\" d=\"M-20 0h720v240H-20z\"/><path fill=\"#fff\" d=\"M146 40.2a84.4 84.4 0 0 0 .8 165.2 86 86 0 0 1-106.6-59 86 86 0 0 1 59-106c16-4.6 30.8-4.7 46.9-.2z\"/><path fill=\"#fff\" d=\"m133 110 4.9 15-13-9.2-12.8 9.4 4.7-15.2-12.8-9.3 15.9-.2 5-15 5 15h15.8zm17.5 52 5 15.1-13-9.2-12.9 9.3 4.8-15.1-12.8-9.4 15.9-.1 4.9-15.1 5 15h16zm58.5-.4 4.9 15.2-13-9.3-12.8 9.3 4.7-15.1-12.8-9.3 15.9-.2 5-15 5 15h15.8zm17.4-51.6 4.9 15.1-13-9.2-12.8 9.3 4.8-15.1-12.9-9.4 16-.1 4.8-15.1 5 15h16zm-46.3-34.3 5 15.2-13-9.3-12.9 9.4 4.8-15.2-12.8-9.4 15.8-.1 5-15.1 5 15h16z\"/></g></svg>","SI":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><defs><clipPath id=\"si-a\"><path fill-opacity=\".7\" d=\"M-15 0h682.6v512H-15.1z\"/></clipPath></defs><g fill-rule=\"evenodd\" stroke-width=\"1pt\" clip-path=\"url(#si-a)\" transform=\"translate(14.1)scale(.9375)\"><path fill=\"#fff\" d=\"M-62 0H962v512H-62z\"/><path fill=\"#d50000\" d=\"M-62 341.3H962V512H-62z\"/><path fill=\"#0000bf\" d=\"M-62 170.7H962v170.6H-62z\"/><path fill=\"#d50000\" d=\"M228.4 93c-4 61.6-6.4 95.4-15.7 111-10.2 16.8-20 29.1-59.7 44-39.6-14.9-49.4-27.2-59.6-44-9.4-15.6-11.7-49.4-15.7-111l5.8-2c11.8-3.6 20.6-6.5 27.1-7.8 9.3-2 17.3-4.2 42.3-4.7 25 .4 33 2.8 42.3 4.8 6.4 1.4 15.6 4 27.3 7.7z\"/><path fill=\"#0000bf\" d=\"M222.6 91c-3.8 61.5-7 89.7-12 103.2-9.6 23.2-24.8 35.9-57.6 48-32.8-12.1-48-24.8-57.7-48-5-13.6-8-41.7-11.8-103.3 11.6-3.6 20.6-6.4 27.1-7.7 9.3-2 17.3-4.3 42.3-4.7 25 .4 33 2.7 42.3 4.7a284 284 0 0 1 27.4 7.7z\"/><path fill=\"#ffdf00\" d=\"m153 109.8 1.5 3.7 7 1-4.5 2.7 4.3 2.9-6.3 1-2 3.4-2-3.5-6-.8 4-3-4.2-2.7 6.7-1z\"/><path fill=\"#fff\" d=\"m208.3 179.6-3.9-3-2.7-4.6-5.4-4.7-2.9-4.7-5.4-4.9-2.6-4.7-3-2.3-1.8-1.9-5 4.3-2.6 4.7-3.3 3-3.7-2.9-2.7-4.8-10.3-18.3-10.3 18.3-2.7 4.8-3.7 2.9-3.3-3-2.7-4.7-4.9-4.3-1.9 1.8-2.9 2.4-2.6 4.7-5.4 4.9-2.9 4.7-5.4 4.7-2.7 4.6-3.9 3a65.8 65.8 0 0 0 18.6 36.3 107 107 0 0 0 36.6 20.5 104.1 104.1 0 0 0 36.8-20.5c5.8-6 16.6-19.3 18.6-36.3\"/><path fill=\"#ffdf00\" d=\"m169.4 83.9 1.6 3.7 7 1-4.6 2.7 4.4 2.9-6.3 1-2 3.4-2-3.5-6-.8 4-3-4.2-2.7 6.6-1zm-33 0 1.6 3.7 7 .9-4.5 2.7 4.3 2.9-6.3 1-2 3.4-2-3.4-6-.9 4-3-4.2-2.7 6.7-1z\"/><path fill=\"#0000bf\" d=\"M199.7 203h-7.4l-7-.5-8.3-4h-9.4l-8.1 4-6.5.6-6.4-.6-8.1-4H129l-8.4 4-6.9.6-7.6-.1-3.6-6.2.1-.2 11.2 1.9 6.9-.5 8.3-4.1h9.4l8.2 4 6.4.6 6.5-.6 8.1-4h9.4l8.4 4 6.9.6 10.8-2 .2.4zm-86.4 9.5 7.4-.5 8.3-4h9.4l8.2 4 6.4.5 6.4-.5 8.2-4h9.4l8.3 4 7.5.5 4.8-6h-.1l-5.2 1.4-6.9-.5-8.3-4h-9.4l-8.2 4-6.4.6-6.5-.6-8.1-4H129l-8.4 4-6.9.6-5-1.3v.2l4.5 5.6z\"/></g></svg>","SK":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><path fill=\"#ee1c25\" d=\"M0 0h640v480H0z\"/><path fill=\"#0b4ea2\" d=\"M0 0h640v320H0z\"/><path fill=\"#fff\" d=\"M0 0h640v160H0z\"/><path fill=\"#fff\" d=\"M233 370.8c-43-20.7-104.6-61.9-104.6-143.2 0-81.4 4-118.4 4-118.4h201.3s3.9 37 3.9 118.4S276 350 233 370.8\"/><path fill=\"#ee1c25\" d=\"M233 360c-39.5-19-96-56.8-96-131.4s3.6-108.6 3.6-108.6h184.8s3.5 34 3.5 108.6C329 303.3 272.5 341 233 360\"/><path fill=\"#fff\" d=\"M241.4 209c10.7.2 31.6.6 50.1-5.6 0 0-.4 6.7-.4 14.4s.5 14.4.5 14.4c-17-5.7-38.1-5.8-50.2-5.7v41.2h-16.8v-41.2c-12-.1-33.1 0-50.1 5.7 0 0 .5-6.7.5-14.4 0-7.8-.5-14.4-.5-14.4 18.5 6.2 39.4 5.8 50 5.6v-25.9c-9.7 0-23.7.4-39.6 5.7 0 0 .5-6.6.5-14.4 0-7.7-.5-14.4-.5-14.4 15.9 5.3 29.9 5.8 39.6 5.7-.5-16.4-5.3-37-5.3-37s9.9.7 13.8.7c4 0 13.8-.7 13.8-.7s-4.8 20.6-5.3 37c9.7.1 23.7-.4 39.6-5.7 0 0-.5 6.7-.5 14.4 0 7.8.5 14.4.5 14.4a119 119 0 0 0-39.7-5.7v26z\"/><path fill=\"#0b4ea2\" d=\"M233 263.3c-19.9 0-30.5 27.5-30.5 27.5s-6-13-22.2-13c-11 0-19 9.7-24.2 18.8 20 31.7 51.9 51.3 76.9 63.4 25-12 57-31.7 76.9-63.4-5.2-9-13.2-18.8-24.2-18.8-16.2 0-22.2 13-22.2 13S253 263.3 233 263.3\"/></svg>","TR":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><g fill-rule=\"evenodd\"><path fill=\"#e30a17\" d=\"M0 0h640v480H0z\"/><path fill=\"#fff\" d=\"M407 247.5c0 66.2-54.6 119.9-122 119.9s-122-53.7-122-120 54.6-119.8 122-119.8 122 53.7 122 119.9\"/><path fill=\"#e30a17\" d=\"M413 247.5c0 53-43.6 95.9-97.5 95.9s-97.6-43-97.6-96 43.7-95.8 97.6-95.8 97.6 42.9 97.6 95.9z\"/><path fill=\"#fff\" d=\"m430.7 191.5-1 44.3-41.3 11.2 40.8 14.5-1 40.7 26.5-31.8 40.2 14-23.2-34.1 28.3-33.9-43.5 12-25.8-37z\"/></g></svg>","UA":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><g fill-rule=\"evenodd\" stroke-width=\"1pt\"><path fill=\"gold\" d=\"M0 0h640v480H0z\"/><path fill=\"#0057b8\" d=\"M0 0h640v240H0z\"/></g></svg>","US":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><path fill=\"#bd3d44\" d=\"M0 0h640v480H0\"/><path stroke=\"#fff\" stroke-width=\"37\" d=\"M0 55.3h640M0 129h640M0 203h640M0 277h640M0 351h640M0 425h640\"/><path fill=\"#192f5d\" d=\"M0 0h364.8v258.5H0\"/><marker id=\"us-a\" markerHeight=\"30\" markerWidth=\"30\"><path fill=\"#fff\" d=\"m14 0 9 27L0 10h28L5 27z\"/></marker><path fill=\"none\" marker-mid=\"url(#us-a)\" d=\"m0 0 16 11h61 61 61 61 60L47 37h61 61 60 61L16 63h61 61 61 61 60L47 89h61 61 60 61L16 115h61 61 61 61 60L47 141h61 61 60 61L16 166h61 61 61 61 60L47 192h61 61 60 61L16 218h61 61 61 61 60z\"/></svg>","UZ":"<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 640 480\"><path fill=\"#1eb53a\" d=\"M0 320h640v160H0z\"/><path fill=\"#0099b5\" d=\"M0 0h640v160H0z\"/><path fill=\"#ce1126\" d=\"M0 153.6h640v172.8H0z\"/><path fill=\"#fff\" d=\"M0 163.2h640v153.6H0z\"/><circle cx=\"134.4\" cy=\"76.8\" r=\"57.6\" fill=\"#fff\"/><circle cx=\"153.6\" cy=\"76.8\" r=\"57.6\" fill=\"#0099b5\"/><g fill=\"#fff\" transform=\"translate(261.1 122.9)scale(1.92)\"><g id=\"uz-e\"><g id=\"uz-d\"><g id=\"uz-c\"><g id=\"uz-b\"><path id=\"uz-a\" d=\"M0-6-1.9-.3 1 .7\"/><use xlink:href=\"#uz-a\" width=\"100%\" height=\"100%\" transform=\"scale(-1 1)\"/></g><use xlink:href=\"#uz-b\" width=\"100%\" height=\"100%\" transform=\"rotate(72)\"/></g><use xlink:href=\"#uz-b\" width=\"100%\" height=\"100%\" transform=\"rotate(-72)\"/><use xlink:href=\"#uz-c\" width=\"100%\" height=\"100%\" transform=\"rotate(144)\"/></g><use xlink:href=\"#uz-d\" width=\"100%\" height=\"100%\" y=\"-24\"/><use xlink:href=\"#uz-d\" width=\"100%\" height=\"100%\" y=\"-48\"/></g><use xlink:href=\"#uz-e\" width=\"100%\" height=\"100%\" x=\"24\"/><use xlink:href=\"#uz-e\" width=\"100%\" height=\"100%\" x=\"48\"/><use xlink:href=\"#uz-d\" width=\"100%\" height=\"100%\" x=\"-48\"/><use xlink:href=\"#uz-d\" width=\"100%\" height=\"100%\" x=\"-24\"/><use xlink:href=\"#uz-d\" width=\"100%\" height=\"100%\" x=\"-24\" y=\"-24\"/></g></svg>"};
 
-// Chessguessr game rules, shared word for word by the site (browser) and the server (Cloudflare Worker).
+// Chesswho game rules, shared word for word by the site (browser) and the server (Cloudflare Worker).
 // Since 2026-11-20 (Mathilde: "vérifier tout sur le serveur") the answers never reach the browser before a guess:
 // the server picks the positions, serves them one by one, computes every score and only then reveals the game.
 // Everything that decides points lives here, so the site and the server can never disagree.
@@ -4820,7 +4834,7 @@ R.scoreRound = function (players, g, guess, o) {
     bonusSpeed, left, multPts, capPts, total: round + move + bonusSpeed, found: white >= PTS_SWAP || black >= PTS_SWAP };
 };
 
-/* ---------- Chessguessr rating ---------- */
+/* ---------- Chesswho rating ---------- */
 // Elo change = K x (score / 5000 - expected score); the expected score depends on the game's difficulty and the rating.
 // 2026-12-23 (Mathilde: more encouraging): at 800 the game expects 35% (easy), 25% (normal), 15% (expert) of the points, instead of
 // 78 / 60 / 35%, which sank every beginner; the rating never drops during a player's first 5 games, nor below ELO_MIN.
@@ -5453,7 +5467,8 @@ function applyI18n() {
   document.querySelectorAll('#difficulty [data-d]').forEach(b => { b.textContent = diffInfo(b.dataset.d)[0]; });
   const ls = document.querySelector('#lang-sel'); if (ls) ls.value = LANG;
   document.querySelectorAll('#lang-seg [data-lang]').forEach(b => b.classList.toggle('on', b.dataset.lang === LANG));
-  const md = document.querySelector('meta[name="description"]'); if (md) md.content = t('meta.desc');
+  document.title = t('meta.title'); const md = document.querySelector('meta[name="description"]'); if (md) md.content = t('meta.desc');
+  document.querySelectorAll('[data-hf]').forEach(a => { a.href = LANG === 'fr' ? a.dataset.hf : a.dataset.he; });   // pages to read: French or English
   if (S.meta) { buildTrack($('#track-guess')); renderElo(); }
 }
 
@@ -5620,7 +5635,7 @@ const FX = {
   },
 };
 
-/* ---------- Chessguessr rating ---------- */
+/* ---------- Chesswho rating ---------- */
 function getElo() { return Object.assign({ r: 800, n: 0, peak: 800 }, store.get('elo', {})); }
 const levelOf = r => { let i = 0; LEVELS.forEach((v, k) => { if (r >= v) i = k; }); return i; };
 // The formula and its beginner rules are in rules.js.
@@ -6608,7 +6623,7 @@ function dailyLink(tot) {
 }
 function shareText(tot) {
   const endless = roundsCount() === Infinity;
-  const head = S.daily ? `Chessguessr ♞\uFE0E ${t('dailyLabel', { n: dayNumber(S.daily) })}` : `Chessguessr ♞\uFE0E ${S.label}${S.purist ? t('tagPurist') : ''}${S.timed ? t('tagTimed') : ''}`;
+  const head = S.daily ? `Chesswho ♞\uFE0E ${t('dailyLabel', { n: dayNumber(S.daily) })}` : `Chesswho ♞\uFE0E ${S.label}${S.purist ? t('tagPurist') : ''}${S.timed ? t('tagTimed') : ''}`;
   const sqs = squares(), rows = [];
   // the daily grid has one line per round, so it never wraps in a chat and two grids compare at a glance
   if (S.daily) return `${head}\n${fmt(tot)} ${t('points')}\n${sqs.join('\n')}\n${t('daily.you')}\n${dailyLink(tot)}`;
@@ -6698,7 +6713,7 @@ function scoreCard(score, label, verdict, art, rounds) {
   const PH = groups.length > 5 ? 640 : 800;   // a short game leaves room for a taller picture
   x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
   x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.fillStyle = '#000';
-  x.font = `900 92px ${T}`; x.fillText('Chessguessr', W / 2, 142);
+  x.font = `900 92px ${T}`; x.fillText('Chesswho', W / 2, 142);
   x.fillRect(60, 190, W - 120, PH);
   if (art) { const k = Math.max((W - 120) / art.naturalWidth, PH / art.naturalHeight), w = (W - 120) / k, h = PH / k; x.drawImage(art, (art.naturalWidth - w) / 2, (art.naturalHeight - h) * .3, w, h, 60, 190, W - 120, PH); }
   x.textAlign = 'right'; x.lineJoin = 'round'; x.font = `900 270px ${T}`; x.strokeStyle = '#000'; x.lineWidth = 34;
@@ -6721,7 +6736,7 @@ function scoreCard(score, label, verdict, art, rounds) {
     });
   });
   x.textAlign = 'center';
-  const host = /^https?:/.test(location.protocol) ? location.host + location.pathname.replace(/index\.html$/, '').replace(/\/$/, '') : 'Chessguessr';
+  const host = /^https?:/.test(location.protocol) ? location.host + location.pathname.replace(/index\.html$/, '').replace(/\/$/, '') : 'Chesswho';
   x.fillStyle = '#000'; x.font = `700 42px ${F}`; x.fillText(host, W / 2, H - 80, W - 160);
   return new Promise(res => c.toBlob(res, 'image/png'));
 }
@@ -6736,7 +6751,7 @@ function drawPage(x, W, H, T, F, { score, label, verdict, art, rounds }) {
   const word = (txt, px, py, size, max) => { x.font = `900 ${size}px ${T}`; x.lineJoin = 'round'; x.strokeStyle = '#000'; x.lineWidth = size * .15; x.strokeText(txt, px, py, max); x.fillStyle = '#fff'; x.fillText(txt, px, py, max); };
   const box = (px, py, w, h) => { x.fillStyle = '#fff'; x.strokeStyle = '#000'; x.lineWidth = 8; x.lineJoin = 'miter'; x.fillRect(px + 4, py + 4, w - 8, h - 8); x.strokeRect(px + 4, py + 4, w - 8, h - 8); };
   x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.textBaseline = 'alphabetic';
-  x.fillStyle = '#000'; x.textAlign = 'left'; x.font = `900 84px ${T}`; x.fillText('Chessguessr', L, 112);
+  x.fillStyle = '#000'; x.textAlign = 'left'; x.font = `900 84px ${T}`; x.fillText('Chesswho', L, 112);
   x.textAlign = 'right'; x.font = `700 36px ${F}`; x.fillText(label, R, 108, 480);
   cell(art, [[L, 146], [R, 146], [R, 530], [L, 566]], .3);
   x.textAlign = 'right'; word(score, R - 26, 366, 230, 760);
@@ -6745,7 +6760,7 @@ function drawPage(x, W, H, T, F, { score, label, verdict, art, rounds }) {
     [[L, 566 + g], [m, 548 + g - 1], [m - 40, y2], [L, y2]], [[m + g, 547 + g], [R, 530 + g], [R, y2], [m - 40 + g, y2]],
     [[L, y2 + g], [L + 330, y2 + g], [L + 300, b], [L, b]], [[L + 330 + g, y2 + g], [L + 640, y2 + g], [L + 670, b], [L + 300 + g, b]], [[L + 640 + g, y2 + g], [R, y2 + g], [R, b], [L + 670 + g, b]]];
   rounds.forEach((q, i) => { cell(q.im, P[i]); const p = P[i]; x.textAlign = 'left'; word(fmt(q.pts), Math.max(p[0][0], p[3][0]) + 22, p[3][1] - 26, 92, 260); });
-  x.textAlign = 'center'; x.fillStyle = '#000'; x.font = `700 38px ${F}`; x.fillText(/^https?:/.test(location.protocol) ? location.host + location.pathname.replace(/index\.html$/, '').replace(/\/$/, '') : 'Chessguessr', W / 2, 1316, W - 120);
+  x.textAlign = 'center'; x.fillStyle = '#000'; x.font = `700 38px ${F}`; x.fillText(/^https?:/.test(location.protocol) ? location.host + location.pathname.replace(/index\.html$/, '').replace(/\/$/, '') : 'Chesswho', W / 2, 1316, W - 120);
 }
 function prepareCard(score) {
   S.card = null;
@@ -6758,7 +6773,7 @@ function prepareCard(score) {
   const five = $('#res-plate').hidden === false && S.results.length === 5 && S.results, thumb = $('#res-thumb'); thumb.hidden = true;
   const pics = five ? Promise.all(five.map(r => loadPic(bdArt(ROUND_ART.find(a => r.total >= a[0])[1])).then(im => ({ im, pts: r.total })))) : Promise.resolve(null);
   const go = () => Promise.all([art.decode().then(() => art, () => null), pics]).then(([pic, rounds]) => scoreCard(fmt(score), label, verdict, pic, rounds)).then(bl => {
-    if (!bl) return; S.card = new File([bl], 'chessguessr.png', { type: 'image/png' });
+    if (!bl) return; S.card = new File([bl], 'chesswho.png', { type: 'image/png' });
     if (five && S.results === five) { const rd = new FileReader(); rd.onload = () => { thumb.src = rd.result; thumb.hidden = false; }; rd.readAsDataURL(bl); }   // the page about to be sent, next to the button
   }).catch(() => {});
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go);
@@ -6773,7 +6788,7 @@ function shareScore(btn) {
 }
 // the phone's own share sheet (WhatsApp, Instagram, Facebook...); a copy where there is none
 function shareOut(text, url, btn, label) {
-  if (navigator.share) { navigator.share(url ? { title: 'Chessguessr', text, url } : { title: 'Chessguessr', text }).catch(() => {}); return; }
+  if (navigator.share) { navigator.share(url ? { title: 'Chesswho', text, url } : { title: 'Chesswho', text }).catch(() => {}); return; }
   copy(url ? text + '\n' + url : text, btn, label);
 }
 function sendChallenge(e) {
@@ -7013,7 +7028,7 @@ function showSpecialEnd(mode, tot, rows, extra) {
   $('#res-elo').innerHTML = ''; $('#res-badges').hidden = true; renderFresh($('#res-cards'));
   const sq = rows.map(r => r.sq);
   $('#res-emoji').innerHTML = sqHtml(sq);
-  $('#share-preview').textContent = `Chessguessr ♞\uFE0E ${S.label}\n${fmt(tot)} ${t('points')}\n${sq.join(' ')}\n${location.origin + location.pathname}`;
+  $('#share-preview').textContent = `Chesswho ♞\uFE0E ${S.label}\n${fmt(tot)} ${t('points')}\n${sq.join(' ')}\n${location.origin + location.pathname}`;
   renderPlate(false);
   setTimeout(() => prepareCard(tot), 0);
   $('#recap-head').innerHTML = `<th>#</th><th>${esc(extra.head)}</th><th></th><th data-i="th.pts">${t('th.pts')}</th>`;
@@ -7113,8 +7128,11 @@ function renderSettings() {
   $('#board-themes').innerHTML = Object.entries(BOARDS).map(([k, [l, d]]) => `<button type="button" class="swatch${k === cur ? ' on' : ''}" data-b="${k}" title="${t('bd.' + k)}">
     <span class="sw"><i style="background:${l}"></i><i style="background:${d}"></i><i style="background:${d}"></i><i style="background:${l}"></i></span><span>${t('bd.' + k)}</span></button>`).join('');
 }
+// each language has its own address (/fr, /en, /es...), so search engines can show the right one
+const pathLang = () => (LANGS.find(x => location.pathname === '/' + x[0]) || [])[0];
 function setLang(l) {
   LANG = LANGS.some(x => x[0] === l) ? l : 'en'; store.set('lang', LANG);
+  if (location.pathname === '/' || pathLang()) try { history.replaceState(history.state, '', '/' + LANG + location.search); } catch {}
   applyI18n(); renderSettings();
   const c = current();
   if (c === 'home') renderHome(); else if (c === 'stats') renderStats();
@@ -7126,10 +7144,10 @@ async function boot() {
   const ok = l => LANGS.some(x => x[0] === l);
   // first visit: the first browser language we offer, else English
   const nav = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en']).map(x => String(x).slice(0, 2).toLowerCase()).find(ok);
-  LANG = ok(ql) ? ql : ok(store.get('lang', null)) ? store.get('lang') : nav || 'en';
+  LANG = ok(ql) ? ql : pathLang() || (ok(store.get('lang', null)) ? store.get('lang') : nav || 'en');
   if (ql) store.set('lang', LANG);
   setBoardTheme(store.get('squares', 'ink'));
-  applyI18n();
+  applyI18n(); if (window.CG_DEMO) $('#to-read').remove();   // the demo is this page alone
   try {
     // public data only: players (for the name search), how many positions each mode has, the home positions
     const demo = window.CG_DEMO;
@@ -7684,25 +7702,25 @@ function eventLine(g) {
 const BZ = { game: 0, raf: 0, phase: '', left: 0, end: 0 };
 const BZ_TX = {
   fr: { 'bz.title': 'Blitz', 'bz.sub': '60 secondes, un maximum de bonnes réponses.', 'bz.q': 'Qui joue contre {p} ?', 'bz.good': 'bonnes réponses', 'bz.good1': 'bonne réponse', 'bz.sec': 's', 'bz.run': '{n} d\'affilée', 'bz.record': 'Record : {n}', 'bz.newRecord': 'Nouveau record !', 'bz.short': 'Ton record est à {n} de plus.', 'bz.tieRecord': 'Record égalé.',
-    'bz.missed': 'À revoir', 'bz.again': 'Rejouer', 'bz.friend': 'Défier un ami', 'bz.home': 'Accueil', 'bz.shareText': 'J\'ai trouvé {n} joueurs au Blitz de Chessguessr. À toi, avec les mêmes positions.', 'bz.challenge': '{n} a trouvé {s} joueurs au Blitz. À toi, avec les mêmes positions.', 'bz.win': 'Tu bats {n} : {a} contre {b}.', 'bz.lose': '{n} garde l\'avantage : {b} contre {a}.', 'bz.tie': 'Égalité avec {n} : {a} partout.', 'bz.friendName': 'Ton ami',
+    'bz.missed': 'À revoir', 'bz.again': 'Rejouer', 'bz.friend': 'Défier un ami', 'bz.home': 'Accueil', 'bz.shareText': 'J\'ai trouvé {n} joueurs au Blitz de Chesswho. À toi, avec les mêmes positions.', 'bz.challenge': '{n} a trouvé {s} joueurs au Blitz. À toi, avec les mêmes positions.', 'bz.win': 'Tu bats {n} : {a} contre {b}.', 'bz.lose': '{n} garde l\'avantage : {b} contre {a}.', 'bz.tie': 'Égalité avec {n} : {a} partout.', 'bz.friendName': 'Ton ami',
     'rd.title': 'La Route du titre', 'rd.homeSub': 'Bats les 19 champions du monde.', 'rd.homeProg': '{n} champions battus sur 19.', 'rd.sub': 'Bats les 19 champions du monde, du plus récent au tout premier.', 'rd.next': 'Prochain adversaire', 'rd.since': 'Champion en {y}', 'rd.need': 'Trouve 3 de ses adversaires sur 5 et il est battu.', 'rd.fight': 'L\'affronter', 'rd.beaten': 'Battu, {n}/5', 'rd.win': '{p} est battu !', 'rd.lose': '{p} résiste.', 'rd.score': '{n} sur 5', 'rd.nextBtn': 'Affronter {p}', 'rd.retry': 'Revanche', 'rd.all': 'Les 19 champions sont battus. Le titre est à toi.', 'rd.map': 'Voir la route', 'rd.cont': 'Continuer', 'rd.loseSub': 'Il en fallait 3. Les prochaines positions seront différentes.' },
   en: { 'bz.title': 'Blitz', 'bz.sub': '60 seconds, as many right answers as you can.', 'bz.q': 'Who is playing {p}?', 'bz.good': 'right answers', 'bz.good1': 'right answer', 'bz.sec': 's', 'bz.run': '{n} in a row', 'bz.record': 'Best: {n}', 'bz.newRecord': 'New record!', 'bz.short': 'Your record is {n} more.', 'bz.tieRecord': 'Record equalled.',
-    'bz.missed': 'Worth another look', 'bz.again': 'Play again', 'bz.friend': 'Challenge a friend', 'bz.home': 'Home', 'bz.shareText': 'I found {n} players in Chessguessr Blitz. Your turn, with the same positions.', 'bz.challenge': '{n} found {s} players in Blitz. Your turn, with the same positions.', 'bz.win': 'You beat {n}: {a} to {b}.', 'bz.lose': '{n} stays ahead: {b} to {a}.', 'bz.tie': 'Level with {n}: {a} each.', 'bz.friendName': 'Your friend',
+    'bz.missed': 'Worth another look', 'bz.again': 'Play again', 'bz.friend': 'Challenge a friend', 'bz.home': 'Home', 'bz.shareText': 'I found {n} players in Chesswho Blitz. Your turn, with the same positions.', 'bz.challenge': '{n} found {s} players in Blitz. Your turn, with the same positions.', 'bz.win': 'You beat {n}: {a} to {b}.', 'bz.lose': '{n} stays ahead: {b} to {a}.', 'bz.tie': 'Level with {n}: {a} each.', 'bz.friendName': 'Your friend',
     'rd.title': 'The Road to the Title', 'rd.homeSub': 'Beat all 19 world champions.', 'rd.homeProg': '{n} of 19 champions beaten.', 'rd.sub': 'Beat all 19 world champions, from the latest to the very first.', 'rd.next': 'Next opponent', 'rd.since': 'Champion in {y}', 'rd.need': 'Find 3 of his 5 opponents and he is beaten.', 'rd.fight': 'Face him', 'rd.beaten': 'Beaten, {n}/5', 'rd.win': '{p} is beaten!', 'rd.lose': '{p} holds on.', 'rd.score': '{n} out of 5', 'rd.nextBtn': 'Face {p}', 'rd.retry': 'Rematch', 'rd.all': 'All 19 champions are beaten. The title is yours.', 'rd.map': 'See the road', 'rd.cont': 'Continue', 'rd.loseSub': 'You needed 3. The next positions will be different.' },
   es: { 'bz.title': 'Blitz', 'bz.sub': '60 segundos, el máximo de aciertos.', 'bz.q': '¿Quién juega contra {p}?', 'bz.good': 'aciertos', 'bz.good1': 'acierto', 'bz.sec': 's', 'bz.run': '{n} seguidos', 'bz.record': 'Récord: {n}', 'bz.newRecord': '¡Nuevo récord!', 'bz.short': 'Tu récord tiene {n} más.', 'bz.tieRecord': 'Récord igualado.',
-    'bz.missed': 'Para repasar', 'bz.again': 'Jugar otra vez', 'bz.friend': 'Retar a un amigo', 'bz.home': 'Inicio', 'bz.shareText': 'He encontrado {n} jugadores en el Blitz de Chessguessr. Te toca, con las mismas posiciones.', 'bz.challenge': '{n} encontró {s} jugadores en Blitz. Te toca, con las mismas posiciones.', 'bz.win': 'Ganas a {n}: {a} a {b}.', 'bz.lose': '{n} sigue por delante: {b} a {a}.', 'bz.tie': 'Empate con {n}: {a} cada uno.', 'bz.friendName': 'Tu amigo',
+    'bz.missed': 'Para repasar', 'bz.again': 'Jugar otra vez', 'bz.friend': 'Retar a un amigo', 'bz.home': 'Inicio', 'bz.shareText': 'He encontrado {n} jugadores en el Blitz de Chesswho. Te toca, con las mismas posiciones.', 'bz.challenge': '{n} encontró {s} jugadores en Blitz. Te toca, con las mismas posiciones.', 'bz.win': 'Ganas a {n}: {a} a {b}.', 'bz.lose': '{n} sigue por delante: {b} a {a}.', 'bz.tie': 'Empate con {n}: {a} cada uno.', 'bz.friendName': 'Tu amigo',
     'rd.title': 'La Ruta del título', 'rd.homeSub': 'Vence a los 19 campeones del mundo.', 'rd.homeProg': '{n} de 19 campeones vencidos.', 'rd.sub': 'Vence a los 19 campeones del mundo, del más reciente al primero.', 'rd.next': 'Próximo rival', 'rd.since': 'Campeón en {y}', 'rd.need': 'Encuentra a 3 de sus 5 rivales y quedará vencido.', 'rd.fight': 'Enfrentarlo', 'rd.beaten': 'Vencido, {n}/5', 'rd.win': '¡{p}, vencido!', 'rd.lose': '{p} resiste.', 'rd.score': '{n} de 5', 'rd.nextBtn': 'Contra {p}', 'rd.retry': 'Revancha', 'rd.all': 'Los 19 campeones están vencidos. El título es tuyo.', 'rd.map': 'Ver la ruta', 'rd.cont': 'Continuar', 'rd.loseSub': 'Hacían falta 3. Las próximas posiciones serán distintas.' },
   de: { 'bz.title': 'Blitz', 'bz.sub': '60 Sekunden, so viele richtige Antworten wie möglich.', 'bz.q': 'Wer spielt gegen {p}?', 'bz.good': 'richtige Antworten', 'bz.good1': 'richtige Antwort', 'bz.sec': 's', 'bz.run': '{n} in Folge', 'bz.record': 'Rekord: {n}', 'bz.newRecord': 'Neuer Rekord!', 'bz.short': 'Dein Rekord liegt {n} höher.', 'bz.tieRecord': 'Rekord eingestellt.',
-    'bz.missed': 'Noch einmal ansehen', 'bz.again': 'Noch einmal', 'bz.friend': 'Freund herausfordern', 'bz.home': 'Startseite', 'bz.shareText': 'Ich habe im Chessguessr-Blitz {n} Spieler erkannt. Du bist dran, mit denselben Stellungen.', 'bz.challenge': '{n} hat im Blitz {s} Spieler erkannt. Du bist dran, mit denselben Stellungen.', 'bz.win': 'Du schlägst {n}: {a} zu {b}.', 'bz.lose': '{n} bleibt vorn: {b} zu {a}.', 'bz.tie': 'Gleichstand mit {n}: je {a}.', 'bz.friendName': 'Dein Freund',
+    'bz.missed': 'Noch einmal ansehen', 'bz.again': 'Noch einmal', 'bz.friend': 'Freund herausfordern', 'bz.home': 'Startseite', 'bz.shareText': 'Ich habe im Chesswho-Blitz {n} Spieler erkannt. Du bist dran, mit denselben Stellungen.', 'bz.challenge': '{n} hat im Blitz {s} Spieler erkannt. Du bist dran, mit denselben Stellungen.', 'bz.win': 'Du schlägst {n}: {a} zu {b}.', 'bz.lose': '{n} bleibt vorn: {b} zu {a}.', 'bz.tie': 'Gleichstand mit {n}: je {a}.', 'bz.friendName': 'Dein Freund',
     'rd.title': 'Der Weg zum Titel', 'rd.homeSub': 'Schlage alle 19 Weltmeister.', 'rd.homeProg': '{n} von 19 Weltmeistern geschlagen.', 'rd.sub': 'Schlage alle 19 Weltmeister, vom neuesten bis zum allerersten.', 'rd.next': 'Nächster Gegner', 'rd.since': 'Weltmeister {y}', 'rd.need': 'Erkenne 3 seiner 5 Gegner, dann ist er geschlagen.', 'rd.fight': 'Antreten', 'rd.beaten': 'Geschlagen, {n}/5', 'rd.win': '{p} ist geschlagen!', 'rd.lose': '{p} hält stand.', 'rd.score': '{n} von 5', 'rd.nextBtn': 'Gegen {p}', 'rd.retry': 'Revanche', 'rd.all': 'Alle 19 Weltmeister sind geschlagen. Der Titel gehört dir.', 'rd.map': 'Zum Weg', 'rd.cont': 'Weiter', 'rd.loseSub': 'Du brauchtest 3. Die nächsten Stellungen sind andere.' },
   it: { 'bz.title': 'Blitz', 'bz.sub': '60 secondi, più risposte giuste possibile.', 'bz.q': 'Chi gioca contro {p}?', 'bz.good': 'risposte giuste', 'bz.good1': 'risposta giusta', 'bz.sec': 's', 'bz.run': '{n} di fila', 'bz.record': 'Record: {n}', 'bz.newRecord': 'Nuovo record!', 'bz.short': 'Il tuo record è {n} in più.', 'bz.tieRecord': 'Record eguagliato.',
-    'bz.missed': 'Da rivedere', 'bz.again': 'Gioca ancora', 'bz.friend': 'Sfida un amico', 'bz.home': 'Home', 'bz.shareText': 'Ho trovato {n} giocatori nel Blitz di Chessguessr. Tocca a te, con le stesse posizioni.', 'bz.challenge': '{n} ha trovato {s} giocatori nel Blitz. Tocca a te, con le stesse posizioni.', 'bz.win': 'Batti {n}: {a} a {b}.', 'bz.lose': '{n} resta avanti: {b} a {a}.', 'bz.tie': 'Pari con {n}: {a} a testa.', 'bz.friendName': 'Il tuo amico',
+    'bz.missed': 'Da rivedere', 'bz.again': 'Gioca ancora', 'bz.friend': 'Sfida un amico', 'bz.home': 'Home', 'bz.shareText': 'Ho trovato {n} giocatori nel Blitz di Chesswho. Tocca a te, con le stesse posizioni.', 'bz.challenge': '{n} ha trovato {s} giocatori nel Blitz. Tocca a te, con le stesse posizioni.', 'bz.win': 'Batti {n}: {a} a {b}.', 'bz.lose': '{n} resta avanti: {b} a {a}.', 'bz.tie': 'Pari con {n}: {a} a testa.', 'bz.friendName': 'Il tuo amico',
     'rd.title': 'La Strada del titolo', 'rd.homeSub': 'Batti i 19 campioni del mondo.', 'rd.homeProg': '{n} campioni battuti su 19.', 'rd.sub': 'Batti i 19 campioni del mondo, dal più recente al primo di tutti.', 'rd.next': 'Prossimo avversario', 'rd.since': 'Campione nel {y}', 'rd.need': 'Trova 3 dei suoi 5 avversari ed è battuto.', 'rd.fight': 'Affrontalo', 'rd.beaten': 'Battuto, {n}/5', 'rd.win': '{p} è battuto!', 'rd.lose': '{p} resiste.', 'rd.score': '{n} su 5', 'rd.nextBtn': 'Affronta {p}', 'rd.retry': 'Rivincita', 'rd.all': 'I 19 campioni sono battuti. Il titolo è tuo.', 'rd.map': 'Vedi la strada', 'rd.cont': 'Continua', 'rd.loseSub': 'Ne servivano 3. Le prossime posizioni saranno diverse.' },
   pt: { 'bz.title': 'Blitz', 'bz.sub': '60 segundos, o máximo de respostas certas.', 'bz.q': 'Quem joga contra {p}?', 'bz.good': 'respostas certas', 'bz.good1': 'resposta certa', 'bz.sec': 's', 'bz.run': '{n} seguidas', 'bz.record': 'Recorde: {n}', 'bz.newRecord': 'Novo recorde!', 'bz.short': 'Seu recorde tem mais {n}.', 'bz.tieRecord': 'Recorde igualado.',
-    'bz.missed': 'Para rever', 'bz.again': 'Jogar de novo', 'bz.friend': 'Desafiar um amigo', 'bz.home': 'Início', 'bz.shareText': 'Encontrei {n} jogadores no Blitz do Chessguessr. Agora é a sua vez, com as mesmas posições.', 'bz.challenge': '{n} encontrou {s} jogadores no Blitz. Agora é a sua vez, com as mesmas posições.', 'bz.win': 'Você vence {n}: {a} a {b}.', 'bz.lose': '{n} continua à frente: {b} a {a}.', 'bz.tie': 'Empate com {n}: {a} para cada.', 'bz.friendName': 'Seu amigo',
+    'bz.missed': 'Para rever', 'bz.again': 'Jogar de novo', 'bz.friend': 'Desafiar um amigo', 'bz.home': 'Início', 'bz.shareText': 'Encontrei {n} jogadores no Blitz do Chesswho. Agora é a sua vez, com as mesmas posições.', 'bz.challenge': '{n} encontrou {s} jogadores no Blitz. Agora é a sua vez, com as mesmas posições.', 'bz.win': 'Você vence {n}: {a} a {b}.', 'bz.lose': '{n} continua à frente: {b} a {a}.', 'bz.tie': 'Empate com {n}: {a} para cada.', 'bz.friendName': 'Seu amigo',
     'rd.title': 'A Rota do título', 'rd.homeSub': 'Vença os 19 campeões do mundo.', 'rd.homeProg': '{n} de 19 campeões vencidos.', 'rd.sub': 'Vença os 19 campeões do mundo, do mais recente ao primeiro de todos.', 'rd.next': 'Próximo adversário', 'rd.since': 'Campeão em {y}', 'rd.need': 'Encontre 3 dos 5 adversários dele e ele está vencido.', 'rd.fight': 'Enfrentar', 'rd.beaten': 'Vencido, {n}/5', 'rd.win': '{p} está vencido!', 'rd.lose': '{p} resiste.', 'rd.score': '{n} em 5', 'rd.nextBtn': 'Enfrentar {p}', 'rd.retry': 'Revanche', 'rd.all': 'Os 19 campeões estão vencidos. O título é seu.', 'rd.map': 'Ver a rota', 'rd.cont': 'Continuar', 'rd.loseSub': 'Eram necessárias 3. As próximas posições serão diferentes.' },
   ru: { 'bz.title': 'Блиц', 'bz.sub': '60 секунд и как можно больше верных ответов.', 'bz.q': '{p}: кто соперник?', 'bz.good': 'верных ответов', 'bz.good1': 'верный ответ', 'bz.sec': 'с', 'bz.run': '{n} подряд', 'bz.record': 'Рекорд: {n}', 'bz.newRecord': 'Новый рекорд!', 'bz.short': 'До рекорда не хватило: {n}.', 'bz.tieRecord': 'Рекорд повторён.',
-    'bz.missed': 'Стоит повторить', 'bz.again': 'Ещё раз', 'bz.friend': 'Вызвать друга', 'bz.home': 'На главную', 'bz.shareText': 'Мой результат в блице Chessguessr: {n}. Ваша очередь, позиции те же.', 'bz.challenge': '{n}: результат в блице {s}. Ваша очередь, позиции те же.', 'bz.win': 'Победа! Вы {a}, {n} {b}.', 'bz.lose': '{n} впереди: {b} против {a}.', 'bz.tie': 'Ничья с соперником {n}: по {a}.', 'bz.friendName': 'Ваш друг',
+    'bz.missed': 'Стоит повторить', 'bz.again': 'Ещё раз', 'bz.friend': 'Вызвать друга', 'bz.home': 'На главную', 'bz.shareText': 'Мой результат в блице Chesswho: {n}. Ваша очередь, позиции те же.', 'bz.challenge': '{n}: результат в блице {s}. Ваша очередь, позиции те же.', 'bz.win': 'Победа! Вы {a}, {n} {b}.', 'bz.lose': '{n} впереди: {b} против {a}.', 'bz.tie': 'Ничья с соперником {n}: по {a}.', 'bz.friendName': 'Ваш друг',
     'rd.title': 'Путь к титулу', 'rd.homeSub': 'Победите всех 19 чемпионов мира.', 'rd.homeProg': 'Побеждено чемпионов: {n} из 19.', 'rd.sub': 'Победите всех 19 чемпионов мира, от последнего до самого первого.', 'rd.next': 'Следующий соперник', 'rd.since': 'Чемпион с {y} года', 'rd.need': 'Угадайте 3 из 5 его соперников, и он побеждён.', 'rd.fight': 'Сразиться', 'rd.beaten': 'Побеждён, {n}/5', 'rd.win': '{p} побеждён!', 'rd.lose': '{p} устоял.', 'rd.score': '{n} из 5', 'rd.nextBtn': 'Дальше: {p}', 'rd.retry': 'Реванш', 'rd.all': 'Все 19 чемпионов побеждены. Титул ваш.', 'rd.map': 'Весь путь', 'rd.cont': 'Дальше', 'rd.loseSub': 'Нужно было 3. В следующий раз позиции будут другими.' },
 };
 for (const [l, tx] of Object.entries(BZ_TX)) if (I18N[l]) Object.assign(I18N[l], tx);
@@ -8188,7 +8206,7 @@ window.CG = { S, MODES, ROUNDS, show, enterScreen, startGame, playDaily, startRo
 boot();
 })();
 
-/* Chessguessr online: accounts, groups & clubs, leaderboards, live rooms (duel, tournament up to 50, battle royale).
+/* Chesswho online: accounts, groups & clubs, leaderboards, live rooms (duel, tournament up to 50, battle royale).
    Talks to /api (server/worker.js). Plugs into app.js only through window.CG and the cg:* document events,
    so the design of the solo game can change freely. All text in FR + EN below. */
 (() => {
@@ -8516,7 +8534,7 @@ const TX_NEW = {
     'lb.sendOne': 'Envoie ce lien à ton ami', 'lb.sendMany': 'Envoie ce lien aux joueurs', 'lb.send': 'Envoyer le lien', 'lb.copyLink': 'Copier le lien',
     'lb.waitFriend': 'En attente de ton ami…', 'lb.waitMore': 'En attente des autres joueurs…', 'lb.startNote': 'Le bouton s\'allume dès qu\'un autre joueur arrive.',
     'lb.rulesLine': '{r} manches · {s} par manche · {d}', 'lb.rulesLineR': '{s} par manche · {d}', 'lb.hp': 'Points de vie : 6 000 chacun, le moins bon perd l\'écart à chaque manche',
-    'lb.shareText': 'Viens jouer à Chessguessr avec moi ! Code : {c}', guest: 'Joueur', 'lb.code': 'Code de la partie', 'join.code': 'Code de la partie', 'join.title': 'Rejoindre une partie', create: 'Créer une partie', 'lb.leave': 'Quitter la partie', 'res.live': 'Classement de la partie', 'err.no_room': 'Cette partie n\'existe pas ou a expiré.', 'err.room_full': 'Cette partie est complète.', 'err.kicked': 'L\'hôte t\'a retiré de la partie.', 'lb.copy': 'Copier le lien d\'invitation', 'm.week': 'Cette semaine', 'home.sub': 'Défie un ami ou joue à plusieurs, sur les mêmes positions.', 'home.sub2': 'Avec un ami ou à plusieurs', 'res.duelOr': 'Tu préfères jouer en même temps ?' },
+    'lb.shareText': 'Viens jouer à Chesswho avec moi ! Code : {c}', guest: 'Joueur', 'lb.code': 'Code de la partie', 'join.code': 'Code de la partie', 'join.title': 'Rejoindre une partie', create: 'Créer une partie', 'lb.leave': 'Quitter la partie', 'res.live': 'Classement de la partie', 'err.no_room': 'Cette partie n\'existe pas ou a expiré.', 'err.room_full': 'Cette partie est complète.', 'err.kicked': 'L\'hôte t\'a retiré de la partie.', 'lb.copy': 'Copier le lien d\'invitation', 'm.week': 'Cette semaine', 'home.sub': 'Défie un ami ou joue à plusieurs, sur les mêmes positions.', 'home.sub2': 'Avec un ami ou à plusieurs', 'res.duelOr': 'Tu préfères jouer en même temps ?' },
   en: { title: 'Play with others', lead: 'Same positions for everyone, at the same time.', 'p.friend': 'Challenge a friend', 'p.friendD': 'One on one. You get a link to send them.',
     'p.group': 'Play as a group', 'p.groupD': 'From 3 to 50 players: family, friends, club.', 'p.code': 'Got a code?', 'p.name': 'Your name: {n}', 'p.change': 'Change',
     'p.which': 'Which game?', 'p.create': 'Create the game', 'p.createNote': 'You then get a code and a link to invite everyone.', back: 'Back',
@@ -8527,7 +8545,7 @@ const TX_NEW = {
     'lb.sendOne': 'Send this link to your friend', 'lb.sendMany': 'Send this link to the players', 'lb.send': 'Send the link', 'lb.copyLink': 'Copy the link',
     'lb.waitFriend': 'Waiting for your friend…', 'lb.waitMore': 'Waiting for the other players…', 'lb.startNote': 'The button lights up as soon as another player arrives.',
     'lb.rulesLine': '{r} rounds · {s} per round · {d}', 'lb.rulesLineR': '{s} per round · {d}', 'lb.hp': 'Health points: 6,000 each, the weaker guess loses the gap every round',
-    'lb.shareText': 'Come and play Chessguessr with me! Code: {c}', guest: 'Player', 'm.week': 'This week', 'home.sub': 'Challenge a friend or play as a group, on the same positions.', 'home.sub2': 'With a friend or a group', 'res.duelOr': 'Rather play at the same time?' },
+    'lb.shareText': 'Come and play Chesswho with me! Code: {c}', guest: 'Player', 'm.week': 'This week', 'home.sub': 'Challenge a friend or play as a group, on the same positions.', 'home.sub2': 'With a friend or a group', 'res.duelOr': 'Rather play at the same time?' },
   es: { title: 'Jugar con otros', lead: 'Las mismas posiciones para todos, al mismo tiempo.', 'p.friend': 'Retar a un amigo', 'p.friendD': 'Uno contra uno. Recibes un enlace para enviárselo.',
     'p.group': 'Jugar en grupo', 'p.groupD': 'De 3 a 50 jugadores: familia, amigos, club.', 'p.code': '¿Te han dado un código?', 'p.name': 'Tu nombre: {n}', 'p.change': 'Cambiar',
     'p.which': '¿Qué partida?', 'p.create': 'Crear la partida', 'p.createNote': 'Después recibes un código y un enlace para invitar a todos.', back: 'Volver',
@@ -8538,7 +8556,7 @@ const TX_NEW = {
     'lb.sendOne': 'Envía este enlace a tu amigo', 'lb.sendMany': 'Envía este enlace a los jugadores', 'lb.send': 'Enviar el enlace', 'lb.copyLink': 'Copiar el enlace',
     'lb.waitFriend': 'Esperando a tu amigo…', 'lb.waitMore': 'Esperando a los demás jugadores…', 'lb.startNote': 'El botón se activa en cuanto llega otro jugador.',
     'lb.rulesLine': '{r} rondas · {s} por ronda · {d}', 'lb.rulesLineR': '{s} por ronda · {d}', 'lb.hp': 'Puntos de vida: 6000 cada uno, el peor pierde la diferencia en cada ronda',
-    'lb.shareText': '¡Ven a jugar a Chessguessr conmigo! Código: {c}', guest: 'Jugador', 'm.week': 'Esta semana', 'home.sub': 'Reta a un amigo o juega en grupo, con las mismas posiciones.', 'home.sub2': 'Con un amigo o en grupo', 'res.duelOr': '¿Prefieres jugar a la vez?' },
+    'lb.shareText': '¡Ven a jugar a Chesswho conmigo! Código: {c}', guest: 'Jugador', 'm.week': 'Esta semana', 'home.sub': 'Reta a un amigo o juega en grupo, con las mismas posiciones.', 'home.sub2': 'Con un amigo o en grupo', 'res.duelOr': '¿Prefieres jugar a la vez?' },
   de: { title: 'Mit anderen spielen', lead: 'Dieselben Stellungen für alle, zur selben Zeit.', 'p.friend': 'Einen Freund herausfordern', 'p.friendD': 'Eins gegen eins. Du bekommst einen Link zum Verschicken.',
     'p.group': 'Zu mehreren spielen', 'p.groupD': '3 bis 50 Spieler: Familie, Freunde, Verein.', 'p.code': 'Hast du einen Code bekommen?', 'p.name': 'Dein Name: {n}', 'p.change': 'Ändern',
     'p.which': 'Welche Partie?', 'p.create': 'Partie erstellen', 'p.createNote': 'Danach bekommst du einen Code und einen Link, um alle einzuladen.', back: 'Zurück',
@@ -8549,7 +8567,7 @@ const TX_NEW = {
     'lb.sendOne': 'Schick diesen Link deinem Freund', 'lb.sendMany': 'Schick diesen Link den Spielern', 'lb.send': 'Link senden', 'lb.copyLink': 'Link kopieren',
     'lb.waitFriend': 'Warten auf deinen Freund…', 'lb.waitMore': 'Warten auf die anderen Spieler…', 'lb.startNote': 'Der Knopf wird aktiv, sobald ein weiterer Spieler da ist.',
     'lb.rulesLine': '{r} Runden · {s} pro Runde · {d}', 'lb.rulesLineR': '{s} pro Runde · {d}', 'lb.hp': 'Lebenspunkte: je 6.000, der Schwächere verliert in jeder Runde die Differenz',
-    'lb.shareText': 'Spiel mit mir Chessguessr! Code: {c}', guest: 'Spieler', 'm.week': 'Diese Woche', 'home.sub': 'Fordere einen Freund heraus oder spiel zu mehreren, mit denselben Stellungen.', 'home.sub2': 'Mit einem Freund oder zu mehreren', 'res.duelOr': 'Lieber gleichzeitig spielen?' },
+    'lb.shareText': 'Spiel mit mir Chesswho! Code: {c}', guest: 'Spieler', 'm.week': 'Diese Woche', 'home.sub': 'Fordere einen Freund heraus oder spiel zu mehreren, mit denselben Stellungen.', 'home.sub2': 'Mit einem Freund oder zu mehreren', 'res.duelOr': 'Lieber gleichzeitig spielen?' },
   it: { title: 'Gioca con altri', lead: 'Le stesse posizioni per tutti, nello stesso momento.', 'p.friend': 'Sfida un amico', 'p.friendD': 'Uno contro uno. Ricevi un link da mandargli.',
     'p.group': 'Gioca in gruppo', 'p.groupD': 'Da 3 a 50 giocatori: famiglia, amici, circolo.', 'p.code': 'Ti hanno dato un codice?', 'p.name': 'Il tuo nome: {n}', 'p.change': 'Cambia',
     'p.which': 'Quale partita?', 'p.create': 'Crea la partita', 'p.createNote': 'Poi ricevi un codice e un link per invitare tutti.', back: 'Indietro',
@@ -8560,7 +8578,7 @@ const TX_NEW = {
     'lb.sendOne': 'Manda questo link al tuo amico', 'lb.sendMany': 'Manda questo link ai giocatori', 'lb.send': 'Invia il link', 'lb.copyLink': 'Copia il link',
     'lb.waitFriend': 'In attesa del tuo amico…', 'lb.waitMore': 'In attesa degli altri giocatori…', 'lb.startNote': 'Il pulsante si attiva appena arriva un altro giocatore.',
     'lb.rulesLine': '{r} turni · {s} per turno · {d}', 'lb.rulesLineR': '{s} per turno · {d}', 'lb.hp': 'Punti vita: 6000 ciascuno, il peggiore perde lo scarto a ogni turno',
-    'lb.shareText': 'Vieni a giocare a Chessguessr con me! Codice: {c}', guest: 'Giocatore', 'm.week': 'Questa settimana', 'home.sub': 'Sfida un amico o gioca in gruppo, sulle stesse posizioni.', 'home.sub2': 'Con un amico o in gruppo', 'res.duelOr': 'Preferisci giocare nello stesso momento?' },
+    'lb.shareText': 'Vieni a giocare a Chesswho con me! Codice: {c}', guest: 'Giocatore', 'm.week': 'Questa settimana', 'home.sub': 'Sfida un amico o gioca in gruppo, sulle stesse posizioni.', 'home.sub2': 'Con un amico o in gruppo', 'res.duelOr': 'Preferisci giocare nello stesso momento?' },
   pt: { title: 'Jogar com outros', lead: 'As mesmas posições para todos, ao mesmo tempo.', 'p.friend': 'Desafiar um amigo', 'p.friendD': 'Um contra um. Você recebe um link para enviar a ele.',
     'p.group': 'Jogar em grupo', 'p.groupD': 'De 3 a 50 jogadores: família, amigos, clube.', 'p.code': 'Recebeu um código?', 'p.name': 'Seu nome: {n}', 'p.change': 'Mudar',
     'p.which': 'Qual partida?', 'p.create': 'Criar a partida', 'p.createNote': 'Depois você recebe um código e um link para convidar todos.', back: 'Voltar',
@@ -8571,7 +8589,7 @@ const TX_NEW = {
     'lb.sendOne': 'Envie este link ao seu amigo', 'lb.sendMany': 'Envie este link aos jogadores', 'lb.send': 'Enviar o link', 'lb.copyLink': 'Copiar o link',
     'lb.waitFriend': 'Esperando seu amigo…', 'lb.waitMore': 'Esperando os outros jogadores…', 'lb.startNote': 'O botão acende assim que outro jogador chegar.',
     'lb.rulesLine': '{r} rodadas · {s} por rodada · {d}', 'lb.rulesLineR': '{s} por rodada · {d}', 'lb.hp': 'Pontos de vida: 6000 cada, o pior perde a diferença a cada rodada',
-    'lb.shareText': 'Venha jogar Chessguessr comigo! Código: {c}', guest: 'Jogador', 'm.week': 'Esta semana', 'home.sub': 'Desafie um amigo ou jogue em grupo, nas mesmas posições.', 'home.sub2': 'Com um amigo ou em grupo', 'res.duelOr': 'Prefere jogar ao mesmo tempo?' },
+    'lb.shareText': 'Venha jogar Chesswho comigo! Código: {c}', guest: 'Jogador', 'm.week': 'Esta semana', 'home.sub': 'Desafie um amigo ou jogue em grupo, nas mesmas posições.', 'home.sub2': 'Com um amigo ou em grupo', 'res.duelOr': 'Prefere jogar ao mesmo tempo?' },
   ru: { title: 'Играть с другими', lead: 'Одни и те же позиции для всех, в одно и то же время.', 'p.friend': 'Вызвать друга', 'p.friendD': 'Один на один. Ты получишь ссылку, чтобы отправить ему.',
     'p.group': 'Играть компанией', 'p.groupD': 'От 3 до 50 игроков: семья, друзья, клуб.', 'p.code': 'Тебе дали код?', 'p.name': 'Твоё имя: {n}', 'p.change': 'Изменить',
     'p.which': 'Какая партия?', 'p.create': 'Создать партию', 'p.createNote': 'Потом ты получишь код и ссылку, чтобы пригласить всех.', back: 'Назад',
@@ -8582,48 +8600,48 @@ const TX_NEW = {
     'lb.sendOne': 'Отправь эту ссылку другу', 'lb.sendMany': 'Отправь эту ссылку игрокам', 'lb.send': 'Отправить ссылку', 'lb.copyLink': 'Скопировать ссылку',
     'lb.waitFriend': 'Ждём твоего друга…', 'lb.waitMore': 'Ждём остальных игроков…', 'lb.startNote': 'Кнопка загорится, как только придёт ещё один игрок.',
     'lb.rulesLine': 'Раундов: {r} · {s} на раунд · {d}', 'lb.rulesLineR': '{s} на раунд · {d}', 'lb.hp': 'Очки здоровья: по 6000, слабейший теряет разницу в каждом раунде',
-    'lb.shareText': 'Сыграй со мной в Chessguessr! Код: {c}', guest: 'Игрок', 'm.week': 'На этой неделе', 'home.sub': 'Вызови друга или играй компанией, на одних и тех же позициях.', 'home.sub2': 'С другом или компанией', 'res.duelOr': 'Хочешь играть одновременно?' },
+    'lb.shareText': 'Сыграй со мной в Chesswho! Код: {c}', guest: 'Игрок', 'm.week': 'На этой неделе', 'home.sub': 'Вызови друга или играй компанией, на одних и тех же позициях.', 'home.sub2': 'С другом или компанией', 'res.duelOr': 'Хочешь играть одновременно?' },
 };
 // 2026-12-23 friend groups made simple: two taps to create one, a link to join it, one ranking a week on the daily challenge
 const TX_GRP = {
   fr: { 'lk.groups': "Mes groupes d'amis", 'g.new': "Créer un groupe d'amis", 'g.newD': "Un classement entre vous, remis à zéro chaque lundi.", 'g.first': "Ton prénom", 'g.name': "Nom du groupe", 'g.nameDef': "Entre amis", 'g.go': "Créer le groupe",
-    'g.inviteH': "Envoie ce lien à tes amis", 'g.invite': "Inviter un ami", 'g.shareText': "Rejoins mon groupe « {g} » sur Chessguessr : chaque semaine, un classement entre nous.", 'g.from': "{n} t'invite", 'g.fromNobody': "Tu es invité",
+    'g.inviteH': "Envoie ce lien à tes amis", 'g.invite': "Inviter un ami", 'g.shareText': "Rejoins mon groupe « {g} » sur Chesswho : chaque semaine, un classement entre nous.", 'g.from': "{n} t'invite", 'g.fromNobody': "Tu es invité",
     'g.invD': "Groupe « {g} », {n}. Chaque jour, les mêmes positions pour tous. Chaque lundi, le classement repart à zéro.", 'g.n1': "1 joueur", 'g.n': "{n} joueurs", 'g.join': "Rejoindre le groupe", 'g.have': "J'ai déjà un compte",
     'g.rule': "On additionne les défis du jour, du lundi au dimanche.", 'g.play': "Jouer le défi du jour", 'g.last': "Vainqueur de la semaine dernière : {n}, {s} points", 'g.rank1': "Tu es en tête cette semaine", 'g.rankN': "Tu es {r}e cette semaine", 'g.rank0': "Joue le défi du jour pour entrer au classement",
     'g.today': "Aujourd'hui : {s}", 'g.notToday': "Pas encore joué aujourd'hui", 'g.manage': "Gérer le groupe", 'g.phone': "Retrouver mes groupes sur un autre appareil", 'g.live': "Jouer tous ensemble maintenant", 'g.see': "Voir le classement", 'g.cta': "Compare-toi à tes amis",
     'err.nick_taken': "Ce prénom est déjà pris dans ce groupe. Ajoute une lettre, par exemple « Paul B ».", 'err.name_short': "Il faut au moins 2 lettres.", 'err.bad_invite': "Ce lien d'invitation ne marche plus. Demande-en un nouveau à ton ami." },
   en: { 'lk.groups': "My friend groups", 'g.new': "Create a friend group", 'g.newD': "A ranking between you, starting over every Monday.", 'g.first': "Your first name", 'g.name': "Group name", 'g.nameDef': "Friends", 'g.go': "Create the group",
-    'g.inviteH': "Send this link to your friends", 'g.invite': "Invite a friend", 'g.shareText': "Join my group \"{g}\" on Chessguessr: a new ranking between us every week.", 'g.from': "{n} invites you", 'g.fromNobody': "You are invited",
+    'g.inviteH': "Send this link to your friends", 'g.invite': "Invite a friend", 'g.shareText': "Join my group \"{g}\" on Chesswho: a new ranking between us every week.", 'g.from': "{n} invites you", 'g.fromNobody': "You are invited",
     'g.invD': "Group \"{g}\", {n}. Every day, the same positions for everyone. Every Monday, the ranking starts over.", 'g.n1': "1 player", 'g.n': "{n} players", 'g.join': "Join the group", 'g.have': "I already have an account",
     'g.rule': "Daily challenges added up, Monday to Sunday.", 'g.play': "Play the daily challenge", 'g.last': "Last week's winner: {n}, {s} points", 'g.rank1': "You are in the lead this week", 'g.rankN': "You are number {r} this week", 'g.rank0': "Play the daily challenge to enter the ranking",
     'g.today': "Today: {s}", 'g.notToday': "Not played yet today", 'g.manage': "Manage the group", 'g.phone': "Find my groups on another device", 'g.live': "Play all together now", 'g.see': "See the ranking", 'g.cta': "Compare with your friends",
     'err.nick_taken': "This first name is already taken in this group. Add a letter, for example \"Paul B\".", 'err.name_short': "At least 2 letters are needed.", 'err.bad_invite': "This invite link no longer works. Ask your friend for a new one." },
   es: { 'lk.groups': "Mis grupos de amigos", 'g.new': "Crear un grupo de amigos", 'g.newD': "Una clasificación entre vosotros, desde cero cada lunes.", 'g.first': "Tu nombre", 'g.name': "Nombre del grupo", 'g.nameDef': "Entre amigos", 'g.go': "Crear el grupo",
-    'g.inviteH': "Envía este enlace a tus amigos", 'g.invite': "Invitar a un amigo", 'g.shareText': "Únete a mi grupo «{g}» en Chessguessr: cada semana, una clasificación entre nosotros.", 'g.from': "{n} te invita", 'g.fromNobody': "Tienes una invitación",
+    'g.inviteH': "Envía este enlace a tus amigos", 'g.invite': "Invitar a un amigo", 'g.shareText': "Únete a mi grupo «{g}» en Chesswho: cada semana, una clasificación entre nosotros.", 'g.from': "{n} te invita", 'g.fromNobody': "Tienes una invitación",
     'g.invD': "Grupo «{g}», {n}. Cada día, las mismas posiciones para todos. Cada lunes, la clasificación vuelve a empezar.", 'g.n1': "1 jugador", 'g.n': "{n} jugadores", 'g.join': "Unirme al grupo", 'g.have': "Ya tengo una cuenta",
     'g.rule': "Se suman los retos del día, de lunes a domingo.", 'g.play': "Jugar el reto del día", 'g.last': "Ganador de la semana pasada: {n}, {s} puntos", 'g.rank1': "Vas en cabeza esta semana", 'g.rankN': "Vas en el puesto {r} esta semana", 'g.rank0': "Juega el reto del día para entrar en la clasificación",
     'g.today': "Hoy: {s}", 'g.notToday': "Aún no ha jugado hoy", 'g.manage': "Gestionar el grupo", 'g.phone': "Recuperar mis grupos en otro dispositivo", 'g.live': "Jugar todos juntos ahora", 'g.see': "Ver la clasificación", 'g.cta': "Compárate con tus amigos",
     'err.nick_taken': "Ese nombre ya está en uso en este grupo. Añade una letra, por ejemplo «Paul B».", 'err.name_short': "Se necesitan al menos 2 letras.", 'err.bad_invite': "Este enlace de invitación ya no funciona. Pide uno nuevo a tu amigo." },
   de: { 'lk.groups': "Meine Freundesgruppen", 'g.new': "Freundesgruppe erstellen", 'g.newD': "Eine Rangliste unter euch, jeden Montag wieder bei null.", 'g.first': "Dein Vorname", 'g.name': "Name der Gruppe", 'g.nameDef': "Unter Freunden", 'g.go': "Gruppe erstellen",
-    'g.inviteH': "Schick diesen Link deinen Freunden", 'g.invite': "Freund einladen", 'g.shareText': "Komm in meine Gruppe „{g}“ auf Chessguessr: jede Woche eine Rangliste unter uns.", 'g.from': "{n} lädt dich ein", 'g.fromNobody': "Du bist eingeladen",
+    'g.inviteH': "Schick diesen Link deinen Freunden", 'g.invite': "Freund einladen", 'g.shareText': "Komm in meine Gruppe „{g}“ auf Chesswho: jede Woche eine Rangliste unter uns.", 'g.from': "{n} lädt dich ein", 'g.fromNobody': "Du bist eingeladen",
     'g.invD': "Gruppe „{g}“, {n}. Jeden Tag dieselben Stellungen für alle. Jeden Montag beginnt die Rangliste von vorn.", 'g.n1': "1 Spieler", 'g.n': "{n} Spieler", 'g.join': "Der Gruppe beitreten", 'g.have': "Ich habe schon ein Konto",
     'g.rule': "Die Tagesrätsel zählen zusammen, von Montag bis Sonntag.", 'g.play': "Tagesrätsel spielen", 'g.last': "Sieger der letzten Woche: {n}, {s} Punkte", 'g.rank1': "Du führst diese Woche", 'g.rankN': "Du bist diese Woche auf Platz {r}", 'g.rank0': "Spiel das Tagesrätsel, um in die Rangliste zu kommen",
     'g.today': "Heute: {s}", 'g.notToday': "Heute noch nicht gespielt", 'g.manage': "Gruppe verwalten", 'g.phone': "Meine Gruppen auf einem anderen Gerät", 'g.live': "Jetzt alle zusammen spielen", 'g.see': "Rangliste ansehen", 'g.cta': "Vergleich dich mit deinen Freunden",
     'err.nick_taken': "Diesen Vornamen gibt es in der Gruppe schon. Füge einen Buchstaben hinzu, zum Beispiel „Paul B“.", 'err.name_short': "Mindestens 2 Buchstaben.", 'err.bad_invite': "Dieser Einladungslink funktioniert nicht mehr. Bitte deinen Freund um einen neuen." },
   it: { 'lk.groups': "I miei gruppi di amici", 'g.new': "Crea un gruppo di amici", 'g.newD': "Una classifica tra voi, da zero ogni lunedì.", 'g.first': "Il tuo nome", 'g.name': "Nome del gruppo", 'g.nameDef': "Tra amici", 'g.go': "Crea il gruppo",
-    'g.inviteH': "Manda questo link ai tuoi amici", 'g.invite': "Invita un amico", 'g.shareText': "Entra nel mio gruppo «{g}» su Chessguessr: ogni settimana una classifica tra noi.", 'g.from': "{n} ti invita", 'g.fromNobody': "Hai un invito",
+    'g.inviteH': "Manda questo link ai tuoi amici", 'g.invite': "Invita un amico", 'g.shareText': "Entra nel mio gruppo «{g}» su Chesswho: ogni settimana una classifica tra noi.", 'g.from': "{n} ti invita", 'g.fromNobody': "Hai un invito",
     'g.invD': "Gruppo «{g}», {n}. Ogni giorno le stesse posizioni per tutti. Ogni lunedì la classifica riparte da zero.", 'g.n1': "1 giocatore", 'g.n': "{n} giocatori", 'g.join': "Entra nel gruppo", 'g.have': "Ho già un account",
     'g.rule': "Si sommano le sfide del giorno, da lunedì a domenica.", 'g.play': "Gioca la sfida del giorno", 'g.last': "Vincitore della settimana scorsa: {n}, {s} punti", 'g.rank1': "Sei in testa questa settimana", 'g.rankN': "Sei al posto {r} questa settimana", 'g.rank0': "Gioca la sfida del giorno per entrare in classifica",
     'g.today': "Oggi: {s}", 'g.notToday': "Oggi non ha ancora giocato", 'g.manage': "Gestisci il gruppo", 'g.phone': "Ritrovare i miei gruppi su un altro dispositivo", 'g.live': "Giocare tutti insieme adesso", 'g.see': "Vedi la classifica", 'g.cta': "Confrontati con i tuoi amici",
     'err.nick_taken': "Questo nome è già preso nel gruppo. Aggiungi una lettera, per esempio «Paul B».", 'err.name_short': "Servono almeno 2 lettere.", 'err.bad_invite': "Questo link di invito non funziona più. Chiedine uno nuovo al tuo amico." },
   pt: { 'lk.groups': "Meus grupos de amigos", 'g.new': "Criar um grupo de amigos", 'g.newD': "Uma classificação entre vocês, do zero toda segunda-feira.", 'g.first': "Seu nome", 'g.name': "Nome do grupo", 'g.nameDef': "Entre amigos", 'g.go': "Criar o grupo",
-    'g.inviteH': "Envie este link aos seus amigos", 'g.invite': "Convidar um amigo", 'g.shareText': "Entre no meu grupo \"{g}\" no Chessguessr: toda semana, uma classificação entre nós.", 'g.from': "{n} convida você", 'g.fromNobody': "Você foi convidado",
+    'g.inviteH': "Envie este link aos seus amigos", 'g.invite': "Convidar um amigo", 'g.shareText': "Entre no meu grupo \"{g}\" no Chesswho: toda semana, uma classificação entre nós.", 'g.from': "{n} convida você", 'g.fromNobody': "Você foi convidado",
     'g.invD': "Grupo \"{g}\", {n}. Todo dia, as mesmas posições para todos. Toda segunda-feira, a classificação recomeça do zero.", 'g.n1': "1 jogador", 'g.n': "{n} jogadores", 'g.join': "Entrar no grupo", 'g.have': "Já tenho uma conta",
     'g.rule': "Somamos os desafios do dia, de segunda a domingo.", 'g.play': "Jogar o desafio do dia", 'g.last': "Vencedor da semana passada: {n}, {s} pontos", 'g.rank1': "Você está na frente esta semana", 'g.rankN': "Você está em {r}º lugar esta semana", 'g.rank0': "Jogue o desafio do dia para entrar na classificação",
     'g.today': "Hoje: {s}", 'g.notToday': "Ainda não jogou hoje", 'g.manage': "Gerenciar o grupo", 'g.phone': "Encontrar meus grupos em outro aparelho", 'g.live': "Jogar todos juntos agora", 'g.see': "Ver a classificação", 'g.cta': "Compare-se com seus amigos",
     'err.nick_taken': "Esse nome já está em uso neste grupo. Acrescente uma letra, por exemplo \"Paul B\".", 'err.name_short': "São necessárias pelo menos 2 letras.", 'err.bad_invite': "Este link de convite não funciona mais. Peça um novo ao seu amigo." },
   ru: { 'lk.groups': "Мои группы друзей", 'g.new': "Создать группу друзей", 'g.newD': "Таблица между вами, каждый понедельник с нуля.", 'g.first': "Твоё имя", 'g.name': "Название группы", 'g.nameDef': "Друзья", 'g.go': "Создать группу",
-    'g.inviteH': "Отправь эту ссылку друзьям", 'g.invite': "Пригласить друга", 'g.shareText': "Вступай в мою группу «{g}» на Chessguessr: каждую неделю таблица между нами.", 'g.from': "Тебя приглашает {n}", 'g.fromNobody': "Тебя приглашают",
+    'g.inviteH': "Отправь эту ссылку друзьям", 'g.invite': "Пригласить друга", 'g.shareText': "Вступай в мою группу «{g}» на Chesswho: каждую неделю таблица между нами.", 'g.from': "Тебя приглашает {n}", 'g.fromNobody': "Тебя приглашают",
     'g.invD': "Группа «{g}», {n}. Каждый день одни и те же позиции для всех. Каждый понедельник таблица начинается с нуля.", 'g.n1': "игроков: 1", 'g.n': "игроков: {n}", 'g.join': "Вступить в группу", 'g.have': "У меня уже есть аккаунт",
     'g.rule': "Складываются задания дня, с понедельника по воскресенье.", 'g.play': "Сыграть задание дня", 'g.last': "Победитель прошлой недели: {n}, очков: {s}", 'g.rank1': "На этой неделе ты впереди", 'g.rankN': "На этой неделе ты на {r}-м месте", 'g.rank0': "Сыграй задание дня, чтобы попасть в таблицу",
     'g.today': "Сегодня: {s}", 'g.notToday': "Сегодня ещё не играл(а)", 'g.manage': "Управление группой", 'g.phone': "Найти мои группы на другом устройстве", 'g.live': "Сыграть всем вместе сейчас", 'g.see': "Посмотреть таблицу", 'g.cta': "Сравни себя с друзьями",
@@ -8911,7 +8929,7 @@ async function onlineClick(e) {
   if (b.dataset.have) { ls.set('pendingInvite', UI.invite); UI.tab = 'account'; return renderOnline(); }
   if (b.dataset.gshare) {
     const url = b.dataset.gshare;
-    if (navigator.share) { navigator.share({ title: 'Chessguessr', text: t('g.shareText', { g: b.dataset.gname }), url }).catch(() => {}); return; }
+    if (navigator.share) { navigator.share({ title: 'Chesswho', text: t('g.shareText', { g: b.dataset.gname }), url }).catch(() => {}); return; }
     return copyText(url, b);
   }
   if (b.dataset.gkick) {
@@ -9184,7 +9202,7 @@ function lobbyClick(e) {
   if (b.dataset.lbname) { UI.lbName = true; renderLobby(); const i = $('.lb-rename input'); if (i) i.focus(); return; }
   if (b.dataset.share) {   // the phone's own share sheet (SMS, WhatsApp, e-mail), or a copy where there is none
     const url = b.dataset.share, text = t('lb.shareText', { c: L.st ? L.st.code : '' });
-    if (navigator.share) { navigator.share({ title: 'Chessguessr', text, url }).catch(() => {}); return; }
+    if (navigator.share) { navigator.share({ title: 'Chesswho', text, url }).catch(() => {}); return; }
     return copyText(url, b);
   }
   if (b.dataset.leave) { leaveRoom(false); const c = CGx(); return c && c.show ? c.show('home') : openOnline('play'); }
