@@ -3,7 +3,7 @@ export default {
   voyage: {
     watch: 'Ver la partida', skip: 'Saltar', show: 'No lo sé', next: 'Continuar', close: 'Salir del Viaje', back: 'Etapa anterior', wrong: 'No, {p} jugó otra cosa. Inténtalo de nuevo.',
     good: 'Bien jugado.', shown: 'Esta es la jugada.', tap: 'Toca una pieza y luego su casilla.', endT: 'Te toca adivinar',
-    endP: 'Acabas de recorrer 550 años de ajedrez. En Chesswho, los jugadores y el año están ocultos: encuéntralos.', endGo: 'Jugar ahora', endHome: 'Volver al inicio',
+    endP: 'Acabas de recorrer 550 años de ajedrez. En Chesstoric, los jugadores y el año están ocultos: encuéntralos.', endGo: 'Jugar ahora', endHome: 'Volver al inicio',
     wrong2: 'Mira la casilla amarilla: es la pieza que se mueve.', board: 'Tablero', name: 'El Viaje',
   },
   duel: {

@@ -3,7 +3,7 @@ export default {
   voyage: {
     watch: 'Partie ansehen', skip: 'Überspringen', show: 'Ich weiß es nicht', next: 'Weiter', close: 'Die Reise verlassen', back: 'Vorherige Station',
     wrong: 'Nein, {p} hat etwas anderes gespielt. Versuch es noch einmal.', good: 'Gut gespielt.', shown: 'Das ist der Zug.', tap: 'Tippe auf eine Figur, dann auf ihr Feld.',
-    endT: 'Jetzt rätst du', endP: 'Du hast gerade 550 Jahre Schach durchquert. In Chesswho sind Spieler und Jahr verborgen: Finde sie.', endGo: 'Jetzt spielen',
+    endT: 'Jetzt rätst du', endP: 'Du hast gerade 550 Jahre Schach durchquert. In Chesstoric sind Spieler und Jahr verborgen: Finde sie.', endGo: 'Jetzt spielen',
     endHome: 'Zurück zur Startseite', wrong2: 'Achte auf das gelbe Feld: Diese Figur zieht.', board: 'Schachbrett', name: 'Die Reise',
   },
   duel: {

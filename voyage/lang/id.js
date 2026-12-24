@@ -3,7 +3,7 @@ export default {
   voyage: {
     watch: 'Tonton partainya', skip: 'Lewati', show: 'Aku tidak tahu', next: 'Lanjut', close: 'Keluar dari Perjalanan', back: 'Perhentian sebelumnya',
     wrong: 'Bukan, {p} memainkan langkah lain. Coba lagi.', good: 'Bagus.', shown: 'Ini langkahnya.', tap: 'Ketuk sebuah buah catur, lalu petaknya.', endT: 'Giliranmu menebak',
-    endP: 'Kamu baru saja melintasi 550 tahun catur. Di Chesswho, pemain dan tahunnya disembunyikan: temukan mereka.', endGo: 'Main sekarang', endHome: 'Kembali ke beranda',
+    endP: 'Kamu baru saja melintasi 550 tahun catur. Di Chesstoric, pemain dan tahunnya disembunyikan: temukan mereka.', endGo: 'Main sekarang', endHome: 'Kembali ke beranda',
     wrong2: 'Lihat petak kuning: buah itulah yang melangkah.', board: 'Papan catur', name: 'Perjalanan',
   },
   duel: {

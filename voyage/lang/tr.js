@@ -3,7 +3,7 @@ export default {
   voyage: {
     watch: 'Partiyi izle', skip: 'Geç', show: 'Bilmiyorum', next: 'Devam et', close: 'Yolculuktan çık', back: 'Önceki durak', wrong: 'Hayır, {p} başka bir hamle oynadı. Tekrar dene.',
     good: 'İyi oynadın.', shown: 'İşte hamle.', tap: 'Bir taşa, sonra gideceği kareye dokun.', endT: 'Tahmin sırası sende',
-    endP: '550 yıllık satrancı baştan sona geçtin. Chesswho\'da oyuncular ve yıl gizlidir: onları bul.', endGo: 'Hemen oyna', endHome: 'Ana sayfaya dön',
+    endP: '550 yıllık satrancı baştan sona geçtin. Chesstoric\'da oyuncular ve yıl gizlidir: onları bul.', endGo: 'Hemen oyna', endHome: 'Ana sayfaya dön',
     wrong2: 'Sarı kareye bak: oynayacak taş o.', board: 'Satranç tahtası', name: 'Yolculuk',
   },
   duel: {

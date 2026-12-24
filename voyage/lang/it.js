@@ -3,7 +3,7 @@ export default {
   voyage: {
     watch: 'Guarda la partita', skip: 'Salta', show: 'Non lo so', next: 'Continua', close: 'Lascia il Viaggio', back: 'Tappa precedente', wrong: 'No, {p} ha giocato altro. Riprova.',
     good: 'Ben giocato.', shown: 'Ecco la mossa.', tap: 'Tocca un pezzo, poi la sua casella.', endT: 'Ora tocca a te indovinare',
-    endP: 'Hai appena attraversato 550 anni di scacchi. In Chesswho i giocatori e l\'anno sono nascosti: trovali.', endGo: 'Gioca ora', endHome: 'Torna alla home',
+    endP: 'Hai appena attraversato 550 anni di scacchi. In Chesstoric i giocatori e l\'anno sono nascosti: trovali.', endGo: 'Gioca ora', endHome: 'Torna alla home',
     wrong2: 'Guarda la casella gialla: è quel pezzo che si muove.', board: 'Scacchiera', name: 'Il Viaggio',
   },
   duel: {
