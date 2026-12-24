@@ -2921,7 +2921,8 @@ body:has(#home[hidden]) .to-read { display: none; }
 .pairs .choice span { display: flex; align-items: center; gap: 9px; min-width: 0; }
 .pairs .choice i { flex: none; width: 12px; height: 12px; border: 2px solid var(--ink); background: #fff; } .pairs .choice i.b { background: var(--ink); }
 .pairs .choice.on i { border-color: #fff; }
-.pairs .choice:active { transform: scale(.98); }
+.pairs .choice.struck { color: #767676; border-color: #b2b2b2; opacity: 1; cursor: default; } .pairs .choice.struck span { text-decoration: line-through; text-decoration-thickness: 2px; } .pairs .choice.struck i { opacity: .4; }
+.pairs .choice:not(:disabled):active { transform: scale(.98); }
 #reveal-sheet > .ff-note { margin: 10px 0 0; padding: 0; } .ff-note b { font: 900 20px/1 var(--f-title); margin-right: 4px; }
 .res-up { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 14px 0 0; padding: 12px 14px; border: 3px solid var(--ink); } .res-up p { margin: 0; font-size: 17px; } .res-up .btn { flex: none; }
 @media (max-width: 820px) {
@@ -4364,7 +4365,7 @@ I18N.hi = {
   'meta.title': 'Chesswho: पहचानिए, शतरंज की यह बाज़ी किसने खेली',
   'meta.desc': 'शतरंज की एक असली बाज़ी की पोज़ीशन: कौन खेल रहा था, और किस साल? 5,000 मशहूर बाज़ियों के साथ मुफ़्त खेलिए, हर दिन एक नई चुनौती।',
   'read.about': 'Chesswho शतरंज के इतिहास का एक मुफ़्त खेल है: एक पोज़ीशन, दो खिलाड़ी और एक साल पहचानना है।', 'read.games': 'मशहूर बाज़ियाँ', 'read.champs': 'विश्व चैंपियन',
-  'ez.wch': 'विश्व चैंपियनशिप', 'ez.pairs': 'यह बाज़ी किसने खेली?', 'ez.tour': 'कौन खेल रहा था? सही जोड़ी दबाएँ। ऊपर लिखी जगह आपकी मदद कर सकती है।', 'ez.learn': 'याद रखें',
+  'ez.again': 'चूक गए! दूसरा मौका, आधे अंकों के लिए।', 'ez.second': 'दूसरी कोशिश में सही', 'ez.go2': 'दूसरा जवाब पक्का करें', 'ez.wch': 'विश्व चैंपियनशिप', 'ez.pairs': 'यह बाज़ी किसने खेली?', 'ez.tour': 'कौन खेल रहा था? सही जोड़ी दबाएँ। ऊपर लिखी जगह आपकी मदद कर सकती है।', 'ez.learn': 'याद रखें',
   'ez.before': '{p} आगे चलकर {y} में विश्व चैंपियन बने।', 'ez.that': '{p} इसी साल विश्व चैंपियन बने।', 'ez.after': '{p} {y} में विश्व चैंपियन बन चुके थे।',
   'ez.chal': '{p} ने {y} में विश्व ख़िताब के लिए मुक़ाबला किया।', 'ez.run': 'लगातार {n} सही जोड़ियाँ', 'ez.goal': '{n} अंक और, फिर अगला ख़िताब: {v}',
   'ez.up': 'आप सामान्य स्तर के लिए तैयार हैं: वहाँ नाम आप ख़ुद लिखते हैं।', 'ez.upGo': 'सामान्य स्तर आज़माएँ', 'ez.note': 'सबसे मशहूर बाज़ियाँ, चुनने के लिए खिलाड़ियों की चार जोड़ियाँ।',
@@ -4702,7 +4703,7 @@ I18N.id = {
   'meta.title': 'Chesswho: tebak siapa yang memainkan partai catur ini',
   'meta.desc': 'Satu posisi dari partai catur sungguhan: siapa yang bermain, dan di tahun berapa? Main gratis dengan 5.000 partai terkenal dan tantangan baru setiap hari.',
   'read.about': 'Chesswho adalah permainan gratis tentang sejarah catur: satu posisi, dua pemain, dan satu tahun untuk ditemukan.', 'read.games': 'Partai terkenal',
-  'read.champs': 'Juara dunia', 'ez.wch': 'Kejuaraan Dunia', 'ez.pairs': 'Siapa yang memainkan partai ini?',
+  'read.champs': 'Juara dunia', 'ez.again': 'Meleset! Kesempatan kedua, setengah poin.', 'ez.second': 'Benar di percobaan ke-2', 'ez.go2': 'Konfirmasi pilihan ke-2', 'ez.wch': 'Kejuaraan Dunia', 'ez.pairs': 'Siapa yang memainkan partai ini?',
   'ez.tour': 'Siapa yang bermain? Ketuk pasangan yang benar. Tempat yang tertulis di atas bisa membantumu.', 'ez.learn': 'Untuk diingat',
   'ez.before': '{p} kelak menjadi juara dunia pada {y}.', 'ez.that': '{p} menjadi juara dunia tahun itu.', 'ez.after': '{p} sudah menjadi juara dunia pada {y}.',
   'ez.chal': '{p} memperebutkan gelar dunia pada {y}.', 'ez.run': '{n} pasangan benar beruntun', 'ez.goal': '{n} poin lagi dan kamu naik ke gelar berikutnya: {v}',
@@ -5262,7 +5263,7 @@ I18N.nl = {
   'meta.title': 'Chesswho: raad wie deze schaakpartij speelde',
   'meta.desc': 'Een stelling uit een echte schaakpartij: wie speelde er, en in welk jaar? Speel gratis met 5.000 beroemde partijen en elke dag een nieuwe uitdaging.',
   'read.about': 'Chesswho is een gratis spel over de geschiedenis van het schaken: één stelling, twee spelers en een jaar om te vinden.', 'read.games': 'Beroemde partijen',
-  'read.champs': 'Wereldkampioenen', 'ez.wch': 'Wereldkampioenschap', 'ez.pairs': 'Wie speelde deze partij?',
+  'read.champs': 'Wereldkampioenen', 'ez.again': 'Mis! Tweede kans, voor de helft van de punten.', 'ez.second': 'Goed bij de 2e poging', 'ez.go2': 'Mijn 2e keuze bevestigen', 'ez.wch': 'Wereldkampioenschap', 'ez.pairs': 'Wie speelde deze partij?',
   'ez.tour': 'Wie speelde er? Tik op het juiste paar. De plaats erboven kan je helpen.', 'ez.learn': 'Om te onthouden', 'ez.before': '{p} zou in {y} wereldkampioen worden.',
   'ez.that': '{p} werd dat jaar wereldkampioen.', 'ez.after': '{p} was in {y} wereldkampioen geworden.', 'ez.chal': '{p} speelde in {y} om de wereldtitel.',
   'ez.run': '{n} goede paren op rij', 'ez.goal': 'Nog {n} punten tot de volgende titel: {v}', 'ez.up': 'Je bent klaar voor Normaal: daar schrijf je de namen zelf.',
@@ -5606,7 +5607,7 @@ I18N.pl = {
   'meta.title': 'Chesswho: zgadnij, kto grał tę partię szachów',
   'meta.desc': 'Pozycja z prawdziwej partii szachów: kto grał i w którym roku? Graj za darmo: 5000 słynnych partii i nowe wyzwanie każdego dnia.',
   'read.about': 'Chesswho to darmowa gra o historii szachów: jedna pozycja, dwoje graczy i rok do odgadnięcia.', 'read.games': 'Słynne partie', 'read.champs': 'Mistrzowie świata',
-  'ez.wch': 'Mistrzostwa świata', 'ez.pairs': 'Kto grał tę partię?', 'ez.tour': 'Kto grał? Dotknij właściwej pary. Miejsce podane powyżej może ci pomóc.', 'ez.learn': 'Warto zapamiętać',
+  'ez.again': 'Pudło! Druga szansa, za połowę punktów.', 'ez.second': 'Trafione za 2. razem', 'ez.go2': 'Zatwierdź 2. wybór', 'ez.wch': 'Mistrzostwa świata', 'ez.pairs': 'Kto grał tę partię?', 'ez.tour': 'Kto grał? Dotknij właściwej pary. Miejsce podane powyżej może ci pomóc.', 'ez.learn': 'Warto zapamiętać',
   'ez.before': '{p}: tytuł mistrza świata dopiero w {y}.', 'ez.that': '{p}: tytuł mistrza świata właśnie w tym roku.', 'ez.after': '{p}: mistrzostwo świata od {y}.',
   'ez.chal': '{p}: mecz o mistrzostwo świata w {y}.', 'ez.run': 'Dobre pary z rzędu: {n}', 'ez.goal': 'Jeszcze {n} pkt do następnego tytułu: {v}',
   'ez.up': 'Czas na poziom Normalny: tam nazwiska wpisujesz samodzielnie.', 'ez.upGo': 'Spróbuj Normalnego', 'ez.note': 'Najsłynniejsze partie i cztery pary graczy do wyboru.',
@@ -6396,7 +6397,7 @@ I18N.tr = {
   'meta.title': 'Chesswho: bu satranç partisini kim oynadı?',
   'meta.desc': 'Gerçek bir satranç partisinden bir konum: kim oynuyordu, hangi yılda? 5.000 ünlü parti ve her gün yeni bir yarışla ücretsiz oyna.',
   'read.about': 'Chesswho, satranç tarihi üzerine ücretsiz bir oyundur: bir konum, bulman gereken iki oyuncu ve bir yıl.', 'read.games': 'Ünlü partiler',
-  'read.champs': 'Dünya şampiyonları', 'ez.wch': 'Dünya Şampiyonası', 'ez.pairs': 'Bu partiyi kim oynadı?',
+  'read.champs': 'Dünya şampiyonları', 'ez.again': 'Iskaladın! İkinci şans, puanların yarısı için.', 'ez.second': '2. denemede bulundu', 'ez.go2': '2. seçimimi onayla', 'ez.wch': 'Dünya Şampiyonası', 'ez.pairs': 'Bu partiyi kim oynadı?',
   'ez.tour': 'Kim oynuyordu? Doğru çifte dokun. Üstte yazan yer sana yardım edebilir.', 'ez.learn': 'Aklında kalsın', 'ez.before': '{p} dünya şampiyonu olacaktı: {y}.',
   'ez.that': '{p} o yıl dünya şampiyonu oldu.', 'ez.after': '{p} daha önce dünya şampiyonu olmuştu: {y}.', 'ez.chal': '{p} dünya şampiyonluğu için oynadı: {y}.',
   'ez.run': 'Üst üste {n} doğru çift', 'ez.goal': '{n} puan daha al ve sonraki unvana geç: {v}', 'ez.up': 'Normal seviyeye hazırsın: orada isimleri kendin yazarsın.',
@@ -6852,6 +6853,7 @@ R.scoreRound = function (players, g, guess, o) {
   let white = side(guess.w, g.w, g.b), black = side(guess.b, g.b, g.w);
   // one name scores once: the same player typed for White and Black only keeps his best side (2026-11-20 test)
   if (guess.w != null && guess.w === guess.b) { if (white >= black) black = 0; else white = 0; }
+  if (guess.second) { white /= 2; black /= 2; }   // second chance in Facile
   const year0 = yearPts(d), closeness = year0 / PTS_YEAR;
   const year = g.askPlace ? year0 : Math.round(year0 * NOPLACE_YEAR / PTS_YEAR);
   const hintList = [...new Set(guess.hints || [])];
@@ -6881,7 +6883,7 @@ R.scoreRound = function (players, g, guess, o) {
   const left = o.timed ? Math.max(0, Math.min(o.sec, guess.left || 0)) : 0;
   const bonusSpeed = o.timed && raw >= 1000 ? Math.round(SPEED_BONUS * left / o.sec) : 0;
   return { d, y, year, closeness, white, black, hints, nHints: hintList.length, opening, move, result, place, dist, event, bet, betPts, raw, base: raw, core, perfect,
-    bonusSpeed, left, multPts, capPts, total: round + move + bonusSpeed, found: white >= PTS_SWAP || black >= PTS_SWAP };
+    bonusSpeed, left, multPts, capPts, total: round + move + bonusSpeed, found: white >= PTS_SWAP || black >= PTS_SWAP, second: !!guess.second };
 };
 
 /* ---------- Chesswho rating ---------- */
@@ -7178,7 +7180,7 @@ R.round = async function (data, st, now = Date.now(), live = null) {
   }
   const g = await full(data, st.ids[r]), rd = st.rounds[r];
   if (st.pairs && !rd.pairs) rd.pairs = pairsFor(R.context(data, { country: st.country, ncountry: st.ncountry }), st.mode, st.ids[r], r);
-  return { ...publicRound(data, st, g, r), pairs: rd.pairs || null, clue: rd.pairs ? R.clue(g) : null, bot: st.bot ? { k: st.bot.k, hp: st.bot.hp, at: st.rounds[r].at, mult: R.botMult(r) } : null, rounds: st.endless ? null : st.ids.length, lives: st.lives, shield: st.shield,
+  return { ...publicRound(data, st, g, r), pairs: rd.pairs || null, miss: rd.miss || null, clue: rd.pairs ? R.clue(g) : null, bot: st.bot ? { k: st.bot.k, hp: st.bot.hp, at: st.rounds[r].at, mult: R.botMult(r) } : null, rounds: st.endless ? null : st.ids.length, lives: st.lives, shield: st.shield,
     left: st.opts.timed ? Math.max(0, ((st.rounds[r].end || st.rounds[r].t0 + st.opts.sec * 1000) - now) / 1000) : null };
 };
 function openRound(st, r) {
@@ -7216,6 +7218,13 @@ R.guess = async function (data, st, r, q, now = Date.now()) {
     mv: typeof q.mv === 'string' && /^[a-h][1-8][a-h][1-8][qrbn]?$/.test(q.mv) ? q.mv : null, fwd: rd.fwd, hints: rd.hints, bet: q.bet,
     left: Math.max(0, (end - now) / 1000) };
   if (rd.pairs && !rd.pairs.some(p => p[0] === guess.w && p[1] === guess.b)) guess.w = guess.b = null;   // only one of the four pairs
+  // second chance (2026-12-24): a first pair with neither of the two players is crossed out, and the next answer counts half for the names.
+  // Not in the endless modes (a miss costs a life) nor online (everybody answers once).
+  if (rd.pairs && !rd.miss && !st.endless && !st.live && !(o.timed && now > end - 1000) && guess.w != null && ![guess.w, guess.b].some(p => p === g.w || p === g.b)) {
+    rd.miss = [guess.w, guess.b];
+    return { again: true, miss: rd.miss };
+  }
+  if (rd.miss) guess.second = true;
   const sc = R.scoreRound(data.players, g, guess, o);
   sc.late = late;
   const m = MODES[st.mode] || MODES.classic, strict = !!m.strict && st.endless;
@@ -8476,6 +8485,7 @@ async function validate() {
   let res;
   try { res = await API.act('guess', { r: pub.r, guess: { w: guess.w, b: guess.b, y: guess.y, res: guess.res, ll: guess.ll, mv: guess.mv, bet: guess.bet } }); }
   catch (e) { apiFail(e); S.phase = 'guess'; return; }
+  if (res.again) { secondChance(res.miss); return; }
   S.phase = 'reveal';
   const sc = res.sc, g = Object.assign(pub, res.g);
   const endless = roundsCount() === Infinity, strict = MODES[S.mode].strict, ok = sc.ok;
@@ -8506,7 +8516,7 @@ async function validate() {
     const meta = [country, p.by ? esc(t('pc.age', { a: g.y - p.by })) : esc(t('titled')), rating ? `Elo ${rating}` : ''].filter(Boolean).join(' · ');
     const champ = p.wc ? `<span class="chip gold">${t(p.f ? 'champion.f' : 'champion.m')}</span>` : '';
     const nw = pid == null ? '' : nearWhy(pid, right);
-    const you = pid == null ? esc(t('rv.openingSkip')) : pts === PTS_PLAYER ? '✓ ' + esc(t('rv.openingOk')) : pts === PTS_SWAP ? esc(t('rv.half', { p: P(pid) }))
+    const you = pid == null ? esc(t('rv.openingSkip')) : pts === PTS_PLAYER ? '✓ ' + esc(t('rv.openingOk')) : sc.second && pts ? '✓ ' + esc(t('ez.second')) : pts === PTS_SWAP ? esc(t('rv.half', { p: P(pid) }))
       : esc(t('rv.openingNo', { o: P(pid) })) + (pts ? `<small>${esc(t(nw === 'r' ? 'rv.whyR' : 'rv.whyG'))}</small>` : '');
     const cls = pts === PTS_PLAYER ? 'pos' : pts ? 'part' : 'zero';
     return `<div class="ff-side"><span class="who"><img src="art/${color === 'w' ? 'white' : 'black'}.webp" alt=""></span><span class="ff-col"><i class="${color}"></i>${label}</span><strong>${esc(P(right))}</strong>
@@ -10209,19 +10219,19 @@ function setupWeek() {
    Facile and the daily: the players are one tap among four pairs (R.pairsFor), with the town above as a clue.
    After each answer: one thing to remember. End of a game: the next title within reach, and the way up to Normal. */
 const EZ_TX = {
-  fr: { 'ez.wch': 'Championnat du monde', 'ez.pairs': 'Qui jouait cette partie ?', 'ez.tour': 'Qui jouait ? Touche la bonne paire. Le lieu écrit au-dessus peut t\'aider.', 'ez.learn': 'À retenir', 'ez.before': '{p} deviendra champion du monde en {y}.', 'ez.that': '{p} est devenu champion du monde cette année-là.', 'ez.after': '{p} était champion du monde en {y}.', 'ez.chal': '{p} a disputé le championnat du monde en {y}.',
+  fr: { 'ez.again': 'Raté ! Deuxième chance, pour la moitié des points.', 'ez.second': 'Trouvé au 2e essai', 'ez.go2': 'Valider mon 2e choix', 'ez.wch': 'Championnat du monde', 'ez.pairs': 'Qui jouait cette partie ?', 'ez.tour': 'Qui jouait ? Touche la bonne paire. Le lieu écrit au-dessus peut t\'aider.', 'ez.learn': 'À retenir', 'ez.before': '{p} deviendra champion du monde en {y}.', 'ez.that': '{p} est devenu champion du monde cette année-là.', 'ez.after': '{p} était champion du monde en {y}.', 'ez.chal': '{p} a disputé le championnat du monde en {y}.',
     'ez.run': '{n} bonnes paires d\'affilée', 'ez.goal': 'Encore {n} points et tu passes au titre suivant : {v}', 'ez.up': 'Tu es prêt pour le niveau Normal : c\'est toi qui écris les noms.', 'ez.upGo': 'Essayer en Normal', 'ez.note': 'Les parties les plus célèbres, et quatre paires de joueurs au choix.' },
-  en: { 'ez.wch': 'World Championship', 'ez.pairs': 'Who played this game?', 'ez.tour': 'Who was playing? Tap the right pair. The place written above can help you.', 'ez.learn': 'Remember', 'ez.before': '{p} would become world champion in {y}.', 'ez.that': '{p} became world champion that year.', 'ez.after': '{p} had become world champion in {y}.', 'ez.chal': '{p} played for the world title in {y}.',
+  en: { 'ez.again': 'Missed! Second chance, for half the points.', 'ez.second': 'Found on the 2nd try', 'ez.go2': 'Confirm my 2nd choice', 'ez.wch': 'World Championship', 'ez.pairs': 'Who played this game?', 'ez.tour': 'Who was playing? Tap the right pair. The place written above can help you.', 'ez.learn': 'Remember', 'ez.before': '{p} would become world champion in {y}.', 'ez.that': '{p} became world champion that year.', 'ez.after': '{p} had become world champion in {y}.', 'ez.chal': '{p} played for the world title in {y}.',
     'ez.run': '{n} right pairs in a row', 'ez.goal': '{n} more points and you reach the next title: {v}', 'ez.up': 'You are ready for Normal: there, you write the names yourself.', 'ez.upGo': 'Try Normal', 'ez.note': 'The most famous games, with four pairs of players to choose from.' },
-  es: { 'ez.wch': 'Campeonato del mundo', 'ez.pairs': '¿Quién jugó esta partida?', 'ez.tour': '¿Quién jugaba? Toca la pareja correcta. El lugar escrito arriba puede ayudarte.', 'ez.learn': 'Para recordar', 'ez.before': '{p} será campeón del mundo en {y}.', 'ez.that': '{p} se convirtió en campeón del mundo ese año.', 'ez.after': '{p} fue campeón del mundo en {y}.', 'ez.chal': '{p} disputó el campeonato del mundo en {y}.',
+  es: { 'ez.again': '¡Fallaste! Segunda oportunidad, por la mitad de los puntos.', 'ez.second': 'Acertado al 2.º intento', 'ez.go2': 'Confirmar mi 2.ª opción', 'ez.wch': 'Campeonato del mundo', 'ez.pairs': '¿Quién jugó esta partida?', 'ez.tour': '¿Quién jugaba? Toca la pareja correcta. El lugar escrito arriba puede ayudarte.', 'ez.learn': 'Para recordar', 'ez.before': '{p} será campeón del mundo en {y}.', 'ez.that': '{p} se convirtió en campeón del mundo ese año.', 'ez.after': '{p} fue campeón del mundo en {y}.', 'ez.chal': '{p} disputó el campeonato del mundo en {y}.',
     'ez.run': '{n} parejas correctas seguidas', 'ez.goal': 'Con {n} puntos más llegas al siguiente título: {v}', 'ez.up': 'Ya puedes pasar al nivel Normal: allí escribes tú los nombres.', 'ez.upGo': 'Probar en Normal', 'ez.note': 'Las partidas más famosas, con cuatro parejas de jugadores para elegir.' },
-  de: { 'ez.wch': 'Weltmeisterschaft', 'ez.pairs': 'Wer spielte diese Partie?', 'ez.tour': 'Wer spielte hier? Tippe auf das richtige Paar. Der Ort darüber kann dir helfen.', 'ez.learn': 'Gut zu wissen', 'ez.before': '{p} wird {y} Weltmeister.', 'ez.that': '{p} wurde in diesem Jahr Weltmeister.', 'ez.after': '{p} war {y} Weltmeister geworden.', 'ez.chal': '{p} spielte {y} um die Weltmeisterschaft.',
+  de: { 'ez.again': 'Daneben! Zweite Chance, für die Hälfte der Punkte.', 'ez.second': 'Im 2. Versuch gefunden', 'ez.go2': '2. Wahl bestätigen', 'ez.wch': 'Weltmeisterschaft', 'ez.pairs': 'Wer spielte diese Partie?', 'ez.tour': 'Wer spielte hier? Tippe auf das richtige Paar. Der Ort darüber kann dir helfen.', 'ez.learn': 'Gut zu wissen', 'ez.before': '{p} wird {y} Weltmeister.', 'ez.that': '{p} wurde in diesem Jahr Weltmeister.', 'ez.after': '{p} war {y} Weltmeister geworden.', 'ez.chal': '{p} spielte {y} um die Weltmeisterschaft.',
     'ez.run': '{n} richtige Paare in Folge', 'ez.goal': 'Noch {n} Punkte bis zum nächsten Titel: {v}', 'ez.up': 'Du bist bereit für Normal: Dort schreibst du die Namen selbst.', 'ez.upGo': 'Normal ausprobieren', 'ez.note': 'Die berühmtesten Partien, mit vier Spielerpaaren zur Auswahl.' },
-  it: { 'ez.wch': 'Campionato del mondo', 'ez.pairs': 'Chi giocava questa partita?', 'ez.tour': 'Chi giocava? Tocca la coppia giusta. Il luogo scritto sopra può aiutarti.', 'ez.learn': 'Da ricordare', 'ez.before': '{p} diventerà campione del mondo nel {y}.', 'ez.that': '{p} è diventato campione del mondo quell\'anno.', 'ez.after': '{p} era diventato campione del mondo nel {y}.', 'ez.chal': '{p} ha giocato per il titolo mondiale nel {y}.',
+  it: { 'ez.again': 'Sbagliato! Seconda possibilità, per metà dei punti.', 'ez.second': 'Trovato al 2º tentativo', 'ez.go2': 'Conferma la 2ª scelta', 'ez.wch': 'Campionato del mondo', 'ez.pairs': 'Chi giocava questa partita?', 'ez.tour': 'Chi giocava? Tocca la coppia giusta. Il luogo scritto sopra può aiutarti.', 'ez.learn': 'Da ricordare', 'ez.before': '{p} diventerà campione del mondo nel {y}.', 'ez.that': '{p} è diventato campione del mondo quell\'anno.', 'ez.after': '{p} era diventato campione del mondo nel {y}.', 'ez.chal': '{p} ha giocato per il titolo mondiale nel {y}.',
     'ez.run': '{n} coppie giuste di fila', 'ez.goal': 'Ancora {n} punti e raggiungi il titolo successivo: {v}', 'ez.up': 'Puoi passare al livello Normale: lì scrivi tu i nomi.', 'ez.upGo': 'Prova Normale', 'ez.note': 'Le partite più famose, con quattro coppie di giocatori tra cui scegliere.' },
-  pt: { 'ez.wch': 'Campeonato mundial', 'ez.pairs': 'Quem jogou esta partida?', 'ez.tour': 'Quem estava jogando? Toque na dupla certa. O lugar escrito acima pode ajudar você.', 'ez.learn': 'Para lembrar', 'ez.before': '{p} seria campeão mundial em {y}.', 'ez.that': '{p} se tornou campeão mundial naquele ano.', 'ez.after': '{p} tinha se tornado campeão mundial em {y}.', 'ez.chal': '{p} disputou o título mundial em {y}.',
+  pt: { 'ez.again': 'Errou! Segunda chance, valendo metade dos pontos.', 'ez.second': 'Acertou na 2ª tentativa', 'ez.go2': 'Confirmar minha 2ª escolha', 'ez.wch': 'Campeonato mundial', 'ez.pairs': 'Quem jogou esta partida?', 'ez.tour': 'Quem estava jogando? Toque na dupla certa. O lugar escrito acima pode ajudar você.', 'ez.learn': 'Para lembrar', 'ez.before': '{p} seria campeão mundial em {y}.', 'ez.that': '{p} se tornou campeão mundial naquele ano.', 'ez.after': '{p} tinha se tornado campeão mundial em {y}.', 'ez.chal': '{p} disputou o título mundial em {y}.',
     'ez.run': '{n} duplas certas seguidas', 'ez.goal': 'Mais {n} pontos e você chega ao próximo título: {v}', 'ez.up': 'Você já pode ir para o Normal: lá, é você quem escreve os nomes.', 'ez.upGo': 'Experimentar o Normal', 'ez.note': 'As partidas mais famosas, com quatro duplas de jogadores para escolher.' },
-  ru: { 'ez.wch': 'Чемпионат мира', 'ez.pairs': 'Кто играл эту партию?', 'ez.tour': 'Кто играл? Нажмите на верную пару. Место, указанное сверху, может помочь.', 'ez.learn': 'Стоит запомнить', 'ez.before': '{p}: чемпион мира с {y} года, это было ещё впереди.', 'ez.that': '{p}: чемпион мира с этого года.', 'ez.after': '{p}: впервые чемпион мира в {y} году.', 'ez.chal': '{p}: матч за звание чемпиона мира в {y} году.',
+  ru: { 'ez.again': 'Мимо! Вторая попытка за половину очков.', 'ez.second': 'Угадано со 2-й попытки', 'ez.go2': 'Подтвердить 2-й выбор', 'ez.wch': 'Чемпионат мира', 'ez.pairs': 'Кто играл эту партию?', 'ez.tour': 'Кто играл? Нажмите на верную пару. Место, указанное сверху, может помочь.', 'ez.learn': 'Стоит запомнить', 'ez.before': '{p}: чемпион мира с {y} года, это было ещё впереди.', 'ez.that': '{p}: чемпион мира с этого года.', 'ez.after': '{p}: впервые чемпион мира в {y} году.', 'ez.chal': '{p}: матч за звание чемпиона мира в {y} году.',
     'ez.run': 'Верных пар подряд: {n}', 'ez.goal': 'До следующего звания «{v}» осталось очков: {n}', 'ez.up': 'Вы готовы к обычному уровню: там имена нужно писать самому.', 'ez.upGo': 'Попробовать обычный', 'ez.note': 'Самые известные партии и четыре пары игроков на выбор.' },
 };
 for (const [l, tx] of Object.entries(EZ_TX)) if (I18N[l]) Object.assign(I18N[l], tx);
@@ -10236,9 +10246,23 @@ function renderPairs(g) {
   const clue = [c.wch ? t('ez.wch') : '', sitePlace(c.town)].filter(Boolean).join(', ');
   $('#pairs-clue').textContent = clue; $('#pairs-clue').hidden = !clue;
   $('#pairs').innerHTML = g.pairs.map(([w, b], i) => `<button type="button" class="choice" data-pair="${i}" aria-pressed="false"><span><i class="w"></i>${esc(pairName(w))}</span><span><i class="b"></i>${esc(pairName(b))}</span></button>`).join('');
+  if (g.miss) strikePair(g.miss); else $('#validate').textContent = t('validate');
+}
+// a first wrong pair is crossed out: three are left, for half the points
+function strikePair(miss) {
+  const g = S.rounds[S.cur], el = $(`#pairs [data-pair="${g.pairs.findIndex(p => String(p) === String(miss))}"]`);
+  g.miss = miss; S.guess.w = S.guess.b = null;
+  if (el) { el.disabled = true; el.classList.remove('on'); el.classList.add('struck'); el.setAttribute('aria-pressed', 'false'); }
+  $('#validate').textContent = t('ez.go2');
+}
+function secondChance(miss) {
+  S.phase = 'guess'; strikePair(miss);
+  if (S.guess.ySkip) S.guess.y = +$('#year').value;
+  if (S.timed) startTimer();
+  toast(t('ez.again')); FX.play('bad');
 }
 function pickPair(i) {
-  const g = S.rounds[S.cur]; if (S.phase !== 'guess' || !g.pairs) return;
+  const g = S.rounds[S.cur]; if (S.phase !== 'guess' || !g.pairs || String(g.pairs[i]) === String(g.miss)) return;
   const [w, b] = g.pairs[i], pw = S.players[w], pb = S.players[b];
   S.guess.w = w; S.guess.b = b;
   document.querySelectorAll('#pairs .choice').forEach((el, k) => { el.classList.toggle('on', k === i); el.setAttribute('aria-pressed', k === i); });
