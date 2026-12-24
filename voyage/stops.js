@@ -1,6 +1,6 @@
 // The 12 stops of the Voyage. moves = whole game (UCI); ply = index of the move the visitor has to find; rest = play the end of the game.
 // Pictures: img/voyage/<id>_a (the place), _b (a detail), _c (after the move: it must stay hidden until then), drawn by code with Blender.
-// Facts and moves checked on 2026-12-23. Texts are FR/EN; other languages fall back to EN.
+// Facts and moves checked on 2026-12-23. Texts are FR/EN; the other languages are in lang/xx.js, by the English sentence (change one here: change it there too).
 export const STOPS = [
   {
     id: "valence",
