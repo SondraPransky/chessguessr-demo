@@ -89,7 +89,7 @@ export default {
     'You are Bobby Fischer, 29. In Reykjavik, Iceland, the Soviet world champion is waiting to play you for the title. But you think the prize is too small.': 'Sei Bobby Fischer, 29 anni. A Reykjavik, in Islanda, il campione del mondo sovietico ti aspetta per giocarsi il titolo. Ma il premio ti sembra troppo basso.',
     'Take the plane': 'Prendere l\'aereo',
     'Keep waiting': 'Aspettare ancora',
-    'He missed the opening ceremony. A British banker doubled the prize, and Henry Kissinger, the US president\'s adviser, phoned him. Fischer arrived on 4 July.': 'Ha saltato la cerimonia d\'apertura. Un banchiere britannico raddoppiò il premio, e Henry Kissinger, consigliere del presidente degli Stati Uniti, gli telefonò. Fischer arrivò il 4 luglio.',
+    'He missed the opening ceremony. A British banker doubled the prize, and Henry Kissinger, the US president\'s adviser, phoned him. Fischer arrived on 4 July.': 'Saltò la cerimonia d\'apertura. Un banchiere britannico raddoppiò il premio, e Henry Kissinger, consigliere del presidente degli Stati Uniti, gli telefonò. Fischer arrivò il 4 luglio.',
     '11 Jul': '11 lug',
     'Reykjavik, 11 July 1972': 'Reykjavik, 11 luglio 1972',
     'The free pawn': 'Il pedone gratis',
