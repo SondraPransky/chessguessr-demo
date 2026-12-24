@@ -3,7 +3,7 @@ export default {
   voyage: {
     watch: 'Ver a partida', skip: 'Pular', show: 'Não sei', next: 'Continuar', close: 'Sair da Viagem', back: 'Etapa anterior', wrong: 'Não, {p} jogou outra coisa. Tente de novo.',
     good: 'Bem jogado.', shown: 'Este é o lance.', tap: 'Toque em uma peça e depois na casa dela.', endT: 'Sua vez de adivinhar',
-    endP: 'Você acaba de atravessar 550 anos de xadrez. No Chesswho, os jogadores e o ano estão escondidos: encontre-os.', endGo: 'Jogar agora', endHome: 'Voltar ao início',
+    endP: 'Você acaba de atravessar 550 anos de xadrez. No Chesstoric, os jogadores e o ano estão escondidos: encontre-os.', endGo: 'Jogar agora', endHome: 'Voltar ao início',
     wrong2: 'Olhe para a casa amarela: é essa peça que se move.', board: 'Tabuleiro', name: 'A Viagem',
   },
   duel: {

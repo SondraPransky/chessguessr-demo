@@ -1,2 +1,2 @@
-Londrina Solid (c) The Londrina Solid Authors, Cabin (c) The Cabin Project Authors, Oswald (c) The Oswald Project Authors, PT Sans (c) ParaType Ltd., Khand and Hind (c) Indian Type Foundry.
+Londrina Solid (c) The Londrina Solid Authors, Cabin (c) The Cabin Project Authors, Oswald (c) The Oswald Project Authors, PT Sans (c) ParaType Ltd., Khand and Hind (c) Indian Type Foundry, Abril Fatface (c) TypeTogether (logo.svg).
 All under the SIL Open Font License 1.1: https://openfontlicense.org

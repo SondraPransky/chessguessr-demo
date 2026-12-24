@@ -3,7 +3,7 @@ export default {
   voyage: {
     watch: 'Zobacz partię', skip: 'Pomiń', show: 'Nie wiem', next: 'Dalej', close: 'Opuść Podróż', back: 'Poprzedni przystanek', wrong: 'Nie, {p} gra tu coś innego. Spróbuj jeszcze raz.',
     good: 'Dobrze zagrane.', shown: 'Oto ten ruch.', tap: 'Dotknij bierki, potem jej pola.', endT: 'Teraz ty zgadujesz',
-    endP: 'Za tobą 550 lat szachów. W Chesswho gracze i rok są ukryci: odgadnij ich.', endGo: 'Zagraj teraz', endHome: 'Wróć na stronę główną',
+    endP: 'Za tobą 550 lat szachów. W Chesstoric gracze i rok są ukryci: odgadnij ich.', endGo: 'Zagraj teraz', endHome: 'Wróć na stronę główną',
     wrong2: 'Spójrz na żółte pole: to ta bierka się rusza.', board: 'Szachownica', name: 'Podróż',
   },
   duel: {

@@ -3,7 +3,7 @@ export default {
   voyage: {
     watch: 'Bekijk de partij', skip: 'Overslaan', show: 'Ik weet het niet', next: 'Verder', close: 'De Reis verlaten', back: 'Vorige halte',
     wrong: 'Nee, {p} speelde iets anders. Probeer het nog eens.', good: 'Goed gespeeld.', shown: 'Dit is de zet.', tap: 'Tik op een stuk en dan op zijn veld.', endT: 'Nu mag jij raden',
-    endP: 'Je hebt net 550 jaar schaken doorkruist. In Chesswho zijn de spelers en het jaar verborgen: vind ze.', endGo: 'Nu spelen', endHome: 'Terug naar de startpagina',
+    endP: 'Je hebt net 550 jaar schaken doorkruist. In Chesstoric zijn de spelers en het jaar verborgen: vind ze.', endGo: 'Nu spelen', endHome: 'Terug naar de startpagina',
     wrong2: 'Kijk naar het gele veld: dat is het stuk dat zet.', board: 'Schaakbord', name: 'De Reis',
   },
   duel: {
