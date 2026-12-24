@@ -7955,16 +7955,21 @@ function legalMoves(fen, f) {
 }
 function renderBoard(el, bd, hl = [], sel = null) {
   const files = 'abcdefgh', flip = el.classList.contains('flip'), rc = flip ? 7 : 0, fr = flip ? 0 : 7, mir = S.mirror && S.phase === 'guess' && el.id === 'board';
-  let h = '';
+  // The squares stay in the page and only those that change are redrawn: rebuilding the whole board at each move made it flicker.
+  el.classList.remove('fresh');   // the fade-in is for a new position only
+  if (el.children.length < 64 || !el.children[63].classList.contains('sq')) el.innerHTML = '<div class="sq"></div>'.repeat(64);
+  while (el.children.length > 64) el.lastElementChild.remove();   // the arrow
   for (let i = 0; i < 64; i++) {
-    const r = i >> 3, c = i & 7, light = (r + c) % 2 === 0, p = bd[i];
-    h += `<div class="sq ${light ? 'l' : 'd'}${hl.includes(i) ? ' hl' : ''}${sel === i ? ' sel' : ''}">`;
+    const r = i >> 3, c = i & 7, light = (r + c) % 2 === 0, p = bd[i], cell = el.children[i];
+    cell.className = `sq ${light ? 'l' : 'd'}${hl.includes(i) ? ' hl' : ''}${sel === i ? ' sel' : ''}`;
+    let h = '';
     if (c === rc) h += `<span class="c r">${8 - r}</span>`;
     if (r === fr) h += `<span class="c f">${files[c]}</span>`;
     if (p) h += `<svg viewBox="2 2 36 36"><use href="#${mir ? (p[0] === 'w' ? 'b' : 'w') + p[1] : p}"></use></svg>`;
-    h += '</div>';
+    if (cell._h !== h) { cell.innerHTML = h; cell._h = h; continue; }
+    const svg = p && cell.lastElementChild;
+    if (svg) { svg.removeAttribute('class'); svg.style.zIndex = ''; }   // a piece that was dragged or has just slid
   }
-  el.innerHTML = h;
   if (sel != null && el.id === 'board') for (const i of legalMoves(S.rounds[S.cur].f, sel)) el.children[i].classList.add(bd[i] ? 'take' : 'go');   // where the piece in hand may go
 }
 function slide(el, from, at) {
@@ -7978,6 +7983,13 @@ function slide(el, from, at) {
   svg.getBoundingClientRect();
   svg.style.transition = 'transform 200ms cubic-bezier(0.77, 0, 0.175, 1)'; // on-screen move: strong ease-in-out
   svg.style.transform = '';
+}
+// the piece of a move (uci) slides to its square, or back; when castling, the Rook slides with the King
+function slideMove(el, bd, u, back) {
+  const f = sq(u.slice(0, 2)), to = sq(u.slice(2, 4)), go = (a, b) => (back ? slide(el, b, a) : slide(el, a, b));
+  go(f, to);
+  const p = bd[f];   // bd: the board before the move
+  if (p && p[1] === 'k' && Math.abs(f - to) === 2) go(to > f ? to + 1 : to - 2, to > f ? to - 1 : to + 1);
 }
 const FIG = { w: { k: '♔', q: '♕', r: '♖', b: '♗', n: '♘', p: '' }, b: { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '' } };
 
@@ -8406,8 +8418,8 @@ async function peekGo(d) {
   else {
     const u = ply > 0 ? g.peekUci[ply - 1] : null;
     renderBoard(el, g.peekPos[ply], u ? [sq(u.slice(0, 2)), sq(u.slice(2, 4))] : []);
-    if (d > 0) { const m = g.peekUci[prev]; if (m) slide(el, sq(m.slice(0, 2)), sq(m.slice(2, 4))); }
-    else { const m = g.peekUci[ply]; if (m) slide(el, sq(m.slice(2, 4)), sq(m.slice(0, 2))); }
+    if (d > 0) { const m = g.peekUci[prev]; if (m) slideMove(el, g.peekPos[prev], m); }
+    else { const m = g.peekUci[ply]; if (m) slideMove(el, g.peekPos[ply], m, true); }
   }
   el.classList.toggle('pick', v === 0 && !!g.hasNext && !S.guess.fwd);
   FX.play('move'); renderPeek(g);
@@ -8481,7 +8493,7 @@ function commitMove(g, from, to, animate) {
   if (piece[1] === 'p' && (to >> 3 === 0 || to >> 3 === 7)) u += 'q';
   S.guess.mv = u; S.sel = null;
   renderBoard($('#board'), applyUci(g.board, u), [from, to]);
-  if (animate) slide($('#board'), from, to);
+  if (animate) slideMove($('#board'), g.board, u);
   FX.play('move'); renderMoveStatus();
 }
 function boardClick(e) {
@@ -8883,8 +8895,8 @@ function goPly(i, silent) {
   if (RP.i > 0) { const u = RP.uci[RP.i - 1]; hl = [sq(u.slice(0, 2)), sq(u.slice(2, 4))]; }
   const el = $('#board');
   renderBoard(el, RP.pos[RP.i], hl);
-  if (RP.i === prev + 1) { const u = RP.uci[prev]; slide(el, sq(u.slice(0, 2)), sq(u.slice(2, 4))); }
-  else if (RP.i === prev - 1) { const u = RP.uci[RP.i]; slide(el, sq(u.slice(2, 4)), sq(u.slice(0, 2))); }
+  if (RP.i === prev + 1) slideMove(el, RP.pos[prev], RP.uci[prev]);
+  else if (RP.i === prev - 1) slideMove(el, RP.pos[RP.i], RP.uci[RP.i], true);
   if (!silent && RP.i !== prev) FX.play('move');
   // at the position of the round, an arrow shows the move that was really played next
   if (RP.i === RP.puz && RP.uci[RP.puz]) drawArrow(el, RP.uci[RP.puz], silent);   // eases in only when the answer first appears
@@ -9218,7 +9230,7 @@ async function apRound() {
 function apDraw(slideBack) {
   const g = AP.games[AP.cur], el = $('#ap-board'), u = AP.ply > 0 ? g.uci[AP.ply - 1] : null;
   renderBoard(el, g.pos[AP.ply], u ? [sq(u.slice(0, 2)), sq(u.slice(2, 4))] : []);
-  if (slideBack) { const m = g.uci[AP.ply]; slide(el, sq(m.slice(2, 4)), sq(m.slice(0, 2))); }
+  if (slideBack) slideMove(el, g.pos[AP.ply], g.uci[AP.ply], true);
   const left = Math.ceil((g.uci.length - AP.ply) / 2), mv = Math.floor(AP.ply / 2) + 1;
   $('#ap-ply').textContent = AP.ply === g.uci.length ? t('ap.final', { n: Math.ceil(g.uci.length / 2) }) : t('ap.move', { n: mv, l: left });
   $('#ap-mult').innerHTML = `<b>×${decSep(apMult(left))}</b> <span>${t('ap.multNow', { p: fmt(2000 * apMult(left)) })}</span>`;
@@ -9672,7 +9684,7 @@ function setupMiniBoard() {
   const later = () => { if (!raf) raf = requestAnimationFrame(upd); };
   new IntersectionObserver(es => { away = !es[es.length - 1].isIntersecting; later(); }, { threshold: 0.25 }).observe(board);
   new IntersectionObserver(es => { namesIn = es[es.length - 1].isIntersecting; later(); }).observe($('#names-field'));   // never over the name fields
-  new MutationObserver(later).observe(board, { childList: true, attributes: true, attributeFilter: ['class'] });
+  new MutationObserver(later).observe(board, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
   ['#round', '#guess-sheet', '#tour', '#pk-white ul', '#pk-black ul'].forEach(sel => new MutationObserver(later).observe($(sel), { attributes: true, attributeFilter: ['hidden'] }));
   dock.addEventListener('click', () => board.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'center' }));
 }
