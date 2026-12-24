@@ -1,4 +1,4 @@
-// Le Voyage: 550 years of chess in 12 comic pages, inside Chessguessr. Loaded only when the visitor opens it (site/src/app.js, openVoyage).
+// Le Voyage: 550 years of chess in 12 comic pages, inside Chesswho. Loaded only when the visitor opens it (site/src/app.js, openVoyage).
 // One stop = a page (the place, a detail, and "?") -> the game plays itself -> the visitor finds the famous move -> the last panel is drawn.
 import { STOPS, UI } from './stops.js';
 import { START, sq, parse, replay } from './board.js';
@@ -83,7 +83,7 @@ export function openVoyage({ lang, sound, start, onClose, onPlay, onStop }) {
   }
   function end() {
     run++; quiet(); ambient(null); phase = 'end'; line(STOPS.length); $('.st-b').hidden = false; yearEl.hidden = true; withBoard(false);
-    say({ place: 'Chessguessr', title: U.endT, txt: U.endP, go: [U.endGo, () => { close(); onPlay(); }], alt: [U.endHome, close] }); draw({ page: 'end' }, 'all'); onStop(-1); focus();
+    say({ place: 'Chesswho', title: U.endT, txt: U.endP, go: [U.endGo, () => { close(); onPlay(); }], alt: [U.endHome, close] }); draw({ page: 'end' }, 'all'); onStop(-1); focus();
   }
 
   /* ---------- size ---------- */
