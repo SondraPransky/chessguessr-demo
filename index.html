@@ -2927,11 +2927,17 @@ body:has(#home[hidden]) .to-read { display: none; }
 @media (max-width: 820px) and (orientation: portrait) {
   #autopsy.with-pairs .sheet > h2 { display: none; }
   #autopsy.with-pairs .sheet:has(#ap-msg:not([hidden])) > .bonus-help { display: none; }
+  .ix .ix-grid { max-width: min(100%, (100dvh - var(--head-h) - 252px)); }
   .ix:has(#ix-next:not([hidden])) .ix-grid { max-width: min(100%, (100dvh - var(--head-h) - 356px)); }
 }
 @media (max-height: 520px) and (orientation: landscape) {
   #autopsy.with-pairs .sheet > h2, #autopsy.with-pairs .sheet > .bonus-help { display: none; } #ap-pairs { margin: 2px 0; } #ap-game .ff-note { display: none; }
-  .ix-cap { font-size: 13px; line-height: 1.15; } .ix-grid { max-width: calc((100dvh - 262px) * 4 + 40px); }
+  /* Trouve l'intrus: title and round on one line, wide cards so that the names take two lines, answer and button side by side */
+  .ix { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; align-items: center; } .ix > * { grid-column: 1 / -1; }
+  #ix-title { grid-column: 1; font-size: 23px; } #ix-label { grid-column: 2; margin: 0; }
+  .ix-grid { max-width: none; width: 100%; margin: 4px 0; } .ix-card { padding: 4px; gap: 2px; justify-items: center; align-items: center; } #ix-grid .board { width: min(100%, 100dvh - var(--head-h) - 162px); margin-inline: auto; } #intruder:has(#ix-next:not([hidden])) #ix-grid .board { width: min(100%, 100dvh - var(--head-h) - 184px); }
+  .ix-cap { font-size: 13px; line-height: 1.15; text-align: center; }
+  #intruder #ix-msg:not([hidden]) { grid-column: 1; margin: 0; padding: 9px 12px; } #intruder #ix-next:not([hidden]) { grid-column: 2; width: auto; min-height: 44px; margin: 0; padding: 4px 26px; font-size: 19px; }
 }
 .with-pairs #ap-msg { position: static; margin: 6px 0 0; }
 
