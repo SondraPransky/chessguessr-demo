@@ -55,7 +55,7 @@ export default {
     'Garry Kasparov faces Deep Blue, IBM\'s computer. They are level before the last game.': 'Garry Kasparov के सामने है IBM का कंप्यूटर Deep Blue। आख़िरी बाज़ी से पहले दोनों बराबर हैं।',
     'With a white Knight, play the machine\'s move.': 'सफ़ेद घोड़े से मशीन की चाल चलें।',
     'Kasparov resigns on move 19. For the first time a computer beats the world champion in a match.': 'Kasparov 19वीं चाल पर हार मान लेते हैं। पहली बार किसी कंप्यूटर ने मैच में विश्व चैंपियन को हराया।',
-    'Wijk aan Zee, 1999': 'वाइक आन ज़े, 1999',
+    'Wijk aan Zee, 1999': 'Wijk aan Zee, 1999',
     'Kasparov\'s Immortal': 'Kasparov की अमर बाज़ी',
     'On the North Sea coast, Garry Kasparov plays Veselin Topalov. The black King looks safe.': 'उत्तरी सागर के किनारे Garry Kasparov का सामना Veselin Topalov से है। काला राजा सुरक्षित लगता है।',
     'Sacrifice a white Rook to hunt him down.': 'उसका पीछा करने के लिए एक सफ़ेद हाथी क़ुर्बान करें।',
