@@ -13,8 +13,8 @@ const FX = {
   wijk: { hum: [520, .16, .14] }, moscou02: { hum: [260, .05, .06], loop: ['tick', 1000], b: 'TIC TAC', end: 'applause' }, newyork16: { hum: [420, .1, .11], end: 'applause' }, geneve: { hum: [900, .09, .2], end: 'shutter' },
 };
 
-export function openVoyage({ lang, sound, start, onClose, onPlay, onStop }) {
-  const L = UI[lang] ? lang : 'en', U = UI[L], tx = o => o[L] || o.en, still = matchMedia('(prefers-reduced-motion: reduce)').matches, src = (s, n) => `${IMG}${s.id}_${n}.webp`;
+export function openVoyage({ lang, words, sound, start, onClose, onPlay, onStop }) {
+  const L = UI[lang] ? lang : 'en', U = { ...UI[L], ...(words && words.voyage) }, tx = o => (words && words.text[o.en]) || o[L] || o.en, still = matchMedia('(prefers-reduced-motion: reduce)').matches, src = (s, n) => `${IMG}${s.id}_${n}.webp`;
   const { audio, knock, chord, ambient, fx, stop: hush } = makeSound(sound);
   const root = document.createElement('div'); root.className = 'st jy'; root.dataset.style = 'bd'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', U.name); root.tabIndex = -1;
   root.innerHTML = `<header class="st-top"><button type="button" class="st-ico st-b" aria-label="${U.back}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>

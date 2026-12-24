@@ -16,8 +16,8 @@ const ART = {
   prison: { end: 'clang', c: 'CLANG', hum: [140, .08, .03] }, piond: { hum: [520, .1, .09] }, sixieme: { hum: [520, .1, .09], b: 'TIC TAC', x: '31%' }, tenir: { hum: [150, .08, .04] },
 };
 
-export function openStory({ lang, sound, saved = {}, style = 'bd', onStyle, onStop, onClose }) {
-  const L = DUEL_UI[lang] ? lang : 'en', V = DUEL_UI[L], tx = o => o[L] || o.en, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+export function openStory({ lang, words, sound, saved = {}, style = 'bd', onStyle, onStop, onClose }) {
+  const L = DUEL_UI[lang] ? lang : 'en', V = { ...DUEL_UI[L], ...(words && words.duel) }, tx = o => (words && words.text[o.en]) || o[L] || o.en, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let { id, side, made = {} } = saved, list = [], cur = 0, phase = '', miss = 0; if (!STYLES.includes(style)) style = 'bd'; if (!DUELS[id]) id = side ? 'fs' : undefined;
   const D = () => DUELS[id], N = k => D().names[k], versus = d => DUELS[d].sides.map(k => DUELS[d].names[k]).join(' – ');
   const { audio, knock, chord, ambient, fx, stop: hush } = makeSound(sound);
