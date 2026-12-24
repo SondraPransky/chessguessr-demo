@@ -6,11 +6,11 @@ import { flatBoard, threePanels, drawPanels, gutter } from './flat.js';
 import { makeSound } from './sound.js';
 
 const IMG = new URL('./img/voyage/', import.meta.url).href, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-// sounds of a stop (hum: background [filter Hz, volume, pulse Hz]; loop: until the game starts; end: once the move is found) and words drawn in the panels
+// sounds of a stop (hum: background [filter Hz, volume, pulse Hz]; loop: until the game starts; end: once the move is found) words drawn in the panels, who: the player drawn in the second panel (from a free photo, credits in ../art/p/credits.html)
 const FX = {
-  valence: { hum: [380, .05, .08] }, londres: { hum: [240, .09, .1] }, paris: { hum: [300, .04, .07], end: 'applause', c: 'BRAVO !' }, breslau: { hum: [320, .04, .06], c: 'CLING !' },
-  newyork56: { hum: [180, .12, .13] }, reykjavik: { hum: [620, .1, .16], end: 'applause', c: 'CLAP CLAP' }, moscou85: { hum: [140, .13, .05] }, newyork97: { hum: [110, .16, .9], end: 'clang', b: 'BIP BIP' },
-  wijk: { hum: [520, .16, .14] }, moscou02: { hum: [260, .05, .06], loop: ['tick', 1000], b: 'TIC TAC', end: 'applause' }, newyork16: { hum: [420, .1, .11], end: 'applause' }, geneve: { hum: [900, .09, .2], end: 'shutter' },
+  valence: { hum: [380, .05, .08] }, londres: { who: 'Adolf Anderssen', hum: [240, .09, .1] }, paris: { who: 'Paul Morphy', hum: [300, .04, .07], end: 'applause', c: 'BRAVO !' }, breslau: { who: 'Frank Marshall', hum: [320, .04, .06], c: 'CLING !' },
+  newyork56: { hum: [180, .12, .13] }, reykjavik: { who: 'Bobby Fischer', hum: [620, .1, .16], end: 'applause', c: 'CLAP CLAP' }, moscou85: { who: 'Garry Kasparov', hum: [140, .13, .05] }, newyork97: { hum: [110, .16, .9], end: 'clang', b: 'BIP BIP' },
+  wijk: { hum: [520, .16, .14] }, moscou02: { who: 'Judit Polgár', hum: [260, .05, .06], loop: ['tick', 1000], end: 'applause' }, newyork16: { who: 'Magnus Carlsen', hum: [420, .1, .11], end: 'applause' }, geneve: { who: 'Javokhir Sindarov', hum: [900, .09, .2], end: 'shutter' },
 };
 
 export function openVoyage({ lang, words, sound, start, onClose, onPlay, onStop }) {
@@ -36,7 +36,7 @@ export function openVoyage({ lang, words, sound, start, onClose, onPlay, onStop 
     if (next) shown = next; const W = art.clientWidth, H = art.clientHeight; if (!shown || !W || !H) return; const { stop: s, page } = shown;
     if (page === 'end') return album(W, H, fresh);
     const f = FX[s.id];
-    if (page === 'arrive') { const [a, b, c] = threePanels(W, H, W / H < 1.05); return drawPanels(art, W, H, [{ pts: a, src: src(s, 'a') }, { pts: b, src: src(s, 'b'), word: f.b }, { pts: c, wait: true }], fresh); }
+    if (page === 'arrive') { const [a, b, c] = threePanels(W, H, W / H < 1.05); return drawPanels(art, W, H, [{ pts: a, src: src(s, 'a') }, { pts: b, src: src(s, 'b'), word: f.b, cap: f.who }, { pts: c, wait: true }], fresh); }
     drawPanels(art, W, H, [{ pts: [[0, 0], [W, 0], [narrow() ? W : W - Math.min(26, W * .03), H], [0, H]], src: src(s, page), top: narrow(), word: page === 'c' && f.c, wordY: narrow() ? .86 : .93, size: .17, tilt: -4 }], fresh);
   }
   function album(W, H, fresh) {   // the end: the 12 last panels on one page

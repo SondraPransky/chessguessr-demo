@@ -2045,7 +2045,7 @@ html.vy-on, html.vy-on body { overflow: hidden; }
 .st[data-style=bd] .st-stage { margin: 0 auto; width: min(100% - 40px, 1500px, 100%); }
 .st[data-style=bd].has-board:not(.tall) .st-art { right: calc(var(--b) + 6px); }
 .st-art svg { display: block; overflow: visible; }
-.st-word { font-family: var(--f-title); fill: #fff; stroke: #07101a; stroke-width: .09em; paint-order: stroke; stroke-linejoin: round; text-anchor: middle; } .st-word.q { fill: #07101a; stroke: none; dominant-baseline: middle; }
+.st-word { font-family: var(--f-title); fill: #fff; stroke: #07101a; stroke-width: .09em; paint-order: stroke; stroke-linejoin: round; text-anchor: middle; } .st-word.q { fill: #07101a; stroke: none; dominant-baseline: middle; } .st-cap rect { fill: #fff; stroke: #000; stroke-width: 2.5; } .st-cap text { font-family: var(--f-text, inherit); font-weight: 700; fill: #000; text-anchor: middle; }
 .st-pic { position: absolute; inset: 0; animation: st-fade .8s both; } .st-pic.now { animation: none; }
 .st-pic img, .st-pic canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--x, 42%) 30%; }
 .st[data-style=ombres] .st-pic img { object-position: 50% 25%; } .st.tall[data-style=ombres]:not(.has-board) .st-pic img { object-position: 50% 100%; } .st[data-style=ombres] .st-pic::after { height: 5%; }
@@ -2109,6 +2109,7 @@ html.vy-on, html.vy-on body { overflow: hidden; }
 @keyframes st-lamp { 0%, 100% { filter: brightness(1); } 8% { filter: brightness(.94); } 13% { filter: brightness(1.03); } 52% { filter: brightness(.98); } 60% { filter: brightness(1.04); } 66% { filter: brightness(.96); } }
 @media (prefers-reduced-motion: no-preference) {
   .st-pan { transform-box: fill-box; transform-origin: center; } .in-all .st-pan, .in-c .st-pan.p2 { animation: st-pop .42s cubic-bezier(.2, .9, .25, 1) both; } .in-all .p1 { animation-delay: .28s; } .in-all .p2 { animation-delay: .56s; } .in-all .st-word, .in-c .p2 .st-word { transform-box: fill-box; transform-origin: center; }
+  .st-cam { transform-box: fill-box; transform-origin: 50% 40%; animation: st-cam 18s ease-in-out infinite alternate; } .p1 .st-cam { transform-origin: 40% 50%; animation-duration: 23s; } .jy .p3 .st-cam, .p4 .st-cam, .p5 .st-cam, .p6 .st-cam, .p7 .st-cam, .p8 .st-cam, .p9 .st-cam, .p10 .st-cam, .p11 .st-cam { animation: none; }
   .st-foot.in > .st-say > *, .st-foot.in > .st-act { animation: st-rise .4s var(--ease-out) both; } .st-foot.in > .st-act { animation-delay: .1s; }
   .st[data-style=ombres] .st-pic img { animation: st-lamp 5s infinite; } .st-score.new { animation: st-pop .5s cubic-bezier(.2, .9, .25, 1); }
 }
@@ -2121,6 +2122,8 @@ html.vy-on, html.vy-on body { overflow: hidden; }
 @media (max-aspect-ratio: 9/10) { .jy-year { font-size: 62px; padding: 2px 12px 4px; border-width: 4px; } .jy.has-board .jy-year { font-size: 34px; padding: 0 8px 2px; } .jy.st[data-style=bd] .st-line { flex: 1; } }
 @media (max-aspect-ratio: 9/10) and (max-height: 700px) { .jy.has-board .jy-year { display: none; } }
 @media (max-height: 560px) and (min-aspect-ratio: 9/10) { .jy-year { font-size: 44px; padding: 0 10px 2px; border-width: 4px; } .jy.has-board .jy-year { display: none; } }
+
+@keyframes st-cam { from { transform: scale(1); } to { transform: scale(1.07); } }   /* the picture comes slowly closer */
 
 /* THE DAILY CHALLENGE: first on the home page; its result is made to be shared */
 .dday { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 16px 40px; margin: 0 0 20px; padding: 22px 28px; background: var(--surface); border-radius: var(--r-card, 28px); }
