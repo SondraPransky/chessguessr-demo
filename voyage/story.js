@@ -9,8 +9,9 @@ import { makeSound } from './sound.js';
 
 const STYLES = ['bd', 'ombres', 'cinema'], IMG = new URL('./img/', import.meta.url).href;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-// sounds of a picture (loop: until the visitor has answered; end: with the answer), words drawn in the comic panels (b, c), and q: the shadow theatre has a first picture, <art>_q, that does not give the answer; x: what to keep in view on a phone (cinema)
+// sounds of a picture (loop: until the visitor has answered; end: with the answer), words drawn in the comic panels (b, c), who: the real face of a player (from a free photo, credits in ../art/p/credits.html), and q: the shadow theatre has a first picture, <art>_q, that does not give the answer; x: what to keep in view on a phone (cinema)
 const ART = {
+  surprise: { who: 'Bobby Fischer' }, retour: { who: 'Boris Spassky' }, dame: { who: 'Garry Kasparov' }, cinq: { who: 'Anatoly Karpov' },
   avion: { end: 'jet', c: 'VROOOM', hum: [240, .12, .05] }, chaise: { loop: ['tick', 1000], b: 'TIC TAC', hum: [180, .05, .05] }, telephone: { loop: ['ring', 3600], b: 'DRIIING !', hum: [200, .05, .04] },
   applaudir: { end: 'applause', b: 'CLAP CLAP', q: 1 }, mouches: { q: 1 }, gala: { end: 'applause' }, titre: { end: 'applause' }, champion: { end: 'applause' }, appel: { c: 'CLIC', hum: [160, .06, .03] }, micros: { end: 'shutter', b: 'CLIC CLAC' },
   prison: { end: 'clang', c: 'CLANG', hum: [140, .08, .03] }, piond: { hum: [520, .1, .09] }, sixieme: { hum: [520, .1, .09], b: 'TIC TAC', x: '31%' }, tenir: { hum: [150, .08, .04] },
@@ -47,7 +48,7 @@ export function openStory({ lang, words, sound, saved = {}, style = 'bd', onStyl
   function comic(W, H, fresh) {
     const { art: a, answer, solo, board } = shown, k = Math.min(26, W * .03), one = solo || board, w = ART[a] || {};
     const P = one ? [[[0, 0], [W, 0], [board && !narrow() ? W - k : W, H], [0, H]]] : threePanels(W, H, W / H < 1.05);
-    drawPanels(art, W, H, P.map((pts, i) => { const n = 'abc'[i]; return { pts, src: src('bd', `${a}_${n}`), word: w[n], top: solo, wait: n === 'c' && !answer, ...(n === 'c' ? { wordY: .24, tilt: 6 } : {}) }; }), fresh);
+    drawPanels(art, W, H, P.map((pts, i) => { const n = 'abc'[i]; return { pts, src: src('bd', `${a}_${n}`), word: w[n], cap: w.who, top: solo, wait: n === 'c' && !answer, ...(n === 'c' ? { wordY: .24, tilt: 6 } : {}) }; }), fresh);
   }
   const shade = (a, board, answer) => a + (!answer && (ART[a] || {}).q ? '_q' : '') + (!board && narrow() ? '_tel' : '');
   function picture(fresh) {
@@ -132,7 +133,7 @@ export function openStory({ lang, words, sound, saved = {}, style = 'bd', onStyl
   function enter(k, i) { side = k; list = scenes(k); $('.st-line').innerHTML = list.map((s, n) => `<li><button type="button" data-i="${n}" aria-label="${tx(s.title)}"><i></i><span>${tx(s.mark)}</span></button></li>`).join(''); $('.st-line').hidden = false; visit(clamp(i | 0, 0, list.length - 1)); }
 
   /* ---------- choosing a duel, then a side: the whole screen is two pictures ---------- */
-  let halves = []; const faces = () => pick.querySelectorAll('button').forEach((b, i) => { b.dataset.k = halves[i][2]; b.querySelector('img').src = halves[i][2].length === 1 ? face(halves[i][2]) : style === 'bd' ? src('bd', `${halves[i][2]}_a`) : src(style, halves[i][2]); });
+  let halves = []; const faces = () => pick.querySelectorAll('button').forEach((b, i) => { b.dataset.k = halves[i][2]; b.querySelector('img').src = halves[i][2].length === 1 ? face(halves[i][2]) : style === 'bd' ? src('bd', `cover_${halves[i][2]}_a`) : src(style, halves[i][2]); });
   function choose(what, title, opts) {
     run++; quiet(); ambient(null); phase = what; list = []; made = {}; shown = null; halves = opts; stage.hidden = foot.hidden = $('.st-line').hidden = true; $('.st-b').hidden = what === 'duel'; pick.hidden = false; pick.dataset.what = what; pick.querySelector('h2').textContent = title;
     pick.querySelectorAll('button').forEach((b, i) => { b.querySelector('b').textContent = opts[i][0]; b.querySelector('small').textContent = opts[i][1]; }); faces(); pick.classList.remove('in'); void pick.offsetWidth; pick.classList.add('in'); onStop(-1); root.focus({ preventScroll: true });
