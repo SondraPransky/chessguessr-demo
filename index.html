@@ -8676,7 +8676,7 @@ function noteFor(g) {
   return '';
 }
 // who won, in a few pictures so that two rounds in a row never look the same
-const bdArt = n => `voyage/img/bd/${n}_a.webp`;
+const bdArt = n => `art/r/${n}.webp`;
 // players drawn from a free photo (site/art/p/, sources in credits.html): English name -> file
 const FACES = {'Alireza Firouzja': 'firouzja', 'Hikaru Nakamura': 'nakamura', 'Javokhir Sindarov': 'sindarov', 'Gukesh Dommaraju': 'gukesh', 'Garry Kasparov': 'kasparov', 'Anatoly Karpov': 'karpov', 'Mikhail Tal': 'tal', 'Viswanathan Anand': 'anand', 'Vladimir Kramnik': 'kramnik', 'Ding Liren': 'ding', 'Fabiano Caruana': 'caruana', 'Ian Nepomniachtchi': 'nepomniachtchi', 'Rameshbabu Praggnanandhaa': 'praggnanandhaa', 'Hans Moke Niemann': 'niemann', 'Maxime Vachier-Lagrave': 'vachier_lagrave', 'Judit Polgár': 'polgar', 'José Raúl Capablanca': 'capablanca', 'Bobby Fischer': 'fischer', 'Boris Spassky': 'spassky', 'Magnus Carlsen': 'carlsen'};
 const RESULT_ART = { '1-0': ['art/win-white.webp', bdArt('dame'), bdArt('surprise')], '0-1': ['art/win-black.webp', bdArt('telephone'), bdArt('appel')], draw: ['art/duel.webp', bdArt('retour'), bdArt('gala')] };
